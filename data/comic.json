@@ -1,24 +1,54 @@
 [
   {
-  "title": "Judul Manga",
-  "slug": "judul-manga",
-  "date": "2026-11-28",
-  "image": "/images/manga/judul/cover.webp",
+  "title": "Shoukan & Saimin Apli de SoraMashi o Televi kara Shoukan shite Sex suru Hon",
+  "slug": "1",
+  "date": "2026-11-30",
+  "image": "/images/hirogaru sky precure 1 JP/a (1).webp",
   "tags": { "artist": ["Nama Artist"], "genre": ["Action"] },
-  "content": "<p>Sinopsis manga.</p>",
+  "content": "<p>Dounjinshin hirogaru sky precure</p>",
   "chapters": [
     {
       "title": "Chapter 1",
       "date": "2026-11-28",
       "gallery": {
         "Indonesia": ["/images/manga/judul/c1-id-001.webp", "/images/manga/judul/c1-id-002.webp"],
-        "English": ["/images/manga/judul/c1-en-001.webp"]
+        "English": ["/images/manga/judul/c1-en-001.webp"],
+        "Japanese": [
+  "/images/hirogaru sky precure 1 JP/a (1).webp",
+  "/images/hirogaru sky precure 1 JP/a (2).webp",
+  "/images/hirogaru sky precure 1 JP/a (3).webp",
+  "/images/hirogaru sky precure 1 JP/a (4).webp",
+  "/images/hirogaru sky precure 1 JP/a (5).webp",
+  "/images/hirogaru sky precure 1 JP/a (6).webp",
+  "/images/hirogaru sky precure 1 JP/a (7).webp",
+  "/images/hirogaru sky precure 1 JP/a (8).webp",
+  "/images/hirogaru sky precure 1 JP/a (9).webp",
+  "/images/hirogaru sky precure 1 JP/a (10).webp",
+  "/images/hirogaru sky precure 1 JP/a (11).webp",
+  "/images/hirogaru sky precure 1 JP/a (12).webp",
+  "/images/hirogaru sky precure 1 JP/a (13).webp",
+  "/images/hirogaru sky precure 1 JP/a (14).webp",
+  "/images/hirogaru sky precure 1 JP/a (15).webp",
+  "/images/hirogaru sky precure 1 JP/a (16).webp",
+  "/images/hirogaru sky precure 1 JP/a (17).webp",
+  "/images/hirogaru sky precure 1 JP/a (18).webp",
+  "/images/hirogaru sky precure 1 JP/a (19).webp",
+  "/images/hirogaru sky precure 1 JP/a (20).webp",
+  "/images/hirogaru sky precure 1 JP/a (21).webp",
+  "/images/hirogaru sky precure 1 JP/a (22).webp",
+  "/images/hirogaru sky precure 1 JP/a (23).webp",
+  "/images/hirogaru sky precure 1 JP/a (24).webp",
+  "/images/hirogaru sky precure 1 JP/a (25).webp",
+  "/images/hirogaru sky precure 1 JP/a (26).webp",
+  "/images/hirogaru sky precure 1 JP/a (27).webp",
+  "/images/hirogaru sky precure 1 JP/a (28).webp",
+  "/images/hirogaru sky precure 1 JP/a (29).webp",
+  "/images/hirogaru sky precure 1 JP/a (30).webp",
+  "/images/hirogaru sky precure 1 JP/a (31).webp",
+  "/images/hirogaru sky precure 1 JP/a (32).webp",
+  "/images/hirogaru sky precure 1 JP/a (33).webp"
+]
       }
-    },
-    {
-      "title": "Chapter 2",
-      "date": "2026-12-05",
-      "gallery": ["/images/manga/judul/c2-001.webp", "/images/manga/judul/c2-002.webp"]
     }
   ]
 },
