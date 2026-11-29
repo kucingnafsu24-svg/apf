@@ -368,7 +368,7 @@ if(list){
   var tp=P.filter(function(p){return !isHid(p)&&!p.sponsored}).sort(function(a,b){return (b.comments-a.comments)||(a.date<b.date?1:a.date>b.date?-1:0)}).slice(0,5);
   if(tp.length>=3){tr.innerHTML='<div class="title"><h2>Trending</h2><i></i></div><div class="trk">'+tp.map(function(p,i){
    var u=MODE.base+encodeURIComponent(p.slug),t=p.thumb;
-   return '<a class="tr-c" href="'+u+'"><span class="tr-m'+(p.image?'':' '+t.cls)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title)+'</b>')+'<em class="tr-n">'+(i+1)+'</em></span><span class="tr-t">'+esc(p.title)+'</span><span class="tr-s">'+esc(p.labels[0])+(p.comments?' · '+p.comments+' komentar':'')+'</span></a>'}).join('')+'</div>';
+   return '<a class="tr-c" href="'+u+'"><span class="tr-m'+(p.image?'':' '+t.cls)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title)+'</b>')+'<em class="tr-n">'+(i+1)+'</em></span><span class="tr-t">'+esc(p.title)+'</span><span class="tr-s">'+(p.hasLabels?esc(p.labels[0])+(p.comments?' · ':''):'')+(p.comments?p.comments+' komentar':'')+'</span></a>'}).join('')+'</div>';
    tr.hidden=false}}}
  if(MODE.comic){document.title='Manga — All Pirate File';if(!label&&!tv)$('ttl').textContent='Manga Terbaru'}
  if(MODE.channel){document.title='Channel — All Pirate File';if(!label&&!tv)$('ttl').textContent='Post Channel Terbaru'}
