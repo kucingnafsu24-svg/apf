@@ -81,15 +81,26 @@ function vlist(p){var g=[],m={};
   var o=typeof v==='string'?{url:v}:(v||{}),raw=Array.isArray(o.servers)?o.servers:(Array.isArray(o.urls)?o.urls:null),title=String(o.title||('Server '+(i+1)));
   var ss=(raw||[o]).map(function(x){var q=typeof x==='string'?{url:x}:(x||{});return {name:String((raw?(q.name||q.title):'')||q.server||''),url:String(q.url||'')}}).filter(function(x){return /^https:\/\//.test(x.url)});
   if(!ss.length)return;
-  if(m[title])m[title].s=m[title].s.concat(ss);else{m[title]={title:title,s:ss};g.push(m[title])}});
+  if(m[title])m[title].s=m[title].s.concat(ss);else{m[title]={title:title,s:ss,poster:String(o.poster||o.thumbnail||'')};g.push(m[title])}});
  g.forEach(function(x){x.s.forEach(function(s,j){if(!s.name)s.name='Server '+(j+1)})});return g}
 function srvOpts(x){return x.s.map(function(s,j){return '<option value="'+j+'">'+esc(s.name)+'</option>'}).join('')}
-function videos(p){var g=vlist(p);if(!g.length)return '';VG=g;
+/* Thumbnail dulu: video baru dimuat setelah thumbnail diklik. Gambar = poster/thumbnail grup video, lalu poster/gambar post,
+   lalu (khusus embed YouTube) thumbnail YouTube otomatis. */
+var VP=null;
+function vposter(p,x){var u=(x&&x.poster)||p.poster||p.imageFull||p.image||'';
+ if(!u){var m=String((x&&x.s&&x.s[0]&&x.s[0].url)||'').match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/);if(m)u='https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg'}
+ return u}
+function vfacade(u){return '<button type="button" class="vposter" aria-label="Putar video">'+(u?'<img src="'+esc(u)+'" alt="">':'')+'<span class="vplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>'}
+function vsrc(u){return /youtube(?:-nocookie)?\.com\/embed\//.test(u)&&!/[?&]autoplay=/.test(u)?u+(u.indexOf('?')>-1?'&':'?')+'autoplay=1':u}
+var VCSS='<style>.vposter{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}.vposter img{width:100%;height:100%;object-fit:cover;display:block}'+
+ '.vplay{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;transition:background .15s}'+
+ '.vplay svg{width:30px;height:30px;fill:#fff}.vposter:hover .vplay,.vposter:focus-visible .vplay{background:var(--link)}</style>';
+function videos(p){var g=vlist(p);if(!g.length)return '';VG=g;VP=p;
  var vt=String([p.videoTitle,p.videostitle,p.videosTitle].filter(function(x){return x!=null&&String(x).trim()})[0]||'').trim()||'Streaming';
  return '<div class="sec"><div class="sec-h">'+esc(vt)+'</div><div class="sec-b"><div class="vplayer" id="vplayer">'+
   (g.length>1?'<div class="vtabs">'+g.map(function(x,i){return '<button type="button"'+(i?'':' class="on"')+' data-g="'+i+'">'+esc(x.title)+'</button>'}).join('')+'</div>':'')+
   (g.some(function(x){return x.s.length>1})?'<label class="vsrv"'+(g[0].s.length>1?'':' hidden')+'>Server <select class="vsel" aria-label="Pilih server">'+srvOpts(g[0])+'</select></label>':'')+
-  '<div class="video"><iframe src="'+esc(g[0].s[0].url)+'" allowfullscreen scrolling="no" frameborder="0" loading="lazy"></iframe></div></div></div></div>'}
+  VCSS+'<div class="video">'+vfacade(vposter(p,g[0]))+'</div></div></div></div>'}
 /* Pemutar audio: post.audio=[{title,url}], post.audioTitle = judul bagian (bawaan "Musik") */
 function alist(p){return (Array.isArray(p.audio)?p.audio:[]).map(function(a){
  if(!a||typeof a!=='object')return null;
@@ -146,10 +157,15 @@ function bindCode(){
  });
 }
 function bindVideos(){var vp=document.getElementById('vplayer');if(!vp)return;
- var fr=vp.querySelector('iframe'),bs=vp.querySelectorAll('.vtabs button'),lab=vp.querySelector('.vsrv'),sel=vp.querySelector('.vsel'),cur=0;
- function pick(i){cur=i;if(!sel)return;sel.innerHTML=srvOpts(VG[i]);lab.hidden=VG[i].s.length<2}
- [].forEach.call(bs,function(b){b.onclick=function(){var i=+b.getAttribute('data-g');fr.src=VG[i].s[0].url;[].forEach.call(bs,function(x){x.className=''});b.className='on';pick(i)}});
- if(sel)sel.onchange=function(){var x=VG[cur].s[+sel.value];if(x)fr.src=x.url}}
+ var box=vp.querySelector('.video'),bs=vp.querySelectorAll('.vtabs button'),lab=vp.querySelector('.vsrv'),sel=vp.querySelector('.vsel'),cg=0,ci=0,on=false;
+ function cur(){return VG[cg].s[ci]||VG[cg].s[0]}
+ function frame(){return box.querySelector('iframe')}
+ function play(){on=true;box.innerHTML='<iframe src="'+esc(vsrc(cur().url))+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen scrolling="no" frameborder="0"></iframe>'}
+ function pick(i){cg=i;ci=0;if(!sel)return;sel.innerHTML=srvOpts(VG[i]);lab.hidden=VG[i].s.length<2}
+ box.onclick=function(e){if(!on&&e.target.closest&&e.target.closest('.vposter'))play()};
+ [].forEach.call(bs,function(b){b.onclick=function(){var i=+b.getAttribute('data-g');[].forEach.call(bs,function(x){x.className=''});b.className='on';pick(i);
+  if(on)frame().src=vsrc(cur().url);else box.innerHTML=vfacade(vposter(VP,VG[i]))}});
+ if(sel)sel.onchange=function(){ci=+sel.value;if(on&&frame())frame().src=vsrc(cur().url)}}
 /* Galeri / halaman komik. "gallery" boleh berupa daftar biasa  ["/a.webp","/b.webp"]
    atau dibagi per bahasa:  {"Indonesia":["/id-1.webp",...],"English":["/en-1.webp",...]}
    Bila lebih dari satu bahasa, muncul tombol pilihan bahasa di atas gambar (pilihan diingat di browser). */
