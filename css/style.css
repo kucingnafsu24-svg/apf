@@ -891,8 +891,8 @@ nav a.on:hover,.topics a.on:hover{background:#46464b}
 body.is-home .posts .post:last-child{border-bottom:0;padding-bottom:0}
 body.is-home .mga,body.is-home .chh{margin-top:40px}
 
-/* Tombol "Lihat semua" di bawah tiap bagian beranda */
-.more-btn{display:inline-block;padding:9px 26px;border:1px solid var(--line);border-radius:24px;color:var(--head);font-size:14px;font-weight:500}
-.more-btn:hover{background:var(--card);border-color:var(--link);color:var(--link)}
-.sec-more{display:flex;justify-content:center;margin-top:18px}
-body.is-home .pager{margin:20px 0 0;padding:0}
+/* "Lihat semua" di bawah tiap bagian beranda: tampilan teks-link seperti semula, posisi di kanan bawah */
+.more-btn,.pager a.more-btn{display:inline-block;padding:0;border:0;border-radius:0;background:none;color:var(--link);font-size:13px;font-weight:400;white-space:nowrap}
+.more-btn:hover,.pager a.more-btn:hover{background:none;text-decoration:underline}
+.sec-more{display:flex;justify-content:flex-end;margin-top:14px}
+body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
