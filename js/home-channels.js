@@ -12,6 +12,9 @@
  var fmt=function(t){if(!t)return '';var x=new Date(t);return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})};
  var nk=function(g,v){return String(g).trim().toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ')+':'+String(v).trim().toLowerCase().replace(/\s+/g,' ')};
  var chs=[],f='all';
+ /* kumpulkan channel dari tag vtubers / youtubers pada setiap post.
+    Nama yang sama (huruf besar/kecil, titik, spasi, atau teks dalam kurung 【】[]() berbeda) digabung jadi satu channel. */
+ var nrm=function(s){return String(s).toLowerCase().replace(/[【\[\(「『][^】\]\)」』]*[】\]\)」』]/g,' ').replace(/[^\p{L}\p{N}]+/gu,'')};
  function build(list){
   var m={};
   list.forEach(function(p){
@@ -22,24 +25,34 @@
     if(!fam)return;
     [].concat(p.tags[k]||[]).forEach(function(n){
      n=String(n).trim();if(!n)return;
-     var id=fam+'|'+lc(n),c=m[id]||(m[id]={n:n,fam:fam,g:kl,c:0,t:0,seen:{}});
-     var sl=String(p.slug||p.title||'');if(c.seen[sl])return;c.seen[sl]=1;
+     var key=nrm(n)||lc(n),c=m[key]||(m[key]={n:n,fams:{},gk:{},c:0,t:0,seen:{},vr:{}});
+     c.fams[fam]=1;if(!c.gk[fam])c.gk[fam]=kl;
+     var sl=String(p.slug||p.title||''),v=c.vr[lc(n)]||(c.vr[lc(n)]={n:n,c:0,seen:{}});
+     if(!v.seen[sl]){v.seen[sl]=1;v.c++}
+     if(c.seen[sl])return;c.seen[sl]=1;
      c.c++;if(t>c.t)c.t=t})})});
-  return Object.keys(m).map(function(k){return m[k]})}
+  return Object.keys(m).map(function(k){var c=m[k],b=null;
+   Object.keys(c.vr).forEach(function(x){var v=c.vr[x];if(!b||v.c>b.c||(v.c===b.c&&v.n.length<b.n.length))b=v});
+   c.n=b.n;c.g=c.fams.v?c.gk.v:c.gk.y;c.fam=c.fams.v?'v':'y';
+   c.label=(c.fams.v?'VTuber':'')+(c.fams.v&&c.fams.y?' · ':'')+(c.fams.y?'YouTuber':'');
+   return c})}
+
  function draw(){
-  var a=chs.filter(function(c){return f==='all'||c.fam===f}).sort(function(x,y){return y.c-x.c||x.n.localeCompare(y.n)}).slice(0,MAX);
+  var a=chs.filter(function(c){return f==='all'||c.fams[f]}).sort(function(x,y){return y.c-x.c||x.n.localeCompare(y.n)}).slice(0,MAX);
   box.querySelector('.chh-g').innerHTML=a.map(function(c){
    var d=fmt(c.t);
    return '<a class="chc" href="/'+encodeURIComponent(c.g)+'/'+encodeURIComponent(c.n)+'"><i'+(c.img?' style="background-image:url(\''+esc(c.img)+'\')"':'')+'>'+(c.img?'':esc(c.n.charAt(0).toUpperCase()))+'</i>'+
-    '<div><b>'+esc(c.n)+'</b><span>'+(c.fam==='v'?'VTuber':'YouTuber')+' · '+c.c+' post</span>'+(d?'<span>Terakhir: '+d+'</span>':'')+'</div></a>'}).join('')}
+    '<div><b>'+esc(c.n)+'</b><span>'+c.label+' · '+c.c+' post</span>'+(d?'<span>Terakhir: '+d+'</span>':'')+'</div></a>'}).join('')}
  Promise.all([fetch('/data/channel.json').then(function(r){return r.json()}),
   fetch('/data/tag-info.json').then(function(r){return r.json()}).catch(function(){return {}})]).then(function(rs){
   var d=rs[0],ti=rs[1]||{},TI={};
   Object.keys(ti).forEach(function(k){var i=k.indexOf(':');if(i>0)TI[nk(k.slice(0,i),k.slice(i+1))]=ti[k]||{}});
   chs=build(Array.isArray(d)?d:(d&&d.posts)||[]);
   if(!chs.length)return;
-  chs.forEach(function(c){var t=TI[nk(c.g,c.n)]||TI[nk(/^v/i.test(c.g)?'youtubers':'vtubers',c.n)];c.img=(CI[c.n]||(t&&typeof t.image==='string'&&/^(https?:\/\/|\/(?!\/))/.test(t.image)?t.image:''))||''});
-  var nv=chs.filter(function(c){return c.fam==='v'}).length,ny=chs.length-nv;
+  chs.forEach(function(c){var vs=Object.keys(c.vr).map(function(x){return c.vr[x].n}),t=null;
+  vs.unshift(c.n);vs.forEach(function(n){['vtubers','youtubers'].forEach(function(g){t=t||TI[nk(g,n)]})});
+  c.img=(CI[c.n]||(t&&typeof t.image==='string'&&/^(https?:\/\/|\/(?!\/))/.test(t.image)?t.image:''))||''});
+  var nv=chs.filter(function(c){return c.fams.v}).length,ny=chs.filter(function(c){return c.fams.y}).length;
   box.innerHTML='<div class="title"><h2>Channel</h2><i></i><a class="mg-all" href="/channels">Lihat semua</a></div>'+
    '<div class="chtabs" role="tablist"><button type="button" class="on" data-f="all">Semua <b>'+chs.length+'</b></button><button type="button" data-f="v">VTuber <b>'+nv+'</b></button><button type="button" data-f="y">YouTuber <b>'+ny+'</b></button></div><div class="chgrid chh-g"></div>';
   [].forEach.call(box.querySelectorAll('.chtabs button'),function(b){b.onclick=function(){f=b.getAttribute('data-f');

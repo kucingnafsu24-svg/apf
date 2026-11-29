@@ -359,9 +359,10 @@ markNav();
 var list=$('posts'),qs=new URLSearchParams(location.search);
 if(list){
  var label=labelFromUrl(),tag=tagFromUrl(),tk='',tv='';
+ var cnrm=function(s){return String(s).toLowerCase().replace(/[【\[\(「『][^】\]\)」』]*[】\]\)」』]/g,' ').replace(/[^\p{L}\p{N}]+/gu,'')};
  if(tag.indexOf(':')>0){tk=tag.slice(0,tag.indexOf(':')).toLowerCase();tv=tag.slice(tag.indexOf(':')+1);if(tk==='file')tk='category'}
  YT=/^(vtubers?|youtubers?)$/.test(tk);
- var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)})}):P.filter(function(p){return !isHid(p)});
+ var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)||(YT&&cnrm(x)&&cnrm(x)===cnrm(tv))})}):P.filter(function(p){return !isHid(p)});
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q'))fetch('/data/slider.json').then(function(x){return x.json()}).then(slider).catch(function(){});
  /* Bagian Manga di bawah Postingan Terakhir (data/comic.json): 6 manga terbaru, hanya di beranda halaman 1 */
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')){var mg=document.getElementById('mga');if(mg)fetch('/data/comic.json').then(function(x){return x.json()}).then(function(c){
@@ -389,7 +390,7 @@ if(list){
  /* halaman: 8 artikel per halaman, nomor halaman di ?page=N */
  var PER=8,page=Math.max(1,parseInt(qs.get('page'),10)||1),pg=document.createElement('div');
  if(YT){list.classList.add('yt-grid');var vb=$('view');if(vb)vb.style.display='none'}
- if(!MODE.comic&&!label){var fam=tk==='category'&&/^(vtubers?|youtubers?)$/i.test(tv)?(/^v/i.test(tv)?'v':'y'):(YT?(/^v/.test(tk)?'v':'y'):'');if(fam)chanPicker(list,fam,YT?tv:'')}
+ if(!MODE.comic&&!label){var fam=tk==='category'&&/^(vtubers?|youtubers?)$/i.test(tv)?(/^v/i.test(tv)?'v':'y'):(YT?(/^v/.test(tk)?'v':'y'):'');/* deretan pilihan channel dihilangkan (permintaan): if(fam)chanPicker(list,fam,YT?tv:'') */void fam}
  pg.className='pager';pg.setAttribute('role','navigation');pg.setAttribute('aria-label','Halaman');list.parentNode.insertBefore(pg,list.nextSibling);
  var pageUrl=function(n){var u=new URLSearchParams(location.search);if(n>1)u.set('page',n);else u.delete('page');var q=u.toString();return location.pathname+(q?'?'+q:'')};
  var render=function(a){

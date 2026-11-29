@@ -129,7 +129,9 @@
   if(mode==='fixed'){
    var keys=Array.isArray(cfg)?cfg.filter(function(k){return TT[k]}):['post','livestream','video'];
    keys.forEach(function(k){
-    var test=function(p){return typesOf(p).indexOf(k)>-1},n=0;all.forEach(function(p){if(test(p))n++});
+    var test=function(p){var ty=typesOf(p);
+     /* Post: khusus post (bukan video/livestream) */
+     return k==='post'?(ty.indexOf('post')>-1&&ty.indexOf('video')<0&&ty.indexOf('livestream')<0):ty.indexOf(k)>-1},n=0;all.forEach(function(p){if(test(p))n++});
     defs.push({k:k,label:TT[k],n:n,test:test})})}
   else if(mode==='dynamic'){
    var seen={},order=[];
@@ -142,7 +144,11 @@
   var flat=function(s){return ' '+String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' '};
   if(hd.length)defs=defs.filter(function(d){return !hd.some(function(x){return x===d.k||x===String(d.label).toLowerCase()||flat(d.label).indexOf(flat(x))>-1})});
   if(!defs.length)return;
-  defs.unshift({k:'',label:'Semua',n:all.length,test:null});
+  /* tab pertama: halaman channel (fixed) -> "Beranda" = khusus video & livestream; halaman lain -> "Semua" */
+  if(mode==='fixed'){
+   var home=function(p){var ty=typesOf(p);return ty.indexOf('video')>-1||ty.indexOf('livestream')>-1},hn=0;all.forEach(function(p){if(home(p))hn++});
+   defs.unshift({k:'',label:'Beranda',n:hn,test:home})}
+  else defs.unshift({k:'',label:'Semua',n:all.length,test:null});
   var bar=el('div','ti-tabs'),btns={};bar.setAttribute('role','tablist');
   defs.forEach(function(d){
    var b=el('button','',d.label);b.type='button';b.setAttribute('role','tab');
