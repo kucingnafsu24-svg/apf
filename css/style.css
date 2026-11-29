@@ -885,3 +885,8 @@ nav a.on:hover,.topics a.on:hover{background:#46464b}
 .lang button{padding:5px 10px;font-size:12px;font-weight:600;line-height:1;color:var(--alt);background:none;border:0;border-radius:0;cursor:pointer;font-family:inherit}
 .lang button:hover{color:var(--head)}
 .lang button.on{background:var(--head);color:var(--bg)}
+
+/* Beranda: jarak rapi antara daftar postingan dan bagian Manga/Channel (tanpa garis ganda & celah kosong) */
+.pager:empty{display:none}
+body.is-home .posts .post:last-child{border-bottom:0;padding-bottom:0}
+body.is-home .mga,body.is-home .chh{margin-top:40px}

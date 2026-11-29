@@ -9,10 +9,19 @@
   'Cari artikel…':'Search articles…','Cari':'Search','Menu topik':'Topics menu','Ganti tampilan':'Change view',
   'Sebelumnya':'Previous','Berikutnya':'Next','Ikuti Kami':'Follow Us','Dukung Kami':'Support Us',
   'Traktir di Trakteer':'Treat us on Trakteer','Donate kami disini':'Donate here','Tutup':'Close','Buka':'Open','Semua':'All',
-  'Ruang iklan tersedia · hubungi kami':'Ad space available · contact us','Halaman':'Pages','Simpanan':'Saved','Favorit':'Favorites'
+  'Ruang iklan tersedia · hubungi kami':'Ad space available · contact us','Halaman':'Pages','Simpanan':'Saved','Favorit':'Favorites',
+  /* halaman channel / tag (kartu info dari data/tag-info.json) */
+  'Beranda':'Home','Selengkapnya':'Show more','Tampilkan lebih sedikit':'Show less','Lihat semua komentar':'View all comments','Semua artikel':'All articles',
+  'Negara':'Country','Bergabung pada':'Joined','Tanggal bergabung':'Joined','Tanggal lahir':'Birthday','Ulang tahun':'Birthday','Usia':'Age','Umur':'Age','Tinggi':'Height','Tinggi badan':'Height',
+  'Agensi':'Agency','Generasi':'Generation','Bahasa':'Language','Platform':'Platform','Pekerjaan':'Occupation','Asal':'Origin','Domisili':'Residence','Jenis kelamin':'Gender','Status':'Status',
+  'tag membership':'membership tag','Tag membership':'Membership tag','Tag':'Tag','Kategori':'Category','Genre':'Genre','Artis':'Artist','Penerbit':'Publisher','Pengembang':'Developer',
+  'Cara Download':'How to Download','Cara download':'How to Download','Unduh':'Download','Unggah':'Upload',
+  'Jepang':'Japan','Amerika Serikat':'United States','Korea Selatan':'South Korea','Korea':'Korea','Inggris':'United Kingdom','Britania Raya':'United Kingdom','Tiongkok':'China','Cina':'China','Kanada':'Canada',
+  'Jerman':'Germany','Prancis':'France','Brasil':'Brazil','Meksiko':'Mexico','Filipina':'Philippines','Singapura':'Singapore','Rusia':'Russia','Spanyol':'Spain','Italia':'Italy','Belanda':'Netherlands'
  };
  var R=[[/\b1 komentar\b/g,'1 comment'],[/\b(\d+) komentar\b/g,'$1 comments'],[/\b1 post\b/g,'1 post'],[/\b(\d+) post\b/g,'$1 posts'],
-  [/^post (.+)$/,'posted $1'],[/\bTerakhir: /g,'Latest: '],[/\b(\d+) ch\b/g,'$1 ch']];
+  [/^post (.+)$/,'posted $1'],
+  [/^(\d{1,2}) (Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Agt|Sep|Okt|Nov|Des) (\d{4})$/,function(m,d,mo,y){var M={Mei:'May',Agu:'Aug',Agt:'Aug',Okt:'Oct',Des:'Dec'};return (M[mo]||mo)+' '+(+d)+', '+y}],[/\bTerakhir: /g,'Latest: '],[/\b(\d+) ch\b/g,'$1 ch']];
  var lang='id';try{lang=localStorage.getItem('apf-lang')==='en'?'en':'id'}catch(e){}
  function tr(t){var e=D[t];if(e!==undefined)return e;var o=t;R.forEach(function(r){o=o.replace(r[0],r[1])});return o}
  var tn=new WeakMap(),at=new WeakMap(),ATTR=['placeholder','aria-label','title'],busy=false;
