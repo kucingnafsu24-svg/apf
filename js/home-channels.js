@@ -53,8 +53,8 @@
   vs.unshift(c.n);vs.forEach(function(n){['vtubers','youtubers'].forEach(function(g){t=t||TI[nk(g,n)]})});
   c.img=(CI[c.n]||(t&&typeof t.image==='string'&&/^(https?:\/\/|\/(?!\/))/.test(t.image)?t.image:''))||''});
   var nv=chs.filter(function(c){return c.fams.v}).length,ny=chs.filter(function(c){return c.fams.y}).length;
-  box.innerHTML='<div class="title"><h2>Channel</h2><i></i><a class="mg-all" href="/channels">Lihat semua</a></div>'+
-   '<div class="chtabs" role="tablist"><button type="button" class="on" data-f="all">Semua <b>'+chs.length+'</b></button><button type="button" data-f="v">VTuber <b>'+nv+'</b></button><button type="button" data-f="y">YouTuber <b>'+ny+'</b></button></div><div class="chgrid chh-g"></div>';
+  box.innerHTML='<div class="title"><h2>Channel</h2><i></i></div>'+
+   '<div class="chtabs" role="tablist"><button type="button" class="on" data-f="all">Semua <b>'+chs.length+'</b></button><button type="button" data-f="v">VTuber <b>'+nv+'</b></button><button type="button" data-f="y">YouTuber <b>'+ny+'</b></button></div><div class="chgrid chh-g"></div><div class="sec-more"><a class="more-btn" href="/channels">Lihat semua</a></div>';
   [].forEach.call(box.querySelectorAll('.chtabs button'),function(b){b.onclick=function(){f=b.getAttribute('data-f');
    [].forEach.call(box.querySelectorAll('.chtabs button'),function(x){x.className=x===b?'on':''});draw()}});
   draw();box.hidden=false}).catch(function(){})
