@@ -362,10 +362,14 @@ if(list){
  var cnrm=function(s){return String(s).toLowerCase().replace(/[【\[\(「『][^】\]\)」』]*[】\]\)」』]/g,' ').replace(/[^\p{L}\p{N}]+/gu,'')};
  if(tag.indexOf(':')>0){tk=tag.slice(0,tag.indexOf(':')).toLowerCase();tv=tag.slice(tag.indexOf(':')+1);if(tk==='file')tk='category'}
  YT=/^(vtubers?|youtubers?)$/.test(tk);
+ /* HOME = beranda (post biasa): hanya 4 post terbaru + Lihat semua, tanpa nomor halaman. Daftar lengkap + nomor halaman ada di /?all=1 (tanpa slider). */
+ var HOME=!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')&&!qs.get('all')&&!qs.get('page');
+ if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!HOME&&!qs.get('q')){$('ttl').textContent='Semua Postingan';document.title='Semua Postingan — All Pirate File'}
  var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)||(YT&&cnrm(x)&&cnrm(x)===cnrm(tv))})}):P.filter(function(p){return !isHid(p)});
- if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q'))fetch('/data/slider.json').then(function(x){return x.json()}).then(slider).catch(function(){});
+ if(HOME)fetch('/data/slider.json').then(function(x){return x.json()}).then(slider).catch(function(){});
  /* Bagian Manga di bawah Postingan Terakhir (data/comic.json): 6 manga terbaru, hanya di beranda halaman 1 */
- if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')){var mg=document.getElementById('mga');if(mg)fetch('/data/comic.json').then(function(x){return x.json()}).then(function(c){
+
+ if(HOME){var mg=document.getElementById('mga');if(mg)fetch('/data/comic.json').then(function(x){return x.json()}).then(function(c){
   c=(Array.isArray(c)?c:(c&&c.posts)||[]).filter(function(p){return p&&!isHid(p)&&p.title});
   c=c.map(function(p){p.slug=String(p.slug||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).toLowerCase();p.date=p.date||'';return p})
    .sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}).slice(0,6);
@@ -375,7 +379,8 @@ if(list){
    return '<a class="mg-c" href="'+u+'"><span class="mg-m'+(p.image?'':' '+(t.cls||'t1'))+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title||p.title.slice(0,14))+'</b>')+(n?'<em class="mg-n">'+n+' ch</em>':'')+'</span><span class="mg-t">'+esc(p.title)+'</span></a>'}).join('')+'</div>';
   mg.hidden=false}).catch(function(){})}
  /* Bagian Trending: 5 post paling banyak dikomentari (seri -> terbaru). Hanya di beranda, tidak termasuk post sponsor/hidden. */
- if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')){var tr=$('trend');if(tr&&tr!==dummy){
+
+ if(HOME){var tr=$('trend');if(tr&&tr!==dummy){
   var tp=P.filter(function(p){return !isHid(p)&&!p.sponsored}).sort(function(a,b){return (b.comments-a.comments)||(a.date<b.date?1:a.date>b.date?-1:0)}).slice(0,5);
   if(tp.length>=3){tr.innerHTML='<div class="title"><h2>Trending</h2><i></i></div><div class="trk">'+tp.map(function(p,i){
    var u=MODE.base+encodeURIComponent(p.slug),t=p.thumb;
@@ -388,15 +393,16 @@ if(list){
  /* halaman kategori/tag/label: judul disembunyikan dari tampilan (tetap ada untuk pembaca layar & SEO) */
  if(label||tv)$('ttl').style.cssText='position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
  /* halaman: 8 artikel per halaman, nomor halaman di ?page=N */
- var PER=8,page=Math.max(1,parseInt(qs.get('page'),10)||1),pg=document.createElement('div');
+ var PER=HOME?4:8,page=Math.max(1,parseInt(qs.get('page'),10)||1),pg=document.createElement('div');
  if(YT){list.classList.add('yt-grid');var vb=$('view');if(vb)vb.style.display='none'}
  if(!MODE.comic&&!label){var fam=tk==='category'&&/^(vtubers?|youtubers?)$/i.test(tv)?(/^v/i.test(tv)?'v':'y'):(YT?(/^v/.test(tk)?'v':'y'):'');/* deretan pilihan channel dihilangkan (permintaan): if(fam)chanPicker(list,fam,YT?tv:'') */void fam}
  pg.className='pager';pg.setAttribute('role','navigation');pg.setAttribute('aria-label','Halaman');list.parentNode.insertBefore(pg,list.nextSibling);
  var pageUrl=function(n){var u=new URLSearchParams(location.search);if(n>1)u.set('page',n);else u.delete('page');var q=u.toString();return location.pathname+(q?'?'+q:'')};
  var render=function(a){
   var pages=Math.max(1,Math.ceil(a.length/PER));page=Math.min(Math.max(page,1),pages);
-  document.body.classList.toggle('pg-more',page>1); /* HP: slider disembunyikan di halaman 2 dst (lihat style.css) */
+  document.body.classList.toggle('pg-more',!HOME&&!MODE.comic&&!MODE.channel||page>1); /* HP: slider disembunyikan di halaman 2 dst (lihat style.css) */
   list.innerHTML=a.length?a.slice((page-1)*PER,page*PER).map(card).join(''):'<div class="empty">Tidak ada artikel.</div>';
+  if(HOME){pg.innerHTML=a.length>PER?'<a class="pager-all" href="/?all=1">Lihat semua</a>':'';return}
   if(pages<2){pg.innerHTML='';return}
   /* nomor halaman: jendela 8 angka (1-8). Tetap 1-8 sampai halaman 8, lalu bergeser satu per satu (2-9, 3-10, ...) */
   var h='<button type="button" data-p="'+(page-1)+'"'+(page<2?' disabled':'')+' aria-label="Sebelumnya">\u2039</button>',W=8,st=Math.max(1,page-W+2),en=Math.min(pages,st+W-1);

@@ -3,7 +3,7 @@
 (function(){
  var box=document.getElementById('chh');if(!box)return;
  var M=window.APF_MODE||{};if(M.comic||M.channel)return;
- var qs=new URLSearchParams(location.search);if(qs.get('label')||qs.get('tag')||qs.get('q'))return;
+ var qs=new URLSearchParams(location.search);if(qs.get('label')||qs.get('tag')||qs.get('q')||qs.get('all')||qs.get('page'))return;
  if(!/^\/(index\.html)?$/.test(location.pathname))return;
  var MAX=8;
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
