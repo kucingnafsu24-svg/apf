@@ -271,6 +271,26 @@ function bottomRows(p){var ks=[];
  if(!h)return '';
  return '<div class="tagrows tagbottom">'+h+'</div>'}
 function meta(p){return '<div class="meta">'+avatar(p)+'<b>'+esc(p.author)+'</b><span>post '+fmt(p.date)+'</span></div>'}
+/* Pilihan channel di halaman VTuber / YouTuber: daftar semua channel (nilai grup tag vtubers / youtubers) beserta jumlah post.
+   Gambar channel (opsional): APF_CONFIG.channels = {"Nama Channel":"/images/channel/nama.webp"}; tanpa gambar tampil huruf awal. */
+function chanPicker(list,fam,cur){
+ var re=fam==='v'?/^vtubers?$/:/^youtubers?$/,m={},gk='',ck='';
+ P.forEach(function(p){if(isHid(p))return;
+  Object.keys(p.tags||{}).forEach(function(k){var kl=lc2(k),vs=[].concat(p.tags[k]||[]);
+   if(re.test(kl)){gk=gk||kl;vs.forEach(function(n){var id=lc2(n);(m[id]=m[id]||{n:String(n),c:0}).c++})}
+   if(kl==='category'||kl==='file')vs.forEach(function(x){if(!ck&&re.test(lc2(x)))ck=String(x)})})});
+ var arr=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.c-a.c||a.n.localeCompare(b.n)});
+ if(arr.length<2||!gk)return;
+ var CI=(window.APF_CONFIG&&window.APF_CONFIG.channels)||{},
+  chip=function(u,on,img,name,c){return '<a href="'+esc(u)+'"'+(on?' class="on" aria-current="page"':'')+'><i'+(img?' style="background-image:url(\''+esc(img)+'\')"':'')+'>'+(img?'':esc(name.charAt(0).toUpperCase()))+'</i>'+esc(name)+(c?' <small>'+c+'</small>':'')+'</a>'};
+ var h='<style>.chsel{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 0 6px;scrollbar-width:thin}'+
+  '.chsel a{flex:none;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--head);font-size:13.5px;text-decoration:none;white-space:nowrap}'+
+  '.chsel a:hover{border-color:var(--link)}.chsel a.on{border-color:var(--link);color:var(--link);font-weight:600}'+
+  '.chsel i{width:26px;height:26px;border-radius:50%;background:var(--line) center/cover no-repeat;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}.chsel small{opacity:.6}</style>';
+ if(ck)h+=chip(tlink('category',ck),!cur,'','Semua',0).replace('<i>'+'S'+'</i>','<i>\u2630</i>');
+ h+=arr.map(function(x){return chip(tlink(gk,x.n),!!cur&&lc2(x.n)===lc2(cur),CI[x.n]||'',x.n,x.c)}).join('');
+ var el=document.createElement('nav');el.className='chsel';el.setAttribute('aria-label','Pilih channel');el.innerHTML=h;
+ list.parentNode.insertBefore(el,list)}
 /* halaman tag VTuber/YouTuber: daftar tampil seperti halaman channel YouTube (kartu video 16:9 dalam grid) */
 var YT=false;
 function ytCard(p){var u=''+MODE.base+encodeURIComponent(p.slug),hv=vlist(p).length;
@@ -351,6 +371,7 @@ if(list){
  /* halaman: 8 artikel per halaman, nomor halaman di ?page=N */
  var PER=8,page=Math.max(1,parseInt(qs.get('page'),10)||1),pg=document.createElement('div');
  if(YT){list.classList.add('yt-grid');var vb=$('view');if(vb)vb.style.display='none'}
+ if(!MODE.comic&&!label){var fam=tk==='category'&&/^(vtubers?|youtubers?)$/i.test(tv)?(/^v/i.test(tv)?'v':'y'):(YT?(/^v/.test(tk)?'v':'y'):'');if(fam)chanPicker(list,fam,YT?tv:'')}
  pg.className='pager';pg.setAttribute('role','navigation');pg.setAttribute('aria-label','Halaman');list.parentNode.insertBefore(pg,list.nextSibling);
  var pageUrl=function(n){var u=new URLSearchParams(location.search);if(n>1)u.set('page',n);else u.delete('page');var q=u.toString();return location.pathname+(q?'?'+q:'')};
  var render=function(a){

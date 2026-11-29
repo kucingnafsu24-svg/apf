@@ -17,5 +17,12 @@ window.APF_CONFIG = {
   allowedEmailDomains: ['gmail.com','googlemail.com','yahoo.com','yahoo.co.id','ymail.com','proton.me','protonmail.com','pm.me','outlook.com','hotmail.com','live.com','icloud.com'],
   videoTitle: 'Streaming', // judul bagian video di semua artikel (bisa ditimpa per artikel lewat "videoTitle" di posts.json)
   audioTitle: 'Audio', // judul bagian audio (bisa ditimpa per artikel lewat "audioTitle" di posts.json)
-  authors: { 'Admin': '/images/admin.webp' }
+  authors: { 'Admin': '/images/admin.webp' },
+  // Foto channel di pilihan channel (halaman VTuber / YouTuber). Nama harus sama dengan nilai tag vtubers / youtubers di posts.json.
+  // Channel yang tidak diisi tampil dengan huruf awalnya. Hapus tanda // di depan baris untuk memakainya.
+  channels: {
+    // 'Mori Calliope Ch. hololive': '/images/Mori Calliope Ch. hololive/3.webp',
+    // 'Cecillia Hanarisu Ch': '/images/Cecillia Hanarisu Ch/2.webp'
+    // 'Arvaduh': '/images/Arvaduh/15.webp'
+  }
 };
