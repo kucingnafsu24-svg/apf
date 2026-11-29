@@ -466,7 +466,9 @@ if(list){
    mb.onclick=function(){var c=dsc.classList.toggle('clamp');mb.textContent=c?'Selengkapnya':'Tampilkan lebih sedikit'}}
   else{
    if(ty==='comic')a.classList.add('is-comic');
-   a.innerHTML=hd+thumb(p,true)+ent+gallery(p)+bottomRows(p)+vd+audios(p)+downloads(p)+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
+   /* membaca chapter (?ch=N): sampul besar & sinopsis disembunyikan agar halaman chapter langsung terlihat; info manga ada di Daftar chapter */
+   var rd=ty==='comic'&&chCur(p)>0;
+   a.innerHTML=hd+(rd?'':thumb(p,true)+ent)+gallery(p)+bottomRows(p)+vd+audios(p)+downloads(p)+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
   bindVideos();bindAudios();bindGallery(p);bindCode();
  }
 }

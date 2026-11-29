@@ -1,10 +1,10 @@
 /* Pilihan bahasa Indonesia / English untuk index.html.
    Teks bawaan situs berbahasa Indonesia; saat memilih EN, teks yang ada di kamus di bawah (juga yang dibuat
-   belakangan oleh JS) diganti ke Inggris. Pilihan disimpan di localStorage ("apf-lang").
+   belakangan oleh JS) diganti ke Inggris. Pilihan disimpan di localStorage ("apf-ui-lang").
    Tambah terjemahan: tambahkan pasangan  'teks Indonesia':'English text'  ke D (cocok persis), atau aturan baru ke R (regex). */
 (function(){
  var D={
-  'Postingan Terakhir':'Latest Posts','Semua Postingan':'All Posts','Lihat semua':'View all','Manga Terbaru':'Latest Manga','Channel':'Channels',
+  'Postingan Terakhir':'Latest Posts','Semua Postingan':'All Posts','Lihat semua':'View all','Manga Terbaru':'Latest Manga','Manhwa Terbaru':'Latest Manhwa','Channel':'Channels',
   'Trending':'Trending','Memuat…':'Loading…','Tidak ada artikel.':'No articles.','Read more':'Read more',
   'Cari artikel…':'Search articles…','Cari':'Search','Menu topik':'Topics menu','Ganti tampilan':'Change view',
   'Sebelumnya':'Previous','Berikutnya':'Next','Ikuti Kami':'Follow Us','Dukung Kami':'Support Us',
@@ -22,7 +22,7 @@
  var R=[[/\b1 komentar\b/g,'1 comment'],[/\b(\d+) komentar\b/g,'$1 comments'],[/\b1 post\b/g,'1 post'],[/\b(\d+) post\b/g,'$1 posts'],
   [/^post (.+)$/,'posted $1'],
   [/^(\d{1,2}) (Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Agt|Sep|Okt|Nov|Des) (\d{4})$/,function(m,d,mo,y){var M={Mei:'May',Agu:'Aug',Agt:'Aug',Okt:'Oct',Des:'Dec'};return (M[mo]||mo)+' '+(+d)+', '+y}],[/\bTerakhir: /g,'Latest: '],[/\b(\d+) ch\b/g,'$1 ch']];
- var lang='id';try{lang=localStorage.getItem('apf-lang')==='en'?'en':'id'}catch(e){}
+ var lang='id';try{lang=localStorage.getItem('apf-ui-lang')==='en'?'en':'id'}catch(e){}
  function tr(t){var e=D[t];if(e!==undefined)return e;var o=t;R.forEach(function(r){o=o.replace(r[0],r[1])});return o}
  var tn=new WeakMap(),at=new WeakMap(),ATTR=['placeholder','aria-label','title'],busy=false;
  function text(n){
@@ -55,7 +55,7 @@
  var obs=new MutationObserver(function(ms){if(busy)return;
   ms.forEach(function(m){if(m.type==='childList')[].forEach.call(m.addedNodes,function(n){q.push(n)});else q.push(m.target)});
   if(q.length&&!sched){sched=true;requestAnimationFrame(flush)}});
- function setLang(l){lang=l==='en'?'en':'id';try{localStorage.setItem('apf-lang',lang)}catch(e){}apply()}
+ function setLang(l){lang=l==='en'?'en':'id';try{localStorage.setItem('apf-ui-lang',lang)}catch(e){}apply()}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#lang button');if(b){e.preventDefault();setLang(b.getAttribute('data-l'))}});
  apply();
  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
