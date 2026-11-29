@@ -363,6 +363,16 @@ if(list){
  YT=/^(vtubers?|youtubers?)$/.test(tk);
  var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)})}):P.filter(function(p){return !isHid(p)});
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q'))fetch('/data/slider.json').then(function(x){return x.json()}).then(slider).catch(function(){});
+ /* Bagian Manga di bawah Postingan Terakhir (data/comic.json): 6 manga terbaru, hanya di beranda halaman 1 */
+ if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')){var mg=document.getElementById('mga');if(mg)fetch('/data/comic.json').then(function(x){return x.json()}).then(function(c){
+  c=(Array.isArray(c)?c:(c&&c.posts)||[]).filter(function(p){return p&&!isHid(p)&&p.title});
+  c=c.map(function(p){p.slug=String(p.slug||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).toLowerCase();p.date=p.date||'';return p})
+   .sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}).slice(0,6);
+  if(!c.length)return;
+  mg.innerHTML='<div class="title"><h2>Manga Terbaru</h2><i></i><a class="mg-all" href="/manga">Lihat semua</a></div><div class="mg-grid">'+c.map(function(p){
+   var u='/k/'+encodeURIComponent(p.slug),n=Array.isArray(p.chapters)?p.chapters.length:0,t=p.thumb||{};
+   return '<a class="mg-c" href="'+u+'"><span class="mg-m'+(p.image?'':' '+(t.cls||'t1'))+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title||p.title.slice(0,14))+'</b>')+(n?'<em class="mg-n">'+n+' ch</em>':'')+'</span><span class="mg-t">'+esc(p.title)+'</span></a>'}).join('')+'</div>';
+  mg.hidden=false}).catch(function(){})}
  /* Bagian Trending: 5 post paling banyak dikomentari (seri -> terbaru). Hanya di beranda, tidak termasuk post sponsor/hidden. */
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')){var tr=$('trend');if(tr&&tr!==dummy){
   var tp=P.filter(function(p){return !isHid(p)&&!p.sponsored}).sort(function(a,b){return (b.comments-a.comments)||(a.date<b.date?1:a.date>b.date?-1:0)}).slice(0,5);
