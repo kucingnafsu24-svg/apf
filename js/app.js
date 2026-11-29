@@ -402,7 +402,11 @@ if(list){
   var pages=Math.max(1,Math.ceil(a.length/PER));page=Math.min(Math.max(page,1),pages);
   document.body.classList.toggle('pg-more',!HOME&&!MODE.comic&&!MODE.channel||page>1); /* HP: slider disembunyikan di halaman 2 dst (lihat style.css) */
   list.innerHTML=a.length?a.slice((page-1)*PER,page*PER).map(card).join(''):'<div class="empty">Tidak ada artikel.</div>';
-  if(HOME){pg.innerHTML=a.length>PER?'<a class="pager-all" href="/?all=1">Lihat semua</a>':'';return}
+  if(HOME){pg.innerHTML='';
+   /* "Lihat semua" di baris judul, posisinya sama dengan bagian Manga & Channel */
+   var tt=document.getElementById('ttl'),ex=document.getElementById('all-link');
+   if(tt&&!ex&&a.length>PER){var lk=document.createElement('a');lk.id='all-link';lk.className='mg-all';lk.href='/?all=1';lk.textContent='Lihat semua';tt.parentNode.insertBefore(lk,document.getElementById('view'))}
+   return}
   if(pages<2){pg.innerHTML='';return}
   /* nomor halaman: jendela 8 angka (1-8). Tetap 1-8 sampai halaman 8, lalu bergeser satu per satu (2-9, 3-10, ...) */
   var h='<button type="button" data-p="'+(page-1)+'"'+(page<2?' disabled':'')+' aria-label="Sebelumnya">\u2039</button>',W=8,st=Math.max(1,page-W+2),en=Math.min(pages,st+W-1);
