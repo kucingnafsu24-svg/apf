@@ -830,3 +830,19 @@ nav a.on:hover,.topics a.on:hover{background:#46464b}
 .ytp-cp img{display:block;max-width:240px;max-height:200px;margin-top:6px;border-radius:8px}
 .ytp-ce{padding:6px 0;font-size:13.5px;color:var(--alt)}
 .ytp-call{display:inline-block;margin-top:6px;font-size:13px;color:var(--link)}
+
+/* Trending (beranda) */
+.trend{margin-bottom:28px}
+.trk{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}
+.trk::-webkit-scrollbar{display:none}
+.tr-c{flex:0 0 188px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.tr-m{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--card);text-align:center;font-weight:700;color:#3c4a78}
+.tr-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.tr-c:hover .tr-m img{transform:scale(1.05)}
+.tr-m b{padding:0 10px;font-size:16px;line-height:1.2}
+.tr-n{position:absolute;left:0;bottom:0;font-style:normal;font-weight:700;font-size:26px;line-height:1;padding:6px 12px 4px;background:var(--link);color:#fff;border-top-right-radius:8px}
+.tr-t{font-size:14px;font-weight:600;line-height:1.35;color:var(--head);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tr-c:hover .tr-t{color:var(--link)}
+.tr-s{font-size:12px;color:var(--alt)}
+.pg-more .trend{display:none}
+@media(max-width:640px){.tr-c{flex-basis:150px}}

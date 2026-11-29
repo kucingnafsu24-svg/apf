@@ -363,6 +363,13 @@ if(list){
  YT=/^(vtubers?|youtubers?)$/.test(tk);
  var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)})}):P.filter(function(p){return !isHid(p)});
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q'))fetch('/data/slider.json').then(function(x){return x.json()}).then(slider).catch(function(){});
+ /* Bagian Trending: 5 post paling banyak dikomentari (seri -> terbaru). Hanya di beranda, tidak termasuk post sponsor/hidden. */
+ if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')){var tr=$('trend');if(tr&&tr!==dummy){
+  var tp=P.filter(function(p){return !isHid(p)&&!p.sponsored}).sort(function(a,b){return (b.comments-a.comments)||(a.date<b.date?1:a.date>b.date?-1:0)}).slice(0,5);
+  if(tp.length>=3){tr.innerHTML='<div class="title"><h2>Trending</h2><i></i></div><div class="trk">'+tp.map(function(p,i){
+   var u=MODE.base+encodeURIComponent(p.slug),t=p.thumb;
+   return '<a class="tr-c" href="'+u+'"><span class="tr-m'+(p.image?'':' '+t.cls)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title)+'</b>')+'<em class="tr-n">'+(i+1)+'</em></span><span class="tr-t">'+esc(p.title)+'</span><span class="tr-s">'+esc(p.labels[0])+(p.comments?' · '+p.comments+' komentar':'')+'</span></a>'}).join('')+'</div>';
+   tr.hidden=false}}}
  if(MODE.comic){document.title='Manga — All Pirate File';if(!label&&!tv)$('ttl').textContent='Manga Terbaru'}
  if(MODE.channel){document.title='Channel — All Pirate File';if(!label&&!tv)$('ttl').textContent='Post Channel Terbaru'}
  if(label)$('ttl').textContent='Label: '+label;
