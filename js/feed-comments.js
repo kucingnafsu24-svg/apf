@@ -36,7 +36,7 @@ function draw(art,rows){
  var form=user?'<div class="ytp-cf"><textarea maxlength="1000" rows="2" placeholder="Tulis komentar…" aria-label="Komentar"></textarea><button type="button" class="ytp-cs">Kirim</button></div>':
   '<div class="ytp-cl"><a href="'+loginUrl()+'">Login</a> untuk menulis komentar.</div>';
  p.innerHTML=form+'<div class="ytp-cmsg" role="status"></div><div class="ytp-cl2">'+items+'</div>'+
-  (rows.length>=LIMIT?'<a class="ytp-call" href="/g/'+encodeURIComponent(art.getAttribute('data-slug'))+'">Lihat semua komentar</a>':'');
+  (rows.length>=LIMIT?'<a class="ytp-call" href="'+((window.APF_MODE||{}).base||'/g/')+encodeURIComponent(art.getAttribute('data-slug'))+'">Lihat semua komentar</a>':'');
  setCount(art,rows.length,rows.length>=LIMIT)}
 
 function load(art){

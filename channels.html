@@ -57,7 +57,7 @@
   </div>
  </div>
  <div class="chgrid" id="chgrid"><div class="empty">Memuat…</div></div>
- <p class="chn">Channel diambil dari tag <code>vtubers</code> dan <code>youtubers</code> di setiap post.</p>
+ <p class="chn">Channel diambil dari tag <code>vtubers</code> dan <code>youtubers</code> di <code>data/channel.json</code>; foto channel dari <code>data/tag-info.json</code>.</p>
 </main>
 <footer><div class="wrap"><span>© 2021 Fletro Pro. All rights reserved.</span><span>All Pirate File</span></div></footer>
 <script src="/js/config.js"></script>
@@ -94,9 +94,9 @@ function view(){
  var q=lc(st.q.trim());
  var a=chs.filter(function(c){return (st.f==='all'||c.fam===st.f)&&(!q||lc(c.n).indexOf(q)>-1)});
  a.sort(st.s==='az'?function(x,y){return x.n.localeCompare(y.n)}:st.s==='new'?function(x,y){return y.t-x.t||y.c-x.c}:function(x,y){return y.c-x.c||x.n.localeCompare(y.n)});
- if(!a.length){grid.innerHTML='<div class="empty">'+(chs.length?'Tidak ada channel yang cocok.':'Belum ada channel. Tambahkan tag <code>vtubers</code> atau <code>youtubers</code> di posts.json.')+'</div>';return}
+ if(!a.length){grid.innerHTML='<div class="empty">'+(chs.length?'Tidak ada channel yang cocok.':'Belum ada channel. Tambahkan tag <code>vtubers</code> atau <code>youtubers</code> di data/channel.json.')+'</div>';return}
  grid.innerHTML=a.map(function(c){
-  var img=CI[c.n]||'',d=fmt(c.t);
+  var img=c.img||'',d=fmt(c.t);
   return '<a class="chc" href="/'+encodeURIComponent(c.g)+'/'+encodeURIComponent(c.n)+'"><i'+(img?' style="background-image:url(\''+esc(img)+'\')"':'')+'>'+(img?'':esc(c.n.charAt(0).toUpperCase()))+'</i>'+
    '<div><b>'+esc(c.n)+'</b><span>'+(c.fam==='v'?'VTuber':'YouTuber')+' · '+c.c+' post</span>'+(d?'<span>Terakhir: '+d+'</span>':'')+'</div></a>'}).join('')}
 
@@ -105,8 +105,14 @@ function view(){
 $('chq').oninput=function(){st.q=this.value;view()};
 $('chs').onchange=function(){st.s=this.value;view()};
 
-fetch('/data/posts.json').then(function(r){return r.json()}).then(function(d){
+var nk=function(g,v){return String(g).trim().toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ')+':'+String(v).trim().toLowerCase().replace(/\s+/g,' ')};
+var TI={};
+Promise.all([fetch('/data/channel.json').then(function(r){return r.json()}),
+ fetch('/data/tag-info.json').then(function(r){return r.json()}).catch(function(){return {}})]).then(function(rs){
+ var d=rs[0],ti=rs[1]||{};
+ Object.keys(ti).forEach(function(k){var i=k.indexOf(':');if(i>0)TI[nk(k.slice(0,i),k.slice(i+1))]=ti[k]||{}});
  chs=build(Array.isArray(d)?d:(d&&d.posts)||[]);
+ chs.forEach(function(c){var t=TI[nk(c.g,c.n)]||TI[nk(/^v/i.test(c.g)?'youtubers':'vtubers',c.n)];c.img=(CI[c.n]||(t&&typeof t.image==='string'&&/^(https?:\/\/|\/(?!\/))/.test(t.image)?t.image:''))||''});
  $('n-all').textContent=chs.length;
  $('n-v').textContent=chs.filter(function(c){return c.fam==='v'}).length;
  $('n-y').textContent=chs.filter(function(c){return c.fam==='y'}).length;

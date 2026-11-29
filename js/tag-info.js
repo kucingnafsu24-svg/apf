@@ -189,6 +189,9 @@
  fetch('/data/tag-info.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
   var o=null,ks=[];
   if(d&&typeof d==='object')Object.keys(d).forEach(function(n){var nk=norm(n);ks.push(nk);if(!o&&nk===k&&d[n]&&typeof d[n]==='object')o=d[n]});
+  /* channel yang sama ada sebagai VTuber dan YouTuber (mis. Arvaduh): bila salah satu belum punya entri, pakai entri yang lain */
+  if(!o&&d&&typeof d==='object'){var alt=/^vtubers?:/.test(k)?k.replace(/^vtubers?:/,'youtubers:'):/^youtubers?:/.test(k)?k.replace(/^youtubers?:/,'vtubers:'):'';
+   if(alt)Object.keys(d).forEach(function(n){if(!o&&norm(n)===alt&&d[n]&&typeof d[n]==='object')o=d[n]})}
   if(!o){try{console.info('[tag-info] tidak ada entri untuk "'+k+'". Kunci yang terbaca:',ks)}catch(e){}return}
   var box=el('div','ti'),inn=el('div','ti-in');
   if(safe(o.banner)){var bn=el('img','ti-bn');bn.src=o.banner;bn.alt='';bn.onerror=function(){bn.remove();box.classList.remove('has-bn')};box.appendChild(bn);box.classList.add('has-bn')}

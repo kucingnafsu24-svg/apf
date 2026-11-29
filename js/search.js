@@ -36,7 +36,11 @@ function addVal(k,v){vals[k]=vals[k]||{};vcase[k]=vcase[k]||{};var l=lower(v),c=
 
 function load(){
  if(posts)return Promise.resolve(posts);
- if(!loading)loading=fetch(MODE.data).then(function(r){return r.json()}).then(function(a){
+ var SRC=[{u:MODE.data,b:MODE.base}];
+  /* pencarian beranda mencakup post biasa dan post channel; di halaman manga / channel hanya data masing-masing */
+  if(!MODE.comic&&!MODE.channel)SRC.push({u:'/data/channel.json',b:'/c/'});
+  if(!loading)loading=Promise.all(SRC.map(function(s){return fetch(s.u).then(function(r){return r.json()}).then(function(a){
+   return (Array.isArray(a)?a:[]).filter(Boolean).map(function(p){var q={};for(var k in p)q[k]=p[k];q._b=s.b;return q})},function(){return []})})).then(function(rs){var a=[].concat.apply([],rs);
   var tmp=document.createElement('textarea');
   posts=(Array.isArray(a)?a:[]).filter(Boolean).map(function(p){
    var title=String(p.title||'Tanpa judul'),author=String(p.author||'Admin');
@@ -53,7 +57,7 @@ function load(){
    (tgo.artist||[]).forEach(function(x){addVal('artist',x)});tgl.artist=(tgo.artist||[]).map(lower);
    tmp.innerHTML=String(p.content||'').replace(/<[^>]*>/g,' ');
    var text=String(tmp.value).replace(/\s+/g,' ').trim(),ex=String(p.excerpt||''),labels=labs.length?labs:['Umum'];
-   return {slug:String(p.slug||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).toLowerCase(),
+   return {b:p._b||MODE.base,slug:String(p.slug||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).toLowerCase(),
     title:title,author:author,labels:labels,date:String(p.date||''),excerpt:ex,image:p.image||'',text:text,
     tgl:tgl,tall:tall,ltk:toks(title),
     lt:lower(title),ll:labels.concat(tall).join(' ').toLowerCase(),la:lower(author),le:lower(ex),lx:lower(text)}});
@@ -143,7 +147,7 @@ function snippet(p,t){
  else s=p.excerpt||p.text.slice(0,160);
  return hl(s,t);
 }
-var href=function(p){return MODE.base+encodeURIComponent(p.slug)};
+var href=function(p){return (p.b||MODE.base)+encodeURIComponent(p.slug)};
 var qurl=function(t){var s=build(t);return s?MODE.home+'?q='+encodeURIComponent(s):MODE.home};
 
 /* ---- riwayat pencarian (disimpan di browser ini): bintang = disematkan, ✕ = hapus ---- */
@@ -202,8 +206,8 @@ function setOpen(b){if(res)res.classList[b?'add':'remove']('open')}
 /* Bila kata yang dicari persis satu kategori / tag / label / artist, langsung buka halamannya (bukan hasil pencarian) */
 var PRETTYS={};['artist','genre','category','parody','tag','cosplayer','game pc','language','publisher','developer','vtubers','vtuber','youtubers','youtuber'].forEach(function(g){PRETTYS[g]=1});
 function tagUrl(k,v){
- if(k==='label')return MODE.comic?MODE.home+'?label='+encodeURIComponent(v):'/label/'+encodeURIComponent(v);
- if(MODE.comic)return MODE.home+'?tag='+encodeURIComponent(k+':'+v);
+ if(k==='label')return (MODE.comic||MODE.channel)?MODE.home+'?label='+encodeURIComponent(v):'/label/'+encodeURIComponent(v);
+ if(MODE.comic||(MODE.channel&&!/^(vtubers?|youtubers?)$/.test(k)))return MODE.home+'?tag='+encodeURIComponent(k+':'+v);
  return PRETTYS[k]?'/'+encodeURIComponent(k.replace(/\s+/g,'-'))+'/'+encodeURIComponent(v):'/?tag='+encodeURIComponent(k+':'+v)}
 function direct(q){
  q=String(q||'').trim();

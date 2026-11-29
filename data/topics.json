@@ -6,5 +6,5 @@
   { "name": "youtube membership", "Category": "youtube membership" },
   { "name": "Original Soundtrack", "Category": "Original Soundtrack" },
   { "name": "clipfile", "Category": "clipfile" },
-  { "name": "Manga", "Category": "Manga" }
+  { "name": "Manga", "url": "/manga" }
 ]

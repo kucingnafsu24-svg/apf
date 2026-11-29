@@ -1,9 +1,21 @@
-/* Mode situs. Manga dipisah dari post biasa:
-   - post biasa : daftar di /            data/posts.json   baca di /g/slug
-   - manga      : daftar di /manga       data/comic.json   baca di /k/slug  */
+/* Mode situs. Data dipisah menjadi tiga file:
+   - post biasa : daftar di /            data/posts.json    baca di /g/slug
+   - manga      : daftar di /manga       data/comic.json    baca di /k/slug
+   - channel    : daftar di /c           data/channel.json  baca di /c/slug
+                  (post VTuber / YouTuber; halaman channel di /vtubers/Nama dan /youtubers/Nama, daftar channel di /channels) */
 window.APF_MODE = (function () {
-  var c = /^\/(manga|k)(\/|$)/i.test(location.pathname);
-  return { comic: c, data: c ? '/data/comic.json' : '/data/posts.json', base: c ? '/k/' : '/g/', home: c ? '/manga' : '/' };
+  var d = location.pathname;
+  try { d = decodeURIComponent(d); } catch (e) {}
+  d = d.toLowerCase();
+  var m = 'post';
+  if (/^\/(manga|k)(\/|$)/.test(d)) m = 'comic';
+  else if (/^\/(c|vtubers?|youtubers?)(\/|$)/.test(d) || /^\/category\/(vtubers?|youtubers?|youtube[ -]membership)\/?$/.test(d)) m = 'channel';
+  var T = {
+    post: { data: '/data/posts.json', base: '/g/', home: '/' },
+    comic: { data: '/data/comic.json', base: '/k/', home: '/manga' },
+    channel: { data: '/data/channel.json', base: '/c/', home: '/c' }
+  }[m];
+  return { mode: m, comic: m === 'comic', channel: m === 'channel', data: T.data, base: T.base, home: T.home };
 })();
 
 // Isi dari Supabase: Project Settings -> API (Project URL & anon public key)
@@ -21,8 +33,7 @@ window.APF_CONFIG = {
   // Foto channel di pilihan channel (halaman VTuber / YouTuber). Nama harus sama dengan nilai tag vtubers / youtubers di posts.json.
   // Channel yang tidak diisi tampil dengan huruf awalnya. Hapus tanda // di depan baris untuk memakainya.
   channels: {
-    // 'Mori Calliope Ch. hololive': '/images/Mori Calliope Ch. hololive/3.webp',
-    // 'Cecillia Hanarisu Ch': '/images/Cecillia Hanarisu Ch/2.webp'
-    // 'Arvaduh': '/images/Arvaduh/15.webp'
+    // 'Mori Calliope': '/images/channel/mori-calliope.webp',
+    // 'Gawr Gura': '/images/channel/gawr-gura.webp'
   }
 };

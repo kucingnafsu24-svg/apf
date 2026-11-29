@@ -21,6 +21,14 @@
       "destination": "/channels.html"
     },
     {
+      "source": "/c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/c/:s",
+      "destination": "/post.html"
+    },
+    {
       "source": "/k/:s",
       "destination": "/post.html"
     },
