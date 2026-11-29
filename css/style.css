@@ -862,3 +862,20 @@ nav a.on:hover,.topics a.on:hover{background:#46464b}
 .pg-more .mga{display:none}
 @media(max-width:980px){.mg-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.mg-grid{gap:10px}}
+
+/* Channel (beranda) - kartu sama dengan channels.html */
+.chh{margin-top:36px}
+.chh [hidden]{display:none!important}
+.chh .chtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chh .chtabs button{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:20px;font-size:13.5px;font-weight:600;color:var(--body);cursor:pointer;background:none;font-family:inherit}
+.chh .chtabs button:hover{background:var(--card)}
+.chh .chtabs button.on{background:var(--head);border-color:var(--head);color:var(--bg)}
+.chh .chtabs b{font-weight:600;font-size:12px;opacity:.75}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.chc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);text-decoration:none}
+.chc:hover{border-color:var(--link)}
+.chc i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--line) center/cover no-repeat;display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:700}
+.chc div{min-width:0}
+.chc b{display:block;font-size:15px;overflow-wrap:anywhere}
+.chc span{display:block;font-size:12.5px;color:var(--alt);margin-top:2px}
+.pg-more .chh{display:none}
