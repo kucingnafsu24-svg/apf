@@ -348,11 +348,11 @@ var markNav=function(){var ct=curTag.replace(/^file:/,'category:');[].forEach.ca
  if(m){var g,v;try{g=lc2(decodeURIComponent(m[1]));v=lc2(decodeURIComponent(m[2]))}catch(e){g=lc2(m[1]);v=lc2(m[2])}
   on=ct===g+':'+v}
  if(a.getAttribute('href')==='/manga')on=!!MODE.comic;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
-var drawTopics=function(a){$('topics').innerHTML=a.map(function(t){
+var drawTopics=function(a){$('topics').innerHTML=a.filter(function(t){return !(t&&t.url==='/channels')}).map(function(t){
   var o=topicOf(t),on=false;
   if(o.g)on=curTag===lc2(o.g+':'+o.v)||!!(curPost&&(curPost.tags[o.g]||[]).some(function(x){return lc2(x)===lc2(o.v)}));
   else if(o.l)on=cur!=null&&lc2(o.l)===lc2(cur);
-  return '<a'+(on?' class="on"':'')+' href="'+esc(o.u)+'">'+esc(t.name)+'</a>'}).join('')+(a.some(function(t){return t&&t.url==='/channels'})?'':'<a href="/channels">Channel</a>');
+  return '<a'+(on?' class="on"':'')+' href="'+esc(o.u)+'">'+esc(t.name)+'</a>'}).join('');
  var tp=$('topics'),on=tp.querySelector&&tp.querySelector('a.on');if(on)tp.scrollLeft=Math.max(0,on.offsetLeft-(tp.clientWidth-on.offsetWidth)/2);markNav()};
 markNav();
 (MODE.comic?Promise.resolve(null):fetch('/data/topics.json').then(function(x){return x.json()})).then(function(a){drawTopics(Array.isArray(a)&&a.length?a:auto)}).catch(function(){drawTopics(auto)});
