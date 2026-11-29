@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Channel VTuber &amp; YouTuber — All Pirate File</title>
+<meta name="description" content="Daftar channel VTuber dan YouTuber di All Pirate File.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.chp{max-width:1100px;margin:0 auto;padding-top:20px;padding-bottom:40px}
+.chp [hidden]{display:none!important}
+.chbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.chtabs{display:flex;gap:8px;flex-wrap:wrap}
+.chtabs button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:20px;font-size:14px;font-weight:600;color:var(--body);cursor:pointer;background:none;font-family:inherit}
+.chtabs button:hover{background:var(--card)}
+.chtabs button.on{background:var(--head);border-color:var(--head);color:var(--bg)}
+.chtabs b{font-weight:600;font-size:12.5px;opacity:.75}
+.chtools{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.chtools input,.chtools select{padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--head);font:inherit;font-size:14px;min-width:0}
+.chtools input{width:220px;max-width:100%}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.chc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);text-decoration:none}
+.chc:hover{border-color:var(--link)}
+.chc i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--line) center/cover no-repeat;display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:700}
+.chc div{min-width:0}
+.chc b{display:block;font-size:15px;overflow-wrap:anywhere}
+.chc span{display:block;font-size:12.5px;color:var(--alt);margin-top:2px}
+.chn{margin:22px 0 0;font-size:12.5px;color:var(--alt)}
+</style>
+<script src="/js/fade.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="/" aria-label="All Pirate File"><img src="/images/logo/apf-logo.svg" alt="All Pirate File" onerror="this.replaceWith(document.createTextNode('All Pirate File'))"></a>
+ <nav><a href="/category/Art">Art</a><a href="/category/Psd">Psd</a><a href="/category/Clipfile">Clipfile</a><a href="/category/Asmr">Asmr</a><a href="/category/Cosplayer">Cosplayer</a><a href="/category/Live2d">Live2d</a><a href="/category/animation">Animation</a><a class="n-pc" href="/category/Game%20PC">Game PC</a><a class="n-an" href="/category/Game%20Android">Game Android</a><a href="/manga">Manga</a><a class="on" href="/channels" aria-current="page">Channel</a></nav>
+ <div class="tools">
+ </div>
+</div></header>
+
+<main class="wrap chp">
+ <div class="title"><h2>Channel</h2><i></i></div>
+ <div class="chbar">
+  <div class="chtabs" role="tablist">
+   <button type="button" class="on" data-f="all">Semua <b id="n-all">0</b></button>
+   <button type="button" data-f="v">VTuber <b id="n-v">0</b></button>
+   <button type="button" data-f="y">YouTuber <b id="n-y">0</b></button>
+  </div>
+  <div class="chtools">
+   <input id="chq" type="search" placeholder="Cari channel…" aria-label="Cari channel" autocomplete="off">
+   <select id="chs" aria-label="Urutkan">
+    <option value="count">Post terbanyak</option>
+    <option value="new">Terbaru</option>
+    <option value="az">A–Z</option>
+   </select>
+  </div>
+ </div>
+ <div class="chgrid" id="chgrid"><div class="empty">Memuat…</div></div>
+ <p class="chn">Channel diambil dari tag <code>vtubers</code> dan <code>youtubers</code> di setiap post.</p>
+</main>
+<footer><div class="wrap"><span>© 2021 Fletro Pro. All rights reserved.</span><span>All Pirate File</span></div></footer>
+<script src="/js/config.js"></script>
+<script src="/js/favorites.js"></script>
+<script src="/js/favorites-sync.js"></script>
+<script src="/js/lib.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var lc=function(x){return String(x).toLowerCase()};
+var CI=(window.APF_CONFIG&&window.APF_CONFIG.channels)||{};
+var grid=$('chgrid'),chs=[],st={f:'all',q:'',s:'count'};
+var fmt=function(t){if(!t)return '';var x=new Date(t);return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})};
+
+/* kumpulkan channel dari tag vtubers / youtubers pada setiap post */
+function build(list){
+ var m={};
+ list.forEach(function(p){
+  if(!p||typeof p!=='object'||p.hidden===true||p.hidden==='true')return;
+  var t=Date.parse(String(p.date||'').slice(0,10))||0;
+  Object.keys(p.tags||{}).forEach(function(k){
+   var kl=lc(k),fam=/^vtubers?$/.test(kl)?'v':/^youtubers?$/.test(kl)?'y':'';
+   if(!fam)return;
+   [].concat(p.tags[k]||[]).forEach(function(n){
+    n=String(n).trim();if(!n)return;
+    var id=fam+'|'+lc(n),c=m[id]||(m[id]={n:n,fam:fam,g:kl,c:0,t:0,seen:{}});
+    var sl=String(p.slug||p.title||'');if(c.seen[sl])return;c.seen[sl]=1;
+    c.c++;if(t>c.t)c.t=t})})});
+ return Object.keys(m).map(function(k){return m[k]})}
+
+function view(){
+ var q=lc(st.q.trim());
+ var a=chs.filter(function(c){return (st.f==='all'||c.fam===st.f)&&(!q||lc(c.n).indexOf(q)>-1)});
+ a.sort(st.s==='az'?function(x,y){return x.n.localeCompare(y.n)}:st.s==='new'?function(x,y){return y.t-x.t||y.c-x.c}:function(x,y){return y.c-x.c||x.n.localeCompare(y.n)});
+ if(!a.length){grid.innerHTML='<div class="empty">'+(chs.length?'Tidak ada channel yang cocok.':'Belum ada channel. Tambahkan tag <code>vtubers</code> atau <code>youtubers</code> di posts.json.')+'</div>';return}
+ grid.innerHTML=a.map(function(c){
+  var img=CI[c.n]||'',d=fmt(c.t);
+  return '<a class="chc" href="/'+encodeURIComponent(c.g)+'/'+encodeURIComponent(c.n)+'"><i'+(img?' style="background-image:url(\''+esc(img)+'\')"':'')+'>'+(img?'':esc(c.n.charAt(0).toUpperCase()))+'</i>'+
+   '<div><b>'+esc(c.n)+'</b><span>'+(c.fam==='v'?'VTuber':'YouTuber')+' · '+c.c+' post</span>'+(d?'<span>Terakhir: '+d+'</span>':'')+'</div></a>'}).join('')}
+
+[].forEach.call(document.querySelectorAll('.chtabs button'),function(b){b.onclick=function(){st.f=b.getAttribute('data-f');
+ [].forEach.call(document.querySelectorAll('.chtabs button'),function(x){x.className=x===b?'on':''});view()}});
+$('chq').oninput=function(){st.q=this.value;view()};
+$('chs').onchange=function(){st.s=this.value;view()};
+
+fetch('/data/posts.json').then(function(r){return r.json()}).then(function(d){
+ chs=build(Array.isArray(d)?d:(d&&d.posts)||[]);
+ $('n-all').textContent=chs.length;
+ $('n-v').textContent=chs.filter(function(c){return c.fam==='v'}).length;
+ $('n-y').textContent=chs.filter(function(c){return c.fam==='y'}).length;
+ view()}).catch(function(){grid.innerHTML='<div class="empty">Gagal memuat data channel. Coba lagi nanti.</div>'});
+})();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

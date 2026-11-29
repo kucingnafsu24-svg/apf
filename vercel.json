@@ -17,6 +17,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/channels",
+      "destination": "/channels.html"
+    },
+    {
       "source": "/k/:s",
       "destination": "/post.html"
     },
