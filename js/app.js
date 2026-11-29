@@ -364,6 +364,8 @@ if(list){
  YT=/^(vtubers?|youtubers?)$/.test(tk);
  /* HOME = beranda (post biasa): hanya 4 post terbaru + Lihat semua, tanpa nomor halaman. Daftar lengkap + nomor halaman ada di /?all=1 (tanpa slider). */
  var HOME=!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')&&!qs.get('all')&&!qs.get('page');
+ /* beranda: tombol List/Grid disembunyikan (hanya "Lihat semua"); tetap ada di halaman semua postingan, kategori, dll. */
+ if(HOME){var vb0=$('view');if(vb0)vb0.style.display='none'}
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!HOME&&!qs.get('q')){$('ttl').textContent='Semua Postingan';document.title='Semua Postingan — All Pirate File'}
  var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)||(YT&&cnrm(x)&&cnrm(x)===cnrm(tv))})}):P.filter(function(p){return !isHid(p)});
  if(HOME)fetch('/data/slider.json').then(function(x){return x.json()}).then(slider).catch(function(){});

@@ -32,8 +32,4 @@ window.APF_CONFIG = {
   authors: { 'Admin': '/images/admin.webp' },
   // Foto channel di pilihan channel (halaman VTuber / YouTuber). Nama harus sama dengan nilai tag vtubers / youtubers di posts.json.
   // Channel yang tidak diisi tampil dengan huruf awalnya. Hapus tanda // di depan baris untuk memakainya.
-  channels: {
-    // 'Mori Calliope': '/images/channel/mori-calliope.webp',
-    // 'Gawr Gura': '/images/channel/gawr-gura.webp'
-  }
 };

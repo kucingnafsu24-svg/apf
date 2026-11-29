@@ -879,3 +879,9 @@ nav a.on:hover,.topics a.on:hover{background:#46464b}
 .chc b{display:block;font-size:15px;overflow-wrap:anywhere}
 .chc span{display:block;font-size:12.5px;color:var(--alt);margin-top:2px}
 .pg-more .chh{display:none}
+
+/* Pilihan bahasa ID / EN */
+.lang{display:flex;align-items:center;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-right:4px}
+.lang button{padding:5px 10px;font-size:12px;font-weight:600;line-height:1;color:var(--alt);background:none;border:0;border-radius:0;cursor:pointer;font-family:inherit}
+.lang button:hover{color:var(--head)}
+.lang button.on{background:var(--head);color:var(--bg)}
