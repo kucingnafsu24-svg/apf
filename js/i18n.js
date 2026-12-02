@@ -22,7 +22,7 @@
  /* TAG / label / topik, dua arah: ['English','Indonesia'].
     Mode EN -> tampil bentuk Inggris, mode ID -> tampil bentuk Indonesia (huruf besar-kecil tidak berpengaruh).
     Tambah tag baru dengan satu baris pasangan; tag yang sama di kedua bahasa tidak perlu ditulis. */
- var TAGS=[['Art','Seni'],['Animation','Animasi'],['2d animation','Animasi 2D'],['3d animation','Animasi 3D'],['Livestream','Siaran Langsung'],
+ var TAGS=[['Art','Gambar'],['Animation','Animasi'],['2d animation','Animasi 2D'],['3d animation','Animasi 3D'],['Livestream','Siaran Langsung'],
   ['YouTube Membership','Langganan youtube'],['Original Soundtrack','Soundtrack original'],['Clipfile','clipfile'],['Comics','Komik'],['Others','Lainnya'],
   ['General','Umum'],
   /* dari data/channel.json: grup Language & Category, serta tag */
