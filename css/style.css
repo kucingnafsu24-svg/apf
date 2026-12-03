@@ -896,3 +896,6 @@ body.is-home .mga,body.is-home .chh{margin-top:40px}
 .more-btn:hover,.pager a.more-btn:hover{background:none;text-decoration:underline}
 .sec-more{display:flex;justify-content:flex-end;margin-top:14px}
 body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
+
+/* judul "Topik" di menu HP (teks dari CSS) mengikuti pilihan bahasa */
+@media(max-width:760px){html[lang="en"] #topics::before{content:"Topics"}}
