@@ -386,7 +386,9 @@ if(list){
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!HOME&&!qs.get('q')){$('ttl').textContent='Semua Postingan';document.title='Semua Postingan — All Pirate File'}
  var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)||(YT&&cnrm(x)&&cnrm(x)===cnrm(tv))})}):P.filter(function(p){return !isHid(p)});
  /* Manga / Manhwa: /manga?type=manga atau /manga?type=manhwa. Manhwa = entri yang type/label/tag-nya "Manhwa"; Manga = sisanya. */
- var isMh=function(p){var r=/^manhwa$/i,v=[p.type].concat(p.labels||[]);Object.keys(p.tags||{}).forEach(function(k){v=v.concat(p.tags[k])});return v.some(function(x){return r.test(String(x||'').trim())})};
+ var hasMark=function(p,r){var v=[p.type].concat(p.labels||[]);Object.keys(p.tags||{}).forEach(function(k){v=v.concat(p.tags[k])});return v.some(function(x){return r.test(String(x||'').trim())})};
+ /* penanda di comic.json (type / labels / tags): "Manhwa" untuk manhwa, "NSFW" (atau R18, 18+) untuk konten dewasa */
+ var isMh=function(p){return hasMark(p,/^manhwa$/i)},isNs=function(p){return hasMark(p,/^(nsfw|r-?18|18\+)$/i)};
  if(MODE.comic){var typ=String(qs.get('type')||'').toLowerCase();
   if(typ==='manhwa'||typ==='manga')data=data.filter(function(p){return isMh(p)===(typ==='manhwa')})}
  if(HOME)fetch('/data/slider.json').then(function(x){return x.json()}).then(slider).catch(function(){});
@@ -398,10 +400,10 @@ if(list){
   var sec=function(el,list,title,href){list=list.slice(0,6);if(!el||!list.length)return;
    el.innerHTML='<div class="title"><h2>'+title+'</h2><i></i></div><div class="mg-grid">'+list.map(function(p){
     var u='/k/'+encodeURIComponent(p.slug),n=Array.isArray(p.chapters)?p.chapters.length:0,t=p.thumb||{};
-    return '<a class="mg-c" href="'+u+'"><span class="mg-m'+(p.image?'':' '+(t.cls||'t1'))+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title||p.title.slice(0,14))+'</b>')+(n?'<em class="mg-n">'+n+' ch</em>':'')+'</span><span class="mg-t">'+esc(p.title)+'</span></a>'}).join('')+'</div><div class="sec-more"><a class="more-btn" href="'+href+'">Lihat semua</a></div>';
+    return '<a class="mg-c" href="'+u+'"><span class="mg-m'+(p.image?'':' '+(t.cls||'t1'))+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title||p.title.slice(0,14))+'</b>')+(n?'<em class="mg-n">'+n+' ch</em>':'')+'</span><span class="mg-t">'+(isNs(p)?'<span class="mg-nsfw">NSFW</span> ':'')+esc(p.title)+'</span></a>'}).join('')+'</div><div class="sec-more"><a class="more-btn" href="'+href+'">Lihat semua</a></div>';
    el.hidden=false};
-  sec(mg,c.filter(function(p){return !isMh(p)}),'Manga Terbaru','/manga?type=manga');
-  sec(mw,c.filter(isMh),'Manhwa Terbaru','/manga?type=manhwa')}).catch(function(){})}
+  sec(mg,c.filter(function(p){return !isMh(p)}),'Manga','/manga?type=manga');
+  sec(mw,c.filter(isMh),'Manhwa','/manga?type=manhwa')}).catch(function(){})}
  /* Bagian Trending: 5 post paling banyak dikomentari (seri -> terbaru). Hanya di beranda, tidak termasuk post sponsor/hidden. */
 
  if(HOME){var tr=$('trend');if(tr&&tr!==dummy){
@@ -410,7 +412,7 @@ if(list){
    var u=MODE.base+encodeURIComponent(p.slug),t=p.thumb;
    return '<a class="tr-c" href="'+u+'"><span class="tr-m'+(p.image?'':' '+t.cls)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title)+'</b>')+'<em class="tr-n">'+(i+1)+'</em></span><span class="tr-t">'+esc(p.title)+'</span><span class="tr-s">'+(p.hasLabels?esc(p.labels[0])+(p.comments?' · ':''):'')+(p.comments?p.comments+' komentar':'')+'</span></a>'}).join('')+'</div>';
    tr.hidden=false}}}
- if(MODE.comic){var mh=qs.get('type')==='manhwa';document.title=(mh?'Manhwa':'Manga')+' — All Pirate File';if(!label&&!tv)$('ttl').textContent=mh?'Manhwa Terbaru':'Manga Terbaru'}
+ if(MODE.comic){var ty0=qs.get('type'),mt=ty0==='manhwa'?'Manhwa':'Manga';document.title=mt+' — All Pirate File';if(!label&&!tv)$('ttl').textContent=mt}
  if(MODE.channel){document.title='Channel — All Pirate File';if(!label&&!tv)$('ttl').textContent='Post Channel Terbaru'}
  if(label)$('ttl').textContent='Label: '+label;
  if(tv)$('ttl').textContent=gname(tk)+': '+tv;
