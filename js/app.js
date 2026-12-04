@@ -326,8 +326,9 @@ function ytPost(p){var u=''+MODE.base+encodeURIComponent(p.slug),tx=String(p.exc
   '<div class="ytp-f"><button type="button" class="ytp-cm" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>'+(p.comments||0)+'</span> Komentar</button><a class="ytp-open" href="'+u+'">Buka postingan</a></div></article>'}
 function card(p){
  if(YT)return ytKind(p)==='post'?ytPost(p):ytCard(p);
+ var ns=MODE.comic&&[p.type].concat(p.labels||[],Object.keys(p.tags||{}).reduce(function(s,k){return s.concat(p.tags[k])},[])).some(function(x){return /^(nsfw|r-?18|18\+)$/i.test(String(x||'').trim())});
  return '<article class="post"><div>'+(p.sponsored?'<div class="tag">Sponsored</div>':meta(p))+
- '<h3><a href="'+MODE.base+encodeURIComponent(p.slug)+'">'+esc(p.title)+'</a></h3>'+(p.excerpt?'<p>'+esc(p.excerpt)+'</p>':'')+
+ '<h3><a href="'+MODE.base+encodeURIComponent(p.slug)+'">'+(ns?'<span class="mg-nsfw">NSFW</span> ':'')+esc(p.title)+'</a></h3>'+(p.excerpt?'<p>'+esc(p.excerpt)+'</p>':'')+
  '<a class="more" href="'+MODE.base+encodeURIComponent(p.slug)+'">Read more</a>'+'</div>'+thumb(p)+'</article>'}
 
 var L={},Lk={};P.forEach(function(p){p.labels.forEach(function(l){var k=String(l).toLowerCase();if(!Lk[k]){Lk[k]=1;L[l]=1}})});
@@ -383,6 +384,8 @@ if(list){
  var HOME=!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')&&!qs.get('all')&&!qs.get('page');
  /* beranda: tombol List/Grid disembunyikan (hanya "Lihat semua"); tetap ada di halaman semua postingan, kategori, dll. */
  if(HOME){var vb0=$('view');if(vb0)vb0.style.display='none';document.body.classList.add('is-home')}
+ /* halaman Manga/Manhwa: daftar berupa kotak sampul rapat (banyak judul per baris), tombol List/Grid disembunyikan */
+ if(MODE.comic){list.classList.add('mgl');var vb1=$('view');if(vb1)vb1.style.display='none'}
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!HOME&&!qs.get('q')){$('ttl').textContent='Semua Postingan';document.title='Semua Postingan — All Pirate File'}
  var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)||(YT&&cnrm(x)&&cnrm(x)===cnrm(tv))})}):P.filter(function(p){return !isHid(p)});
  /* Manga / Manhwa: /manga?type=manga atau /manga?type=manhwa. Manhwa = entri yang type/label/tag-nya "Manhwa"; Manga = sisanya. */
@@ -419,7 +422,7 @@ if(list){
  /* halaman kategori/tag/label: judul disembunyikan dari tampilan (tetap ada untuk pembaca layar & SEO) */
  if(label||tv)$('ttl').style.cssText='position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
  /* halaman: 8 artikel per halaman, nomor halaman di ?page=N */
- var PER=HOME?4:8,page=Math.max(1,parseInt(qs.get('page'),10)||1),pg=document.createElement('div');
+ var PER=HOME?4:MODE.comic?24:8,page=Math.max(1,parseInt(qs.get('page'),10)||1),pg=document.createElement('div');
  if(YT){list.classList.add('yt-grid');var vb=$('view');if(vb)vb.style.display='none'}
  if(!MODE.comic&&!label){var fam=tk==='category'&&/^(vtubers?|youtubers?)$/i.test(tv)?(/^v/i.test(tv)?'v':'y'):(YT?(/^v/.test(tk)?'v':'y'):'');/* deretan pilihan channel dihilangkan (permintaan): if(fam)chanPicker(list,fam,YT?tv:'') */void fam}
  pg.className='pager';pg.setAttribute('role','navigation');pg.setAttribute('aria-label','Halaman');list.parentNode.insertBefore(pg,list.nextSibling);

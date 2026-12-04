@@ -11,7 +11,7 @@
     "tags": {
       "Artist": ["Redcomet"],
       "Parody": ["Blue Archive", "BA"],
-      "Character": ["Professor Niyaniya"],
+      "Character": ["Misono Mika", "Mika(BA)"],
       "tag": ["green eyes", "yellow hair", "bunny girl", "bikii", "micro bikini", "blonde", "white bikini", "smile", "nude", "flat chest", "long hair", "very long hair", "pink nipple", "pink breast", "small breast"],
       "Language": ["Textless"],
       "Category": ["Art", "PSD"]
@@ -24,7 +24,7 @@
           {"name": "gdrive","url": "https://sfl.gl/ROwhtLN"},
           {"name": "vexfile", "url": "https://sfl.gl/VywA"},
           {"name": "mega", "url": "https://sfl.gl/X8zDkO2"},
-          {"name": "Dropbox","url": "https://sfl.gl/HTvo" },
+          {"name": "Dropbox","url": "https://sfl.gl/oVdmD" },
           {"name": "Pcloud", "url": "https://sfl.gl/NpFL"}
         ]
       }
