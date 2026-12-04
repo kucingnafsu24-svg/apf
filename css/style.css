@@ -919,3 +919,10 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 .posts.mgl .post h3{margin:0;font-size:13px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:980px){.posts.mgl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){.posts.mgl{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}}
+
+/* Manga/Manhwa: gambar = tautan; judul 1 baris, klik judul untuk melihat selengkapnya */
+.mg-c .mg-m{text-decoration:none}
+.mg-c:hover .mg-t{color:var(--head)}
+.mg-t,.posts.mgl .post h3.mt{-webkit-line-clamp:1!important;cursor:pointer}
+.mg-t.open,.posts.mgl .post h3.mt.open{-webkit-line-clamp:unset!important;display:block}
+.posts.mgl .post h3.mt:hover,.mg-t:hover{color:var(--link)}

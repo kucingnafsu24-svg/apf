@@ -328,7 +328,7 @@ function card(p){
  if(YT)return ytKind(p)==='post'?ytPost(p):ytCard(p);
  var ns=MODE.comic&&[p.type].concat(p.labels||[],Object.keys(p.tags||{}).reduce(function(s,k){return s.concat(p.tags[k])},[])).some(function(x){return /^(nsfw|r-?18|18\+)$/i.test(String(x||'').trim())});
  return '<article class="post"><div>'+(p.sponsored?'<div class="tag">Sponsored</div>':meta(p))+
- '<h3><a href="'+MODE.base+encodeURIComponent(p.slug)+'">'+(ns?'<span class="mg-nsfw">NSFW</span> ':'')+esc(p.title)+'</a></h3>'+(p.excerpt?'<p>'+esc(p.excerpt)+'</p>':'')+
+ (MODE.comic?'<h3 class="mt" role="button" tabindex="0">'+(ns?'<span class="mg-nsfw">NSFW</span> ':'')+esc(p.title)+'</h3>':'<h3><a href="'+MODE.base+encodeURIComponent(p.slug)+'">'+esc(p.title)+'</a></h3>')+(p.excerpt?'<p>'+esc(p.excerpt)+'</p>':'')+
  '<a class="more" href="'+MODE.base+encodeURIComponent(p.slug)+'">Read more</a>'+'</div>'+thumb(p)+'</article>'}
 
 var L={},Lk={};P.forEach(function(p){p.labels.forEach(function(l){var k=String(l).toLowerCase();if(!Lk[k]){Lk[k]=1;L[l]=1}})});
@@ -385,7 +385,9 @@ if(list){
  /* beranda: tombol List/Grid disembunyikan (hanya "Lihat semua"); tetap ada di halaman semua postingan, kategori, dll. */
  if(HOME){var vb0=$('view');if(vb0)vb0.style.display='none';document.body.classList.add('is-home')}
  /* halaman Manga/Manhwa: daftar berupa kotak sampul rapat (banyak judul per baris), tombol List/Grid disembunyikan */
- if(MODE.comic){list.classList.add('mgl');var vb1=$('view');if(vb1)vb1.style.display='none'}
+ if(MODE.comic){list.classList.add('mgl');var vb1=$('view');if(vb1)vb1.style.display='none';
+  var tg=function(e){var h=e.target.closest&&e.target.closest('.mgl h3.mt');if(h&&(e.type==='click'||e.key==='Enter'||e.key===' ')){e.preventDefault();h.classList.toggle('open')}};
+  list.addEventListener('click',tg);list.addEventListener('keydown',tg)}
  if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!HOME&&!qs.get('q')){$('ttl').textContent='Semua Postingan';document.title='Semua Postingan — All Pirate File'}
  var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)||(YT&&cnrm(x)&&cnrm(x)===cnrm(tv))})}):P.filter(function(p){return !isHid(p)});
  /* Manga / Manhwa: /manga?type=manga atau /manga?type=manhwa. Manhwa = entri yang type/label/tag-nya "Manhwa"; Manga = sisanya. */
@@ -403,7 +405,8 @@ if(list){
   var sec=function(el,list,title,href){list=list.slice(0,6);if(!el||!list.length)return;
    el.innerHTML='<div class="title"><h2>'+title+'</h2><i></i></div><div class="mg-grid">'+list.map(function(p){
     var u='/k/'+encodeURIComponent(p.slug),n=Array.isArray(p.chapters)?p.chapters.length:0,t=p.thumb||{};
-    return '<a class="mg-c" href="'+u+'"><span class="mg-m'+(p.image?'':' '+(t.cls||'t1'))+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title||p.title.slice(0,14))+'</b>')+(n?'<em class="mg-n">'+n+' ch</em>':'')+'</span><span class="mg-t">'+(isNs(p)?'<span class="mg-nsfw">NSFW</span> ':'')+esc(p.title)+'</span></a>'}).join('')+'</div><div class="sec-more"><a class="more-btn" href="'+href+'">Lihat semua</a></div>';
+    return '<div class="mg-c"><a class="mg-m'+(p.image?'':' '+(t.cls||'t1'))+'" href="'+u+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy">':'<b>'+esc(t.title||p.title.slice(0,14))+'</b>')+(n?'<em class="mg-n">'+n+' ch</em>':'')+'</a><span class="mg-t" role="button" tabindex="0">'+(isNs(p)?'<span class="mg-nsfw">NSFW</span> ':'')+esc(p.title)+'</span></div>'}).join('')+'</div><div class="sec-more"><a class="more-btn" href="'+href+'">Lihat semua</a></div>';
+   if(!el._tg){el._tg=1;var tg2=function(e){var h=e.target.closest&&e.target.closest('.mg-t');if(h&&(e.type==='click'||e.key==='Enter'||e.key===' ')){e.preventDefault();h.classList.toggle('open')}};el.addEventListener('click',tg2);el.addEventListener('keydown',tg2)}
    el.hidden=false};
   sec(mg,c.filter(function(p){return !isMh(p)}),'Manga','/manga?type=manga');
   sec(mw,c.filter(isMh),'Manhwa','/manga?type=manhwa')}).catch(function(){})}
