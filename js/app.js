@@ -130,14 +130,29 @@ function bindAudios(){var w=document.getElementById('aud');if(!w)return;
  el.addEventListener('ended',function(){play(cur+1)});
  el.addEventListener('error',function(){if(el.getAttribute('src'))now.textContent=bs[cur].textContent+' (gagal dimuat)'});
  el.src=bs[0].getAttribute('data-u');mark(0)}
-function dlist(p){var d=Array.isArray(p.download)?p.download:(p.download?[p.download]:[]);
+function dnorm(d0){var d=Array.isArray(d0)?d0:(d0?[d0]:[]);
  return d.filter(Boolean).map(function(g){
   var links=(Array.isArray(g.links)?g.links:[]).map(function(l){l=l||{};return {name:String(l.name||l.title||'Download'),url:String(l.url||'')}}).filter(function(l){return /^https?:\/\//.test(l.url)});
   return {title:g.title?String(g.title):'',links:links}}).filter(function(g){return g.links.length})}
-function downloads(p){var g=dlist(p);if(!g.length)return '';
+function dlist(p){return dnorm(p.download)}
+function dlHtml(g){if(!g.length)return '';
  return '<div class="sec"><div class="sec-h">Unduh</div><div class="sec-b">'+(/\/g\/tutorial\/?$/i.test(location.pathname)?'':'<a class="dl-tut" href="/g/tutorial" target="_blank" rel="noopener">Tutorial download</a>')+g.map(function(x){
   return '<div class="dl-card">'+(x.title?'<div class="dl-t">'+esc(x.title)+'</div>':'')+'<div class="dl-links">'+
    x.links.map(function(l){return '<a class="dl-btn" href="'+esc(l.url)+'" target="_blank" rel="noopener nofollow">'+esc(l.name)+'</a>'}).join('')+'</div></div>'}).join('')+'</div></div>'}
+function downloads(p){return dlHtml(dlist(p))}
+/* Unduhan per chapter per bahasa: chapters[i].download = {"Indonesia":[{title,links:[{name,url}]}], "English":[...]}.
+   Bentuk lain yang diterima: array biasa (berlaku untuk semua bahasa) atau satu objek {title,links}. */
+function chDlMap(c){var d=c&&c.download;if(!d)return null;
+ if(Array.isArray(d))return {'':d};
+ if(typeof d==='object'&&(d.links||d.title))return {'':[d]};
+ return typeof d==='object'?d:null}
+function chDlInner(p,lang){var n=chCur(p),L=chList(p),m=n?chDlMap(L[n-1]):null;if(!m)return '';
+ var ks=Object.keys(m),key=null,lw=String(lang||'').toLowerCase();
+ ks.forEach(function(k){if(k&&k.toLowerCase()===lw)key=k});
+ if(key===null&&m['']!==undefined)key='';
+ if(key===null&&!lw&&ks.length)key=ks[0];
+ return key===null?'':dlHtml(dnorm(m[key]))}
+function chHasDl(p){var n=chCur(p);return !!(n&&chDlMap(chList(p)[n-1]))}
 /* Tombol "Salin" di pojok kanan atas tiap kotak kode (seperti GitHub) */
 function bindCode(){
  var bs=document.querySelectorAll('.entry pre');
@@ -201,7 +216,8 @@ function galItems(g){return g.map(function(x,i){return '<a class="gal-i" href="'
 function gallery(p){var L=chList(p);if(!L.length)return galHtml(p);
  var n=chCur(p);if(!n)return chapList(p);
  var g=galHtml(p),nv=chnav(p,n);
- return CHCSS+'<h2 class="cht">'+chName(L[n-1],n-1)+'</h2>'+nv+(g||'<div class="empty">Halaman chapter ini belum tersedia.</div>')+nv}
+ var ss=gsets(p),ln=ss.length?ss[gpick(ss)].name:'';
+ return CHCSS+'<h2 class="cht">'+chName(L[n-1],n-1)+'</h2>'+nv+(g||'<div class="empty">Halaman chapter ini belum tersedia.</div>')+nv+'<div id="chdl">'+chDlInner(p,ln)+'</div>'}
 function galHtml(p){var s=gsets(p);if(!s.length)return '';var k=gpick(s);
  var sw=s.length>1?'<style>.glang{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.is-comic .glang{max-width:820px;margin:18px auto 4px}'+
   '.glang button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--head);font:inherit;font-size:13px;cursor:pointer}'+
@@ -228,6 +244,7 @@ function bindGallery(p){[].forEach.call(document.querySelectorAll('.chs'),functi
   k=n;g=sets[n].list;try{localStorage.setItem(GLK,sets[n].name)}catch(x){}
   [].forEach.call(gl.querySelectorAll('button'),function(x,j){x.className=j===n?'on':''});
   el.innerHTML=galItems(g);
+  var cd=document.getElementById('chdl');if(cd)cd.innerHTML=chDlInner(p,sets[n].name);
   if(lb){if(lb.parentNode)lb.parentNode.removeChild(lb);lb=null;document.documentElement.style.overflow=''}
   wire()};
  document.addEventListener('keydown',function(e){if(!lb||lb.hidden)return;
@@ -468,7 +485,7 @@ if(list){
    if(ty==='comic')a.classList.add('is-comic');
    /* membaca chapter (?ch=N): sampul besar & sinopsis disembunyikan agar halaman chapter langsung terlihat; info manga ada di Daftar chapter */
    var rd=ty==='comic'&&chCur(p)>0;
-   a.innerHTML=hd+(rd?'':thumb(p,true)+ent)+gallery(p)+bottomRows(p)+vd+audios(p)+downloads(p)+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
+   a.innerHTML=hd+(rd?'':thumb(p,true)+ent)+gallery(p)+bottomRows(p)+vd+audios(p)+(rd&&chHasDl(p)?'':downloads(p))+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
   bindVideos();bindAudios();bindGallery(p);bindCode();
  }
 }
