@@ -899,3 +899,9 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 
 /* judul "Topik" di menu HP (teks dari CSS) mengikuti pilihan bahasa */
 @media(max-width:760px){html[lang="en"] #topics::before{content:"Topics"}}
+
+/* Channel beranda: carousel 3 kartu yang bergulir otomatis */
+.chcar{--n:3;overflow:hidden}
+.chcar .chtrk{display:flex;gap:12px;will-change:transform}
+.chcar .chc{flex:0 0 calc((100% - 12px*(var(--n) - 1))/var(--n));min-width:0;box-sizing:border-box}
+.chcar.static .chtrk{flex-wrap:nowrap}

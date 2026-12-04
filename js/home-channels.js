@@ -37,12 +37,30 @@
    c.label=(c.fams.v?'VTuber':'')+(c.fams.v&&c.fams.y?' · ':'')+(c.fams.y?'YouTuber':'');
    return c})}
 
+ /* Carousel: tampil 3 channel (1 di layar sempit), otomatis bergulir satu per satu, urut dari yang terbaru di-update. */
+ var timer=null,GAP=12,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var perView=function(){return window.innerWidth<=560?1:3};
+ var card=function(c){var d=fmt(c.t);
+  return '<a class="chc" href="/'+encodeURIComponent(c.g)+'/'+encodeURIComponent(c.n)+'"><i'+(c.img?' style="background-image:url(\''+esc(c.img)+'\')"':'')+'>'+(c.img?'':esc(c.n.charAt(0).toUpperCase()))+'</i>'+
+   '<div><b>'+esc(c.n)+'</b><span>'+c.label+' · '+c.c+' post</span>'+(d?'<span>Terakhir: '+d+'</span>':'')+'</div></a>'};
  function draw(){
-  var a=chs.filter(function(c){return f==='all'||c.fams[f]}).sort(function(x,y){return y.c-x.c||x.n.localeCompare(y.n)}).slice(0,MAX);
-  box.querySelector('.chh-g').innerHTML=a.map(function(c){
-   var d=fmt(c.t);
-   return '<a class="chc" href="/'+encodeURIComponent(c.g)+'/'+encodeURIComponent(c.n)+'"><i'+(c.img?' style="background-image:url(\''+esc(c.img)+'\')"':'')+'>'+(c.img?'':esc(c.n.charAt(0).toUpperCase()))+'</i>'+
-    '<div><b>'+esc(c.n)+'</b><span>'+c.label+' · '+c.c+' post</span>'+(d?'<span>Terakhir: '+d+'</span>':'')+'</div></a>'}).join('')}
+  var N=perView(),trk=box.querySelector('.chh-g'),car=trk.parentNode;
+  clearInterval(timer);timer=null;
+  var a=chs.filter(function(c){return f==='all'||c.fams[f]}).sort(function(x,y){return y.t-x.t||y.c-x.c||x.n.localeCompare(y.n)});
+  var loop=a.length>N&&!reduce,list=loop?a.concat(a.slice(0,N)):a;
+  car.style.setProperty('--n',N);car.classList.toggle('static',!loop);
+  trk.style.transition='none';trk.style.transform='translateX(0)';
+  trk.innerHTML=list.map(card).join('');
+  if(!loop)return;
+  var i=0,paused=false,step=function(){var c0=trk.children[0];return c0?c0.offsetWidth+GAP:0};
+  car.onmouseenter=car.onfocusin=function(){paused=true};
+  car.onmouseleave=car.onfocusout=function(){paused=false};
+  car.ontouchstart=function(){paused=true;setTimeout(function(){paused=false},6000)};
+  trk.ontransitionend=function(){if(i>=a.length){trk.style.transition='none';i=0;trk.style.transform='translateX(0)'}};
+  timer=setInterval(function(){
+   if(paused||document.hidden||!box.isConnected)return;
+   i++;trk.style.transition='transform .6s ease';trk.style.transform='translateX(-'+(i*step())+'px)'},3500)}
+ var lastN=perView();window.addEventListener('resize',function(){var n=perView();if(n!==lastN){lastN=n;if(chs.length)draw()}});
  Promise.all([fetch('/data/channel.json').then(function(r){return r.json()}),
   fetch('/data/tag-info.json').then(function(r){return r.json()}).catch(function(){return {}})]).then(function(rs){
   var d=rs[0],ti=rs[1]||{},TI={};
@@ -54,7 +72,7 @@
   c.img=(CI[c.n]||(t&&typeof t.image==='string'&&/^(https?:\/\/|\/(?!\/))/.test(t.image)?t.image:''))||''});
   var nv=chs.filter(function(c){return c.fams.v}).length,ny=chs.filter(function(c){return c.fams.y}).length;
   box.innerHTML='<div class="title"><h2>Channel</h2><i></i></div>'+
-   '<div class="chtabs" role="tablist"><button type="button" class="on" data-f="all">Semua <b>'+chs.length+'</b></button><button type="button" data-f="v">VTuber <b>'+nv+'</b></button><button type="button" data-f="y">YouTuber <b>'+ny+'</b></button></div><div class="chgrid chh-g"></div><div class="sec-more"><a class="more-btn" href="/channels">Lihat semua</a></div>';
+   '<div class="chtabs" role="tablist"><button type="button" class="on" data-f="all">Semua <b>'+chs.length+'</b></button><button type="button" data-f="v">VTuber <b>'+nv+'</b></button><button type="button" data-f="y">YouTuber <b>'+ny+'</b></button></div><div class="chcar"><div class="chtrk chh-g"></div></div><div class="sec-more"><a class="more-btn" href="/channels">Lihat semua</a></div>';
   [].forEach.call(box.querySelectorAll('.chtabs button'),function(b){b.onclick=function(){f=b.getAttribute('data-f');
    [].forEach.call(box.querySelectorAll('.chtabs button'),function(x){x.className=x===b?'on':''});draw()}});
   draw();box.hidden=false}).catch(function(){})
