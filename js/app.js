@@ -412,10 +412,10 @@ if(list){
   if(HOME){pg.innerHTML=a.length>PER?'<a class="more-btn" href="/?all=1">Lihat semua</a>':'';return}
   if(pages<2){pg.innerHTML='';return}
   /* nomor halaman: jendela 8 angka (1-8). Tetap 1-8 sampai halaman 8, lalu bergeser satu per satu (2-9, 3-10, ...) */
-  var h='<button type="button" data-p="'+(page-1)+'"'+(page<2?' disabled':'')+' aria-label="Sebelumnya">\u2039</button>',W=8,st=Math.max(1,page-W+2),en=Math.min(pages,st+W-1);
+  var h='<button type="button" data-p="1"'+(page<2?' disabled':'')+' aria-label="Halaman pertama" title="Halaman pertama">\u00ab</button><button type="button" data-p="'+(page-1)+'"'+(page<2?' disabled':'')+' aria-label="Sebelumnya">\u2039</button>',W=8,st=Math.max(1,page-W+2),en=Math.min(pages,st+W-1);
   st=Math.max(1,en-W+1);
   for(var n=st;n<=en;n++)h+='<button type="button" data-p="'+n+'"'+(n===page?' class="on" aria-current="page"':'')+'>'+n+'</button>';
-  h+='<button type="button" data-p="'+(page+1)+'"'+(page>=pages?' disabled':'')+' aria-label="Berikutnya">\u203a</button>';
+  h+='<button type="button" data-p="'+(page+1)+'"'+(page>=pages?' disabled':'')+' aria-label="Berikutnya">\u203a</button><button type="button" data-p="'+pages+'"'+(page>=pages?' disabled':'')+' aria-label="Halaman terakhir" title="Halaman terakhir">\u00bb</button>';
   pg.innerHTML=h};
  pg.onclick=function(e){var b=e.target.closest&&e.target.closest('button[data-p]');if(!b||b.disabled)return;
   page=parseInt(b.getAttribute('data-p'),10);history.pushState(null,'',pageUrl(page));render(data);
