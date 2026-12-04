@@ -926,3 +926,9 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 .mg-t,.posts.mgl .post h3.mt{-webkit-line-clamp:1!important;cursor:pointer}
 .mg-t.open,.posts.mgl .post h3.mt.open{-webkit-line-clamp:unset!important;display:block}
 .posts.mgl .post h3.mt:hover,.mg-t:hover{color:var(--link)}
+
+/* judul manga: 1 baris tetap; saat diklik, judul lengkap muncul sebagai kotak yang menimpa bagian bawahnya */
+.mg-t,.posts.mgl .post h3.mt{display:block!important;position:relative;height:1.35em;overflow:visible!important;-webkit-line-clamp:unset!important;line-height:1.35}
+.mg-tx,.mt-x{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mg-t.open,.posts.mgl .post h3.mt.open{z-index:30}
+.mg-t.open .mg-tx,.posts.mgl .post h3.mt.open .mt-x{position:absolute;left:0;right:0;top:0;white-space:normal;overflow:visible;text-overflow:clip;padding:6px 8px 8px;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.5);color:var(--head);overflow-wrap:anywhere}
