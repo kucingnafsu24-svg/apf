@@ -24,7 +24,7 @@ function ed(a,b,max){
  return p[bl]}
 /* kata mirip: salah ketik 1-2 huruf, atau awalan kata yang mirip */
 function near(tk,w){
- w=norm(w);var n=w.length,max=n<=2?0:n<=6?1:2;if(!n)return false;
+ w=norm(w);var n=w.length,max=n<=2?0:n<=4?1:2;if(!n)return false;
  return tk.some(function(t){
   if(t.indexOf(w)>-1)return true;
   if(!max||(n===3&&t.length<4))return false;
@@ -152,7 +152,7 @@ function vocab(){
 function exactWord(w){
  if(EX[w]!=null)return EX[w];
  return EX[w]=posts.some(function(p){return p.lx.indexOf(w)>-1||p.lt.indexOf(w)>-1||p.ll.indexOf(w)>-1||p.la.indexOf(w)>-1||p.le.indexOf(w)>-1})}
-function tol(n){return n<=2?0:n<=6?1:2}
+function tol(n){return n<=2?0:n<=4?1:2}
 function suggest(q){
  if(!posts||!posts.length)return null;
  var P=parse(q),V=vocab(),changed=false,out=[];
