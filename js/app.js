@@ -328,8 +328,8 @@ function card(p){
  if(YT)return ytKind(p)==='post'?ytPost(p):ytCard(p);
  var ns=MODE.comic&&[p.type].concat(p.labels||[],Object.keys(p.tags||{}).reduce(function(s,k){return s.concat(p.tags[k])},[])).some(function(x){return /^(nsfw|r-?18|18\+)$/i.test(String(x||'').trim())});
  return '<article class="post"><div>'+(p.sponsored?'<div class="tag">Sponsored</div>':meta(p))+
- (MODE.comic?'<h3 class="mt" role="button" tabindex="0"><span class="mt-x">'+(ns?'<span class="mg-nsfw">NSFW</span> ':'')+esc(p.title)+'</span></h3>':'<h3><a href="'+MODE.base+encodeURIComponent(p.slug)+'">'+esc(p.title)+'</a></h3>')+(p.excerpt?'<p>'+esc(p.excerpt)+'</p>':'')+
- '<a class="more" href="'+MODE.base+encodeURIComponent(p.slug)+'">Read more</a>'+'</div>'+thumb(p)+'</article>'}
+ (MODE.comic?'<h3 class="mt" role="button" tabindex="0"><span class="mt-x">'+esc(p.title)+'</span></h3>':'<h3><a href="'+MODE.base+encodeURIComponent(p.slug)+'">'+esc(p.title)+'</a></h3>')+(p.excerpt?'<p>'+esc(p.excerpt)+'</p>':'')+
+ '<a class="more" href="'+MODE.base+encodeURIComponent(p.slug)+'">Read more</a>'+'</div>'+(ns?thumb(p).replace(/(class="thumb[^"]*">)/,'$1<span class="mg-nsfw mg-nb">NSFW</span>'):thumb(p))+'</article>'}
 
 var L={},Lk={};P.forEach(function(p){p.labels.forEach(function(l){var k=String(l).toLowerCase();if(!Lk[k]){Lk[k]=1;L[l]=1}})});
 if($('pop')){
@@ -409,7 +409,7 @@ if(list){
   var sec=function(el,list,title,href){list=list.slice(0,6);if(!el||!list.length)return;
    el.innerHTML='<div class="title"><h2>'+title+'</h2><i></i></div><div class="mg-grid">'+list.map(function(p){
     var u='/k/'+encodeURIComponent(p.slug),n=Array.isArray(p.chapters)?p.chapters.length:0,t=p.thumb||{};
-    return '<div class="mg-c"><a class="mg-m'+(p.image?'':' '+(t.cls||'t1'))+'" href="'+u+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy">':'<b>'+esc(t.title||p.title.slice(0,14))+'</b>')+(n?'<em class="mg-n">'+n+' ch</em>':'')+'</a><span class="mg-t" role="button" tabindex="0"><span class="mg-tx">'+(isNs(p)?'<span class="mg-nsfw">NSFW</span> ':'')+esc(p.title)+'</span></span></div>'}).join('')+'</div><div class="sec-more"><a class="more-btn" href="'+href+'">Lihat semua</a></div>';
+    return '<div class="mg-c"><a class="mg-m'+(p.image?'':' '+(t.cls||'t1'))+'" href="'+u+'">'+(isNs(p)?'<span class="mg-nsfw mg-nb">NSFW</span>':'')+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title||p.title.slice(0,14))+'</b>')+(n?'<em class="mg-n">'+n+' ch</em>':'')+'</a><span class="mg-t" role="button" tabindex="0"><span class="mg-tx">'+esc(p.title)+'</span></span></div>'}).join('')+'</div><div class="sec-more"><a class="more-btn" href="'+href+'">Lihat semua</a></div>';
    if(!el._tg){el._tg=1;var tg2=function(e){var h=e.target.closest&&e.target.closest('.mg-t');if(h&&(e.type==='click'||e.key==='Enter'||e.key===' ')){e.preventDefault();var o=h.classList.contains('open');apfCloseTitles();if(!o)h.classList.add('open')}};el.addEventListener('click',tg2);el.addEventListener('keydown',tg2)}
    el.hidden=false};
   sec(mg,c.filter(function(p){return !isMh(p)}),'Manga','/manga?type=manga');

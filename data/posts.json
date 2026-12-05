@@ -1,24 +1,55 @@
 [
-     {
-    "slug": "237",
-    "title": "ニヤニヤ教授",
+       {
+    "slug": "238",
+    "title": "Hifumi",
     "author": "Admin",
-    "date": "2026-12-04",
-    "image": "/images/ニヤニヤ教授/1.webp",
-    "imageFull": "/images/ニヤニヤ教授/1.jpeg",
-    "excerpt": "My coloring has improved a lot. PSD Pack",
-    "content": "<img src='/images/ニヤニヤ教授/2.webp' data-full='/images/ニヤニヤ教授/2.png' loading='lazy'>\n<img src='/images/ニヤニヤ教授/3.webp' data-full='/images/ニヤニヤ教授/3.png' loading='lazy'>\nMy coloring has improved a lot.\nPSD Pack",
+    "date": "2026-12-05",
+    "image": "/images/Hifumi/1.webp",
+    "imageFull": "/images/Hifumi/1.jpeg",
+    "excerpt": "Practice. PSD Pack",
+    "content": "<img src='/images/Hifumi/2.webp' data-full='/images/Hifumi/2.png' loading='lazy'>\n<img src='/images/Hifumi/3.webp' data-full='/images/Hifumi/3.png' loading='lazy'>\nPractice.\nPSD Pack",
     "tags": {
       "Artist": ["Redcomet"],
       "Parody": ["Blue Archive", "BA"],
-      "Character": ["Misono Mika", "Mika(BA)"],
-      "tag": ["green eyes", "yellow hair", "bunny girl", "bikii", "micro bikini", "blonde", "white bikini", "smile", "nude", "flat chest", "long hair", "very long hair", "pink nipple", "pink breast", "small breast"],
+      "Character": ["Misono Mika", "Hifumi(BA)", "Hifumi"],
+      "tag": ["yellow eyes", "pink hair","bikini", "micro bikini", "big tits", "white bikini", "smile", "nude", "big chest", "long hair", "very long hair", "pink nipple", "pink breast", "big breast"],
       "Language": ["Textless"],
       "Category": ["Art", "PSD"]
     },
     "download": [
       {
-        "title": "ニヤニヤ教授",
+        "title": "Hifumi",
+        "links": [
+          {"name": "Pixeldrain","url": "https://sfl.gl/aIvVYB"},
+          {"name": "gdrive","url": "https://sfl.gl/b7IKfy"},
+          {"name": "vexfile", "url": "https://sfl.gl/d8p2X"},
+          {"name": "mega", "url": "https://sfl.gl/aXTZ"},
+          {"name": "Dropbox","url": "https://sfl.gl/oVdmD" },
+          {"name": "Pcloud", "url": "https://sfl.gl/1ri6s5"}
+        ]
+      }
+    ]
+  },
+     {
+    "slug": "237",
+    "title": "Mika",
+    "author": "Admin",
+    "date": "2026-12-05",
+    "image": "/images/Mika/1.webp",
+    "imageFull": "/images/Mika/1.jpeg",
+    "excerpt": "Practice More PSD Pack",
+    "content": "<img src='/images/Mika/2.webp' data-full='/images/Mika/2.png' loading='lazy'>\n<img src='/images/Mika/3.webp' data-full='/images/Mika/3.png' loading='lazy'>\nPractice More.\nPSD Pack",
+    "tags": {
+      "Artist": ["Redcomet"],
+      "Parody": ["Blue Archive", "BA"],
+      "Character": ["Misono Mika", "Mika(BA)", "Mika"],
+      "tag": ["yellow eyes", "pink hair","bikini", "micro bikini", "big tits", "white bikini", "smile", "nude", "big chest", "long hair", "very long hair", "pink nipple", "pink breast", "big breast"],
+      "Language": ["Textless"],
+      "Category": ["Art", "PSD"]
+    },
+    "download": [
+      {
+        "title": "Mika",
         "links": [
           {"name": "Pixeldrain","url": "https://sfl.gl/35dc7"},
           {"name": "gdrive","url": "https://sfl.gl/hhjMF"},
@@ -43,7 +74,7 @@
       "Artist": ["Redcomet"],
       "Parody": ["Blue Archive", "BA"],
       "Character": ["Professor Niyaniya"],
-      "tag": ["green eyes", "yellow hair", "bunny girl", "bikii", "micro bikini", "blonde", "white bikini", "smile", "nude", "flat chest", "long hair", "very long hair", "pink nipple", "pink breast", "small breast"],
+      "tag": ["green eyes", "yellow hair", "bikini", "micro bikini", "blonde", "white bikini", "smile", "nude", "flat chest", "long hair", "very long hair", "pink nipple", "pink breast", "small breast"],
       "Language": ["Textless"],
       "Category": ["Art", "PSD"]
     },
