@@ -934,3 +934,9 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 /* NSFW: lencana di dalam thumbnail */
 .mg-nb{position:absolute;top:6px;left:6px;margin:0;z-index:3;vertical-align:baseline;pointer-events:none}
 .posts.mgl .post .thumb{position:relative}
+
+/* hover (mouse): judul lengkap muncul seperti nhentai; klik tetap berlaku untuk layar sentuh */
+@media(hover:hover){
+.mg-c:hover .mg-t,.posts.mgl .post:hover h3.mt{z-index:30}
+.mg-c:hover .mg-tx,.posts.mgl .post:hover .mt-x{position:absolute;left:0;right:0;top:0;white-space:normal;overflow:visible;text-overflow:clip;padding:6px 8px 8px;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.5);color:var(--head);overflow-wrap:anywhere}
+}
