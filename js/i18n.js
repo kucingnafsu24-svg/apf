@@ -5,7 +5,7 @@
 (function(){
  var D={
   'Postingan Terakhir':'Latest Posts','Semua Postingan':'All Posts','Lihat semua':'View all','Manga Terbaru':'Latest Manga','Manhwa Terbaru':'Latest Manhwa','Channel':'Channels',
-  'Trending':'Trending','Memuat…':'Loading…','Tidak ada artikel.':'No articles.','Read more':'Read more',
+  'Trending':'Trending','Mungkin maksud Anda:':'Did you mean:','Memuat…':'Loading…','Tidak ada artikel.':'No articles.','Read more':'Read more',
   'Cari artikel…':'Search articles…','Cari':'Search','Menu topik':'Topics menu','Ganti tampilan':'Change view',
   'Sebelumnya':'Previous','Halaman pertama':'First page','Halaman terakhir':'Last page','Berikutnya':'Next','Ikuti Kami':'Follow Us','Dukung Kami':'Support Us',
   'Tersimpan':'Saved','Postingan tersimpan':'Saved posts','Artist favorit':'Favorite artists','Tersimpan & favorit':'Saved & favorites','Simpan':'Save','Topik':'Topics',
@@ -24,7 +24,7 @@
     Mode EN -> tampil bentuk Inggris, mode ID -> tampil bentuk Indonesia (huruf besar-kecil tidak berpengaruh).
     Tambah tag baru dengan satu baris pasangan; tag yang sama di kedua bahasa tidak perlu ditulis. */
  var TAGS=[['Art','Gambar'],['Animation','Animasi'],['2d animation','Animasi 2D'],['3d animation','Animasi 3D'],['Livestream','Siaran Langsung'],
-  ['YouTube Membership','Langganan YouTube'],['Original Soundtrack','Soundtrack original'],['Cspfile','Cspfile'],['Comics','Komik'],['Others','Lainnya'],
+  ['YouTube Membership','Langganan YouTube'],['Original Soundtrack','Soundtrack Asli'],['Cspfile','Cspfile'],['Comics','Komik'],['Others','Lainnya'],
   ['General','Umum'],
   /* dari data/channel.json: grup Language & Category, serta tag */
   ['Indonesian','Bahasa Indonesia'],['Japanese','Bahasa Jepang'],['English','Bahasa Inggris'],['Membership','Keanggotaan'],['Music','Musik'],['Course','Kursus'],['Free talk','Bincang Bebas'],['freetalk','Bincang Bebas'],
@@ -46,7 +46,7 @@
   ['swimsuit','baju renang'],['stockings','stoking'],['stocking','stoking'],['jacket','jaket'],['dress','gaun'],['apron','celemek'],['coat','mantel'],['bracelet','gelang'],['belt','sabuk'],['makeup','riasan'],
   ['smile','senyum'],['horn','tanduk'],['horns','tanduk'],['tail','ekor'],['tails','ekor'],['nun','biarawati'],['tattoo','tato'],['pajamas','piyama'],['cute','imut'],['fish','ikan'],['onsen','pemandian air panas'],
   ['bedtime','waktu tidur'],['filming','pengambilan gambar'],['uncensored','tanpa sensor'],['Oldman','pria tua'],['adventure','petualangan'],['simulation','simulasi'],['female protagonist','protagonis perempuan'],
-  ['male mc','MC laki-laki'],['female mc','MC perempuan'],['love','cinta'],['elf','elf']['big breast','payudara besar'], ['pregnant','hamil'], ['impregnation','menghamili'], ['kissing','mencium']],TI={};
+  ['male mc','MC laki-laki'],['female mc','MC perempuan'],['love','cinta'],['elf','elf'], ['big penis','penis besar'],['pregnant','hamil'], ['impregnation','menghamili'], ['big breast','payudara besar'], ['big oppai','oppai yg besar'],],TI={};
  TAGS.forEach(function(p){if(p[0]!==p[1]){D[p[1]]=p[0];TI[p[0].toLowerCase()]=p[1]}});
  var DL={};Object.keys(D).forEach(function(k){DL[k.toLowerCase()]=D[k]});
  function trI(t){var e=TI[t.toLowerCase()];return e===undefined?t:e}

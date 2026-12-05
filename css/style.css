@@ -940,3 +940,11 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 .mg-c:hover .mg-t,.posts.mgl .post:hover h3.mt{z-index:30}
 .mg-c:hover .mg-tx,.posts.mgl .post:hover .mt-x{position:absolute;left:0;right:0;top:0;white-space:normal;overflow:visible;text-overflow:clip;padding:6px 8px 8px;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.5);color:var(--head);overflow-wrap:anywhere}
 }
+
+/* "Mungkin maksud Anda" */
+.sr-did{margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;color:var(--alt)}
+.sr-did a{color:var(--link)}.sr-did b{font-weight:700}
+.sg-did{display:block;padding:9px 12px;font-size:13px;color:var(--alt);border-bottom:1px solid var(--line)}
+.sg-did b{color:var(--link)}.sg-did.hi,.sg-did:hover{background:rgba(255,255,255,.06)}
+.sg-did span,.sg-did b{display:inline}
+.sres a.sg-did span,.sres a.sg-did b{display:inline!important;font-size:13px;margin:0}.sres a.sg-did b{color:var(--link)}

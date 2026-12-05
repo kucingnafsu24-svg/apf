@@ -59,7 +59,7 @@ function load(){
    var text=String(tmp.value).replace(/\s+/g,' ').trim(),ex=String(p.excerpt||''),labels=labs.length?labs:['Umum'];
    return {b:p._b||MODE.base,slug:String(p.slug||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).toLowerCase(),
     title:title,author:author,labels:labels,date:String(p.date||''),excerpt:ex,image:p.image||'',text:text,
-    tgl:tgl,tall:tall,ltk:toks(title),
+    tgl:tgl,tgo:tgo,tall:tall,ltk:toks(title),ltg:toks(labels.concat(tall).join(' ')),lak:toks(author),
     lt:lower(title),ll:labels.concat(tall).join(' ').toLowerCase(),la:lower(author),le:lower(ex),lx:lower(text)}});
   return posts}).catch(function(){posts=[];return posts});
  return loading;
@@ -125,6 +125,8 @@ function run(o){
    if(p.le.indexOf(w)>-1)s+=2;
    if(p.lx.indexOf(w)>-1)s+=1;
    if(!s&&near(p.ltk,w))s+=3;
+   if(!s&&near(p.ltg,w))s+=2;
+   if(!s&&near(p.lak,w))s+=2;
    if(!s)return;
    score+=s}
   out.push({p:p,s:score});
@@ -137,6 +139,48 @@ function run(o){
   return a.p.date<b.p.date?1:a.p.date>b.p.date?-1:0});
  return out.map(function(x){return x.p});
 }
+/* ---- "Mungkin maksud Anda": kata yang salah ketik dicocokkan ke kosakata judul, tag, artist, label, author ---- */
+var VOC=null,EX={},DM={};
+function vocab(){
+ if(VOC)return VOC;var tk={},ph={};
+ posts.forEach(function(p){
+  [p.ltk,p.ltg,p.lak].forEach(function(a){a.forEach(function(t){if(t.length>1)tk[t]=(tk[t]||0)+1})});
+  var vs=[p.author].concat(p.labels);Object.keys(p.tgo).forEach(function(k){vs=vs.concat(p.tgo[k])});
+  var orig=[p.title,p.author].concat(p.labels,vs);orig.forEach(function(o){String(o).split(/[^\p{L}\p{N}]+/u).forEach(function(w){var n=norm(w);if(n&&!DM[n])DM[n]=w})});
+  vs.forEach(function(v){var n=norm(v).replace(/\s+/g,' ').trim();if(n.length>3&&!ph[n])ph[n]={d:String(v),c:0};if(ph[n])ph[n].c++})});
+ VOC={tk:tk,tl:Object.keys(tk),ph:ph,pl:Object.keys(ph)};return VOC}
+function exactWord(w){
+ if(EX[w]!=null)return EX[w];
+ return EX[w]=posts.some(function(p){return p.lx.indexOf(w)>-1||p.lt.indexOf(w)>-1||p.ll.indexOf(w)>-1||p.la.indexOf(w)>-1||p.le.indexOf(w)>-1})}
+function tol(n){return n<=2?0:n<=6?1:2}
+function suggest(q){
+ if(!posts||!posts.length)return null;
+ var P=parse(q),V=vocab(),changed=false,out=[];
+ P.toks.forEach(function(t){
+  if(t.type!=='word'||/\s/.test(t.raw)){out.push(fmtTok(t));return}
+  var w=norm(t.w),n=w.length,max=tol(n);
+  if(!max||exactWord(lower(t.w))){out.push(fmtTok(t));return}
+  var best=null,bd=9,bc=0;
+  V.tl.forEach(function(c){
+   if(Math.abs(c.length-n)>max||c===w)return;
+   var d=ed(c,w,max);if(d<=max&&(d<bd||(d===bd&&V.tk[c]>bc))){best=c;bd=d;bc=V.tk[c]}});
+  if(best){changed=true;out.push(DM[best]||best)}else out.push(fmtTok(t))});
+ if(changed)return build2(out);
+ /* seluruh teks mirip satu nama tag / artist / label (mis. spasi hilang) */
+ var all=P.words.join(' ');if(P.words.length&&P.ops.length===0){
+  var a=norm(all).replace(/\s+/g,' ').trim(),m=tol(a.length),b2=null,bd2=9;
+  if(m&&a.length>3&&!V.ph[a]){V.pl.forEach(function(c){
+   if(Math.abs(c.length-a.length)>m)return;
+   var d=Math.min(ed(c,a,m),ed(c.replace(/ /g,''),a.replace(/ /g,''),m));
+   if(d<=m&&(d<bd2||(d===bd2&&V.ph[c].c>(b2?V.ph[b2].c:0)))){b2=c;bd2=d}});
+   if(b2)return V.ph[b2].d}}
+ return null}
+function build2(a){return a.join(' ')}
+function didYou(q,cls){
+ var s=suggest(q);if(!s||lower(s)===lower(String(q).trim()))return '';
+ var u=MODE.home+'?q='+encodeURIComponent(s);
+ return cls==='sg'?'<a class="sg-did" data-nav="1" href="'+esc(u)+'"><span>Mungkin maksud Anda:</span> <b>'+esc(s)+'</b></a>'
+  :'<div class="sr-did"><span>Mungkin maksud Anda:</span> <a href="'+esc(u)+'"><b>'+esc(s)+'</b></a></div>'}
 function hl(text,t){
  var h=esc(text);if(!t.length)return h;
  return h.replace(new RegExp('('+t.map(function(w){return escRe(esc(w))}).join('|')+')','gi'),'<mark>$1</mark>');
@@ -238,6 +282,7 @@ function refresh(){
   if(!tq){h+=histRows()+opRows('',false)}
   else{
    h+=headRow(tq);
+   if(!lt&&!(part&&part.key))h+=didYou(tq,'sg');
    if(lt){
     h+=actRows(lt);
     var vv=vals[lt.key]||{},found=Object.keys(vv).filter(function(v){return lower(v)===lower(lt.raw)})[0];
@@ -337,7 +382,7 @@ if(qp&&box){
    if(tk.type!=='op')return '';
    var tg=P.toks.map(function(x,j){return j===i?Object.assign({},x,{neg:!x.neg}):x}),rm=P.toks.filter(function(x,j){return j!==i});
    return '<span class="chip '+(tk.neg?'exc':'inc')+'"><a class="chip-t" href="'+esc(qurl(tg))+'" title="Sertakan / kecualikan">'+(tk.neg?'−':'+')+' '+esc(tk.key)+': '+esc(tk.raw)+'</a><a class="chip-x" href="'+esc(qurl(rm))+'" aria-label="Hapus filter">✕</a></span>'}).join('');
-  box.innerHTML=(chips?'<div class="sg-chips sr-chips">'+chips+'</div>':'')+'<div class="sm-list sr">'+(r.length?r.map(function(p){
+  box.innerHTML=didYou(qp,'sr')+(chips?'<div class="sg-chips sr-chips">'+chips+'</div>':'')+'<div class="sm-list sr">'+(r.length?r.map(function(p){
    return '<a class="sm-item" href="'+esc(href(p))+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+
     '<div><b>'+hl(p.title,t)+'</b><small>'+esc(p.labels.join(' / '))+(p.date?' · '+esc(fmt(p.date)):'')+' · '+esc(p.author)+'</small><p>'+snippet(p,t)+'</p></div></a>'}).join(''):
    '<div class="sm-empty">Tidak ada artikel yang cocok. Coba kata lain atau hapus salah satu filter.</div>')+'</div>';
