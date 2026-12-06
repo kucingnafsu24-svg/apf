@@ -948,3 +948,7 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 .sg-did b{color:var(--link)}.sg-did.hi,.sg-did:hover{background:rgba(255,255,255,.06)}
 .sg-did span,.sg-did b{display:inline}
 .sres a.sg-did span,.sres a.sg-did b{display:inline!important;font-size:13px;margin:0}.sres a.sg-did b{color:var(--link)}
+
+/* ===== Ukuran gambar isi artikel: versi .webp kecil/biasa, klik -> file asli tampil lebih besar ===== */
+.entry img[src$=".webp" i]{width:auto;max-width:min(100%,520px);height:auto;max-height:none}
+.entry img.is-orig{width:100%;max-width:100%;height:auto;max-height:none}
