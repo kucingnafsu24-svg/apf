@@ -642,6 +642,29 @@
       }
     ]
   },
+  "Parody:Blue Archive": {
+    "alias": ["Parody:BA"],
+    "name": "Blue Archive",
+    "banner": "/images/Blue Archive/banner.webp",
+    "image": "/images/Blue Archive/1.webp",
+    "desc": "A free-to-play, anime-style tactical RPG featuring a gacha system, developed by Nexon Games and first released in February 2021 for mobile devices, with a version also available on PC (Steam).",
+    "info": {
+      "Developer": ["Nexon Games","MX Studio branch"],
+      "Publisher": ["Yostar","Nexon"]
+    },
+    "links": [
+      {"name": "Official Website","url": "https://www.nexon.com/main/en/Blue%20Archive/details"},
+      {"name": "Community","url": "https://forum.nexon.com/bluearchive-en/"},
+      {"name": "Official Website JP","url": "https://bluearchive.jp/"},
+      {"name": "Facebook","url": "https://www.facebook.com/EN.BlueArchive/"},
+      {"name": "Instagram","url": "https://www.instagram.com/en.bluearchive/"},
+      {"name": "X","url": "https://x.com/EN_BlueArchive"},
+      {"name": "X","url": "https://x.com/Blue_ArchiveJP"},
+      {"name": "Discord","url": "https://discord.com/invite/bluearchiveglobal"},
+      {"name": "Youtube","url": "https://www.youtube.com/@bluearchive_Global"},
+      {"name": "Youtube JP","url": "https://www.youtube.com/channel/UCmgf8DJrAXFnU7j3u0kklUQ"}
+    ]
+  },
   "Game Pc:Ender Magnolia": {
     "alias": ["Mod:Ender Magnolia"],
     "name": "Ender Magnolia",
