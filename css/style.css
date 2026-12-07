@@ -952,3 +952,7 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 /* ===== Ukuran gambar isi artikel: versi .webp kecil/biasa, klik -> file asli tampil lebih besar ===== */
 .entry img[src$=".webp" i]{width:auto;max-width:min(100%,520px);height:auto;max-height:none}
 .entry img.is-orig{width:100%;max-width:100%;height:auto;max-height:none}
+
+/* ===== Thumbnail besar di atas artikel: kotak mengikuti bentuk gambar (tidak ada bidang abu-abu di kiri/kanan) ===== */
+.article>.thumb:has(img),#article div.thumb:has(img){width:fit-content!important;max-width:100%;background:none!important;margin-left:0;margin-right:auto}
+.article>.thumb:has(img) img,#article div.thumb:has(img) img{width:auto;max-width:100%;height:auto;max-height:min(640px,80vh);object-fit:contain}
