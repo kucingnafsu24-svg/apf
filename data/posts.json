@@ -1,12 +1,53 @@
 [
+        {
+    "slug": "253",
+    "title": "Aino Live2d",
+    "author": "Admin",
+    "date": "2026-12-07",
+    "image": "/images/Aino Live2d/1.webp",
+    "imageFull": "/images/2021 Aino Live2d/1.png",
+    "excerpt": "Aino live2d from Genshin Impact",
+    "tags": {
+      "Artist": ["P4radox", "artieswhocries", "par4dox", "泣くアーティスト"],
+      "Parody": ["genshin impact"],
+      "Character":["Aino"],
+      "tag": ["pink hair", "purple eyes", "sole female", "sole male", "lolicon", "loli", "shoes", "socks", "jacket", "long hair", "very long hair", "big penis", "ahegao", "big dick", "pink nipple", "pink breast", "small breast", "flat chest"],
+      "Language": ["Textless"],
+      "Category": ["Art"]
+    },
+        "videoTitle": "Aino Live2d",
+    "videos": [
+      {
+        "title": "Aino",
+        "servers": [
+          {"name": "Server 1", "url": "https://my3cloud.com/e/9i9gko572np7"},
+          {"name": "Server 2", "url": "https://streamtape.com/e/PXaeJpJlY4I07wZ/"},
+          {"name": "Server 3", "url": "https://mxdrop.click/e/k009l61nbz4j8p"}
+        ]
+      }
+    ],
+    "download": [
+      {
+        "title": "Aino Live2d",
+        "links": [
+          {"name": "Pixeldrain","url": "https://sfl.gl/E8gc"},
+          {"name": "gdrive","url": "https://sfl.gl/SuKbEiQr"},
+          {"name": "vexfile", "url": "https://sfl.gl/BSCZ"},
+          {"name": "mega", "url": "https://sfl.gl/xHSHUhu"},
+          {"name": "Dropbox","url": "https://sfl.gl/6777s" },
+          {"name": "Pcloud", "url": "https://sfl.gl/3O7QvYUW"}
+        ]
+      }
+    ]
+  },
       {
     "slug": "252",
     "title": "2021 Collection",
     "author": "Admin",
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "image": "/images/2021 Collection/1.webp",
     "imageFull": "/images/2021 Collection/1.png",
-    "excerpt": "Art Ruby",
+    "excerpt": "Art 2021 P4aradox",
     "content": "<img src='/images/2021 Collection/2.webp' data-full='/images/2021 Collection/2.png' loading='lazy'>\n<img src='/images/2021 Collection/3.webp' data-full='/images/2021 Collection/3.png' loading='lazy'>\n<img src='/images/2021 Collection/4.webp' data-full='/images/2021 Collection/4.png' loading='lazy'>\n<img src='/images/2021 Collection/5.webp' data-full='/images/2021 Collection/5.png' loading='lazy'>\n<img src='/images/2021 Collection/6.webp' data-full='/images/2021 Collection/6.png' loading='lazy'>\n<img src='/images/2021 Collection/7.webp' data-full='/images/2021 Collection/7.png' loading='lazy'>\n<img src='/images/2021 Collection/8.webp' data-full='/images/2021 Collection/8.png' loading='lazy'>\n<img src='/images/2021 Collection/9.webp' data-full='/images/2021 Collection/9.png' loading='lazy'>\n<img src='/images/2021 Collection/10.webp' data-full='/images/2021 Collection/10.png' loading='lazy'>\n<img src='/images/2021 Collection/11.webp' data-full='/images/2021 Collection/11.png' loading='lazy'>\n<img src='/images/2021 Collection/12.webp' data-full='/images/2021 Collection/12.png' loading='lazy'>\n<img src='/images/2021 Collection/13.webp' data-full='/images/2021 Collection/13.png' loading='lazy'>\n<img src='/images/2021 Collection/14.webp' data-full='/images/2021 Collection/14.png' loading='lazy'>\n<img src='/images/2021 Collection/15.webp' data-full='/images/2021 Collection/15.png' loading='lazy'>\n<img src='/images/2021 Collection/16.webp' data-full='/images/2021 Collection/16.png' loading='lazy'>\n<img src='/images/2021 Collection/17.webp' data-full='/images/2021 Collection/17.png' loading='lazy'>\n<img src='/images/2021 Collection/18.webp' data-full='/images/2021 Collection/18.png' loading='lazy'>\n<img src='/images/2021 Collection/19.webp' data-full='/images/2021 Collection/19.png' loading='lazy'>\n<img src='/images/2021 Collection/20.webp' data-full='/images/2021 Collection/20.png' loading='lazy'>\n<img src='/images/2021 Collection/21.webp' data-full='/images/2021 Collection/21.png' loading='lazy'>",
     "tags": {
       "Artist": ["P4radox", "artieswhocries", "par4dox", "泣くアーティスト"],
@@ -34,7 +75,7 @@
     "slug": "251",
     "title": "112 Ruby",
     "author": "Admin",
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "image": "/images/112 Ruby/1.webp",
     "imageFull": "/images/112 Ruby/1.png",
     "excerpt": "Art Ruby",
@@ -64,7 +105,7 @@
     "slug": "250",
     "title": "111vKai",
     "author": "Admin",
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "image": "/images/111vKai/1.webp",
     "imageFull": "/images/111vKai/1.png",
     "excerpt": "Art Kai",
@@ -94,7 +135,7 @@
     "slug": "249",
     "title": "Ruri Live2d",
     "author": "Admin",
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "image": "/images/Ruri Live2d/1.webp",
     "imageFull": "/images/Ruri Live2d/1.png",
     "excerpt": "Ruri Tanigawa Live2d From Ruri no Hoseki",
