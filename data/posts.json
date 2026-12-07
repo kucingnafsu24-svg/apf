@@ -1,4 +1,66 @@
 [
+      {
+    "slug": "325",
+    "title": "Makaino Ririmu",
+    "author": "Admin",
+    "date": "2026-12-07",
+    "image": "/images/Makaino Ririmu/1.webp",
+    "imageFull": "/images/Makaino Ririmu/1.jpeg",
+    "excerpt": "Art Makaino Ririmu from Hololive",
+    "content": "<img src='/images/Makaino Ririmu/2.webp' data-full='/images/Makaino Ririmu/2.jpeg' loading='lazy'>\n<img src='/images/Makaino Ririmu/3.webp' data-full='/images/Makaino Ririmu/3.jpeg' loading='lazy'>",
+    "tags": {
+      "Artist": ["P4radox", "artieswhocries", "par4dox", "泣くアーティスト"],
+      "Parody": ["NIJISANJI"],
+      "Character":["Makaino Ririmu"],
+      "tag": ["red hair", "yellow hair", "orange hair", "red eyes", "sole female", "cow", "bikini cow", "stockings", "Stocking", "handsock cow", "stocking cow", "cow girl", "vampire", "kemonomimi", "nekomimi", "bucket", "bucket milk", "amniotic fluid", "uncensored", "hat", "twintails", "lolicon", "loli", "small breast", "flat chest"],
+      "Language": ["Textless"],
+      "Category": ["Art", "Psd"]
+    },
+    "download": [
+      {
+        "title": "Makaino Ririmu",
+        "links": [
+          {"name": "Pixeldrain","url": "https://sfl.gl/RXr9"},
+          {"name": "gdrive","url": "https://sfl.gl/dyD8a"},
+          {"name": "vexfile", "url": "https://sfl.gl/76unUp"},
+          {"name": "mega", "url": "https://sfl.gl/2M0ad"},
+          {"name": "Dropbox","url": "https://sfl.gl/DdSRm" },
+          {"name": "Pcloud", "url": "https://sfl.gl/RPuhnIQ"}
+        ]
+      }
+    ]
+  },
+    {
+    "slug": "324",
+    "title": "Gura2",
+    "author": "Admin",
+    "date": "2026-12-07",
+    "image": "/images/Gura2/1.webp",
+    "imageFull": "/images/Gura2/1.png",
+    "excerpt": "Art Gura2 from Hololive",
+    "content": "<img src='/images/Gura2/2.webp' data-full='/images/Gura2/2.png' loading='lazy'>\n<img src='/images/Gura2/3.webp' data-full='/images/Gura2/3.png' loading='lazy'>\n<img src='/images/Gura2/4.webp' data-full='/images/Gura2/4.png' loading='lazy'>\n<img src='/images/Gura2/5.webp' data-full='/images/Gura2/5.png' loading='lazy'>\n<img src='/images/Gura2/6.webp' data-full='/images/Gura2/6.png' loading='lazy'>\n<img src='/images/Gura2/7.webp' data-full='/images/Gura2/7.png' loading='lazy'>\n<img src='/images/Gura2/8.webp' data-full='/images/Gura2/8.png' loading='lazy'>\n<img src='/images/Gura2/9.webp' data-full='/images/Gura2/9.png' loading='lazy'>\n<img src='/images/Gura2/10.webp' data-full='/images/Gura2/10.png' loading='lazy'>\n<img src='/images/Gura2/11.webp' data-full='/images/Gura2/11.png' loading='lazy'>\n",
+    "tags": {
+      "Artist": ["P4radox", "artieswhocries", "par4dox", "泣くアーティスト"],
+      "Parody": ["Hololive EN", "Hololive"],
+      "Character":["Guragura"],
+      "tag": ["blue hair", "white hair", "blue eyes", "sole female", "sole male", "kemonomimi", "nekomimi", "blowjob", "amniotic fluid", "nakadashi", "creampie", "ahegao", "uncensored", "hat", "short hair", "lolicon", "loli", "ugly bastard", "small breast", "flat chest"],
+      "Language": ["Textless"],
+      "Category": ["Art", "Psd"]
+    },
+    "download": [
+      {
+        "title": "Gura2",
+        "links": [
+          {"name": "Pixeldrain","url": "https://sfl.gl/zIII"},
+          {"name": "gdrive","url": "https://sfl.gl/on4l"},
+          {"name": "vexfile", "url": "https://sfl.gl/7sVzTg2y"},
+          {"name": "mega", "url": "https://sfl.gl/Gs85"},
+          {"name": "Dropbox","url": "https://sfl.gl/l4hPI" },
+          {"name": "Pcloud", "url": "https://sfl.gl/5towJVVA"}
+        ]
+      }
+    ]
+  },
         {
     "slug": "266",
     "title": "Nangong Yu",
@@ -7495,7 +7557,7 @@
     "image": "/images/Aegis's new friend/1.webp",
     "imageFull": "/images/Aegis's new friend/1.png",
     "excerpt": "Download link is in Tier 1 Animation Archive.\n\nAlt version download link is in Tier 2+ Animation Archive.\n\nYou can find both in the pinned post at the top of the homepage, as well as on the Discord server.",
-    "content": "<img src='/images/Aegis's new friend/2.webp' data-full='/images/Aegis's new friend/2.png' loading='lazy'>\nDownload link is in Tier 1 Animation Archive.\n\nAlt version download link is in Tier 2+ Animation Archive.\n\nYou can find both in the pinned post at the top of the homepage, as well as on the Discord server.",
+    "content": "<img src='/images/Aegis%27s%20new%20friend/2.webp' data-full='/images/Aegis%27s%20new%20friend/2.png' loading='lazy'>\nDownload link is in Tier 1 Animation Archive.\n\nAlt version download link is in Tier 2+ Animation Archive.\n\nYou can find both in the pinned post at the top of the homepage, as well as on the Discord server.",
     "tags": {
       "Artist": [
         "AidenHet"
