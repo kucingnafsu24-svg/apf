@@ -534,7 +534,12 @@
       {"name": "misskey","url": "https://misskey.io/@LuxuS"}
     ]
   },
-  "Parody:Genshin Impact": {
+    "Parody:Original": {
+    "alias": ["Parody:Original Art"],
+    "name": "Original",
+    "desc": "Original art/animation/l2d from artist"
+    },
+    "Parody:Genshin Impact": {
     "alias": ["Parody:GI"],
     "name": "Genshin Impact",
     "banner": "/images/Genshin Impact/banner.webp",
