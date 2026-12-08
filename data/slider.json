@@ -28,5 +28,11 @@
     "label": "Dearonnus",
     "image": "/images/slider5.webp",
     "url": "/artist/Dearonnus"
+  },
+    {
+    "title": "Artieswhocries",
+    "label": "泣くアーティスト",
+    "image": "/images/P4radox/banner.webp",
+    "url": "/artist/P4radox"
   }
 ]
