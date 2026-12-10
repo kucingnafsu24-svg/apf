@@ -40,3 +40,24 @@ window.APF_CONFIG = {
     // 'Gawr Gura': '/images/channel/gawr-gura.webp'
   }
 };
+
+/* Perlindungan ringan khusus bagian komik (/manga dan /k/...): mempersulit simpan gambar, drag, klik kanan, cetak, dan pintasan simpan.
+   Catatan: tidak ada cara menghalangi screenshot atau perekam layar dari sisi situs; ini hanya pencegah untuk pengunjung biasa. */
+(function () {
+  if (!window.APF_MODE || !window.APF_MODE.comic) return;
+  var st = document.createElement('style');
+  st.textContent = 'body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+    'img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}' +
+    '@media print{html,body{display:none!important}}';
+  document.head.appendChild(st);
+  var stop = function (e) { e.preventDefault(); };
+  document.addEventListener('contextmenu', stop);
+  document.addEventListener('dragstart', stop);
+  document.addEventListener('copy', stop);
+  document.addEventListener('cut', stop);
+  document.addEventListener('keydown', function (e) {
+    var k = String(e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p' || k === 'u' || k === 'c')) e.preventDefault();
+    if (e.key === 'PrintScreen') { try { navigator.clipboard.writeText(''); } catch (x) {} }
+  });
+})();
