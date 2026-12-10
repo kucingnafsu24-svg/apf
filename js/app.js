@@ -54,8 +54,8 @@ var GN={artist:'Artist',genre:'Genre',category:'Category'},TG=(window.APF_CONFIG
 Object.keys(TG).forEach(function(k){GN[k.toLowerCase()]=TG[k]});
 function gname(k){return GN[k]||(k.charAt(0).toUpperCase()+k.slice(1))}
 var PRETTY={};['artist','genre','category','parody','tag','cosplayer','game pc','language','publisher','developer','vtubers','vtuber','youtubers','youtuber'].forEach(function(g){PRETTY[g]=1});
-function tlink(k,v){k=String(k).toLowerCase();if(MODE.comic||(MODE.channel&&!/^(vtubers?|youtubers?)$/.test(k)))return MODE.home+'?tag='+encodeURIComponent(k+':'+v);return PRETTY[k]?'/'+encodeURIComponent(k.replace(/\s+/g,'-'))+'/'+encodeURIComponent(v):'/?tag='+encodeURIComponent(k+':'+v)}
-function llink(l){if(MODE.comic||MODE.channel)return MODE.home+'?label='+encodeURIComponent(l);return '/label/'+encodeURIComponent(l)}
+function tlink(k,v){k=String(k).toLowerCase();if(MODE.comic||MODE.font||(MODE.channel&&!/^(vtubers?|youtubers?)$/.test(k)))return MODE.home+'?tag='+encodeURIComponent(k+':'+v);return PRETTY[k]?'/'+encodeURIComponent(k.replace(/\s+/g,'-'))+'/'+encodeURIComponent(v):'/?tag='+encodeURIComponent(k+':'+v)}
+function llink(l){if(MODE.comic||MODE.channel||MODE.font)return MODE.home+'?label='+encodeURIComponent(l);return '/label/'+encodeURIComponent(l)}
 function labelFromUrl(){var q=new URLSearchParams(location.search).get('label');if(q)return q;
  var m=location.pathname.match(/^\/label\/([^\/]+)\/?$/i);if(!m)return '';try{return decodeURIComponent(m[1])}catch(e){return m[1]}}
 function tagFromUrl(){var q=new URLSearchParams(location.search).get('tag');if(q)return q;
@@ -373,7 +373,7 @@ var drawTopics=function(a){$('topics').innerHTML=a.filter(function(t){return !(t
   return '<a'+(on?' class="on"':'')+' href="'+esc(o.u)+'">'+esc(t.name)+'</a>'}).join('');
  var tp=$('topics'),on=tp.querySelector&&tp.querySelector('a.on');if(on)tp.scrollLeft=Math.max(0,on.offsetLeft-(tp.clientWidth-on.offsetWidth)/2);markNav()};
 markNav();
-(MODE.comic?Promise.resolve(null):fetch('/data/topics.json').then(function(x){return x.json()})).then(function(a){drawTopics(Array.isArray(a)&&a.length?a:auto)}).catch(function(){drawTopics(auto)});
+(MODE.comic||MODE.font?Promise.resolve(null):fetch('/data/topics.json').then(function(x){return x.json()})).then(function(a){drawTopics(Array.isArray(a)&&a.length?a:auto)}).catch(function(){drawTopics(auto)});
 var list=$('posts'),qs=new URLSearchParams(location.search);
 if(list){
  var label=labelFromUrl(),tag=tagFromUrl(),tk='',tv='';
@@ -381,7 +381,7 @@ if(list){
  if(tag.indexOf(':')>0){tk=tag.slice(0,tag.indexOf(':')).toLowerCase();tv=tag.slice(tag.indexOf(':')+1);if(tk==='file')tk='category'}
  YT=/^(vtubers?|youtubers?)$/.test(tk);
  /* HOME = beranda (post biasa): hanya 4 post terbaru + Lihat semua, tanpa nomor halaman. Daftar lengkap + nomor halaman ada di /?all=1 (tanpa slider). */
- var HOME=!MODE.comic&&!MODE.channel&&!label&&!tv&&!qs.get('q')&&!qs.get('all')&&!qs.get('page');
+ var HOME=!MODE.comic&&!MODE.channel&&!MODE.font&&!label&&!tv&&!qs.get('q')&&!qs.get('all')&&!qs.get('page');
  /* beranda: tombol List/Grid disembunyikan (hanya "Lihat semua"); tetap ada di halaman semua postingan, kategori, dll. */
  if(HOME){var vb0=$('view');if(vb0)vb0.style.display='none';document.body.classList.add('is-home')}
  /* judul manga yang terbuka menutupi bagian di bawahnya (tidak menggeser kotak lain); klik di luar / Esc menutup */
@@ -392,7 +392,7 @@ if(list){
  if(MODE.comic){list.classList.add('mgl');var vb1=$('view');if(vb1)vb1.style.display='none';
   var tg=function(e){var h=e.target.closest&&e.target.closest('.mgl h3.mt');if(h&&(e.type==='click'||e.key==='Enter'||e.key===' ')){e.preventDefault();var o=h.classList.contains('open');apfCloseTitles();if(!o)h.classList.add('open')}};
   list.addEventListener('click',tg);list.addEventListener('keydown',tg)}
- if(!MODE.comic&&!MODE.channel&&!label&&!tv&&!HOME&&!qs.get('q')){$('ttl').textContent='Semua Postingan';document.title='Semua Postingan — All Pirate File'}
+ if(!MODE.comic&&!MODE.channel&&!MODE.font&&!label&&!tv&&!HOME&&!qs.get('q')){$('ttl').textContent='Semua Postingan';document.title='Semua Postingan — All Pirate File'}
  var data=label?P.filter(function(p){return p.labels.some(function(l){return lc2(l)===lc2(label)})}):tv?P.filter(function(p){return (p.tags[tk]||[]).some(function(x){return lc2(x)===lc2(tv)||(YT&&cnrm(x)&&cnrm(x)===cnrm(tv))})}):P.filter(function(p){return !isHid(p)});
  /* Manga / Manhwa: /manga?type=manga atau /manga?type=manhwa. Manhwa = entri yang type/label/tag-nya "Manhwa"; Manga = sisanya. */
  var hasMark=function(p,r){var v=[p.type].concat(p.labels||[]);Object.keys(p.tags||{}).forEach(function(k){v=v.concat(p.tags[k])});return v.some(function(x){return r.test(String(x||'').trim())})};
@@ -423,6 +423,7 @@ if(list){
    return '<a class="tr-c" href="'+u+'"><span class="tr-m'+(p.image?'':' '+t.cls)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title)+'</b>')+'<em class="tr-n">'+(i+1)+'</em></span><span class="tr-t">'+esc(p.title)+'</span><span class="tr-s">'+(p.hasLabels?esc(p.labels[0])+(p.comments?' · ':''):'')+(p.comments?p.comments+' komentar':'')+'</span></a>'}).join('')+'</div>';
    tr.hidden=false}}}
  if(MODE.comic){var ty0=qs.get('type'),mt=ty0==='manhwa'?'Manhwa':'Manga';document.title=mt+' — All Pirate File';if(!label&&!tv)$('ttl').textContent=mt}
+ if(MODE.font){document.title='Font — All Pirate File';if(!label&&!tv)$('ttl').textContent='Font'}
  if(MODE.channel){document.title='Channel — All Pirate File';if(!label&&!tv)$('ttl').textContent='Post Channel Terbaru'}
  if(label)$('ttl').textContent='Label: '+label;
  if(tv)$('ttl').textContent=gname(tk)+': '+tv;
@@ -459,7 +460,7 @@ if(list){
  var slug=(qs.get('s')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'')).toLowerCase();
  var p=P.concat(HID).filter(function(x){return x.slug===slug})[0],a=$('article');
  /* tautan lama: post yang sudah dipindah ke data lain (komik -> /k/slug, channel -> /c/slug, post biasa -> /g/slug) dialihkan */
- if(!p)[['/data/comic.json','/k/',MODE.comic],['/data/channel.json','/c/',MODE.channel],['/data/posts.json','/g/',!MODE.comic&&!MODE.channel]].forEach(function(o){if(o[2])return;
+ if(!p)[['/data/comic.json','/k/',MODE.comic],['/data/channel.json','/c/',MODE.channel],['/data/font.json','/f/',MODE.font],['/data/posts.json','/g/',!MODE.comic&&!MODE.channel&&!MODE.font]].forEach(function(o){if(o[2])return;
   fetch(o[0]).then(function(r){return r.json()}).then(function(c){c=Array.isArray(c)?c:(c&&c.posts)||[];
    if(c.some(function(x){return x&&String(x.slug||'').toLowerCase()===slug}))location.replace(o[1]+encodeURIComponent(slug))}).catch(function(){})});
  if(!p){document.title='404 - Artikel tidak ditemukan — All Pirate File';a.innerHTML='<div style="text-align:center;padding:56px 0"><p style="margin:0;font-size:80px;line-height:1;font-weight:700;color:var(--link)">404</p><h1 style="margin:12px 0 8px;font-size:22px;font-weight:600;color:var(--head)">Artikel tidak ditemukan</h1><p style="margin:0 0 24px;color:var(--alt);font-size:14px;line-height:1.6">Alamat yang kamu buka tidak ada, sudah dihapus, atau salah ketik.</p><a href="/" style="display:inline-flex;padding:11px 20px;border-radius:8px;background:var(--link);color:#fff;font-size:14px;font-weight:600">Kembali ke beranda</a></div>'}

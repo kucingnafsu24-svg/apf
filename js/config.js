@@ -1,6 +1,7 @@
 /* Mode situs. Data dipisah menjadi tiga file:
    - post biasa : daftar di /            data/posts.json    baca di /g/slug
    - manga      : daftar di /manga       data/comic.json    baca di /k/slug
+   - font       : daftar di /font        data/font.json     baca di /f/slug
    - channel    : daftar di /c           data/channel.json  baca di /c/slug
                   (post VTuber / YouTuber; halaman channel di /vtubers/Nama dan /youtubers/Nama, daftar channel di /channels) */
 window.APF_MODE = (function () {
@@ -9,13 +10,15 @@ window.APF_MODE = (function () {
   d = d.toLowerCase();
   var m = 'post';
   if (/^\/(manga|k)(\/|$)/.test(d)) m = 'comic';
+  else if (/^\/(font|f)(\/|$)/.test(d)) m = 'font';
   else if (/^\/(c|vtubers?|youtubers?)(\/|$)/.test(d) || /^\/category\/(vtubers?|youtubers?|youtube[ -]membership)\/?$/.test(d)) m = 'channel';
   var T = {
     post: { data: '/data/posts.json', base: '/g/', home: '/' },
     comic: { data: '/data/comic.json', base: '/k/', home: '/manga' },
-    channel: { data: '/data/channel.json', base: '/c/', home: '/c' }
+    channel: { data: '/data/channel.json', base: '/c/', home: '/c' },
+    font: { data: '/data/font.json', base: '/f/', home: '/font' }
   }[m];
-  return { mode: m, comic: m === 'comic', channel: m === 'channel', data: T.data, base: T.base, home: T.home };
+  return { mode: m, comic: m === 'comic', channel: m === 'channel', font: m === 'font', data: T.data, base: T.base, home: T.home };
 })();
 
 // Isi dari Supabase: Project Settings -> API (Project URL & anon public key)
@@ -32,4 +35,8 @@ window.APF_CONFIG = {
   authors: { 'Admin': '/images/admin.webp' },
   // Foto channel di pilihan channel (halaman VTuber / YouTuber). Nama harus sama dengan nilai tag vtubers / youtubers di posts.json.
   // Channel yang tidak diisi tampil dengan huruf awalnya. Hapus tanda // di depan baris untuk memakainya.
+  channels: {
+    // 'Mori Calliope': '/images/channel/mori-calliope.webp',
+    // 'Gawr Gura': '/images/channel/gawr-gura.webp'
+  }
 };
