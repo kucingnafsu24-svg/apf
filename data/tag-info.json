@@ -509,15 +509,7 @@
     "artist:P4radox": {
       "alias": ["artist:par4dox", "artist:artieswhocries", "artist:泣くアーティスト"],
     "name": "P4radox",
-    "hideTabs": [
-      "animation",
-      "hentai",
-      "short manga",
-      "l2d",
-      "game hentai",
-      "Autonomous Sensory Meridian Response",
-      "alpha test"
-    ],
+    "hideTabs": ["animation","hentai","short manga","l2d","game hentai","Autonomous Sensory Meridian Response","alpha test"],
     "banner": "/images/P4radox/banner.webp",
     "image": "/images/P4radox/1.webp",
     "desc": "<p>Greetings I am an artist who likes to draw cute and funny things. I created this page to upload the full version of my work. I will produce 2-3 artworks per month. I also post commission results as additional content.</p><p>Before you subscribe, please note that I do <strong>NOT</strong> post my content directly in the post. I will send your content via Pixiv message within 24 hours after you follow the instructions provided. You'll definitely be struggling, but I don't want to take any more risks.</p><p><a href='https://files.catbox.moe/m64o23.png' target='_blank' rel='noopener'>https://files.catbox.moe/m64o23.png</a></p><p>And a tip before subscribing to an artist, whoever they may be: make sure your main intention is to sincerely support them, so you won't end up regretting it.</p><p><strong>How to open .RAR files</strong><br>- Use WinRAR for Windows/PC<br>- Use X-Plore File Manager for Android</p><p>If you are looking for content that is over 12 months old:<br><a href='https://par4dox.fanbox.cc/posts/4801141' target='_blank' rel='noopener'>https://par4dox.fanbox.cc/posts/4801141</a></p><p><strong>Other :</strong><br>Fantia : <a href='https://fantia.jp/fanclubs/479210' target='_blank' rel='noopener'>https://fantia.jp/fanclubs/479210</a><br>Gumroad : <a href='https://luxus48.gumroad.com/' target='_blank' rel='noopener'>https://luxus48.gumroad.com/</a><br>Commission info and price : <a href='https://p4radox.fanbox.cc/posts/3182900' target='_blank' rel='noopener'>https://p4radox.fanbox.cc/posts/3182900</a></p><p>➡️➡️If I am inactive for more than one month without notice on twitter, pixiv, or fanbox. Then I might die. ⬅️⬅️<br>➡️➡️もし私がTwitter、Pixiv、またはFanboxで1ヶ月以上無断で活動しなかった場合、私は死んでいるかもしれません。⬅️⬅️</p>",
@@ -535,31 +527,42 @@
     ]
   },
     "Parody:Original": {
-    "alias": ["Parody:Original Art"],
+    "alias": ["Parody:Original Art", "Parody:OC"],
     "name": "Original",
     "desc": "Original art/animation/l2d from artist"
     },
+    "Parody:Azurlane": {
+    "alias": ["Parody:azurlane", "Parody:AL", "Game:Azurlane", "Game:azurlane"],
+    "name": "Azurlane",
+    "banner": "/images/Azurlane/banner.webp",
+    "image": "/images/Azurlane/1.webp",
+    "desc": " Azur Lane is a unique mix of RPG, 2D shooter and tactical genres combined in a beautifully designed anime game.\nBecome the Commander and lead your shipgirls toward victory!",
+    "info": {
+      "Developer": ["Shangahi Yostar", "Yostar", "Bilibili"]
+    },
+    "links": [
+      {"name": "Official Website","url": "https://azurlane.yo-star.com/#/"},
+      {"name": "GooglePlay Store","url": "https://play.google.com/store/apps/details?id=com.YoStarEN.AzurLane"},
+      {"name": "Facebook","url": "https://www.facebook.com/azurlaneofficial/"},
+      {"name": "Instagram","url": "https://www.instagram.com/azurlane_official/"},
+      {"name": "X","url": "https://x.com/AzurLane_EN"},
+      {"name": "Discord","url": "https://discord.com/invite/WYjqf7P"},
+      {"name": "TikTok","url": "https://www.tiktok.com/@azur_lane_official"},
+      {"name": "Youtube","url": "https://www.youtube.com/channel/UCPeJaqP6WgxUVDcpYkXZKMQ"}
+    ]
+  },
     "Parody:Genshin Impact": {
-    "alias": ["Parody:GI"],
+    "alias": ["Parody:GI", "Parody:genshin impact", "Game:Genshin Impact", "Game:genshin impact", "Game:GI", "Game:gi", "Parody:gi"],
     "name": "Genshin Impact",
     "banner": "/images/Genshin Impact/banner.webp",
     "image": "/images/Genshin Impact/1.webp",
     "desc": "Genshin Impact is a free-to-play, open-world action RPG developed by miHoYo and published globally by HoYoverse (Cognosphere). Originally released on September 28, 2020, it follows a Traveler searching for their lost sibling across the fantasy world of Teyvat",
     "info": {
-      "Developer": [
-        "Mihoyo",
-        "hoyoverse"
-      ]
+      "Developer": ["Mihoyo", "hoyoverse"]
     },
     "links": [
-      {
-        "name": "Official Website",
-        "url": "https://genshin.hoyoverse.com"
-      },
-      {
-        "name": "Channel WA",
-        "url": "https://api.whatsapp.com/send?phone=13109207335&text=Hello,%20Paimon"
-      },
+      {"name": "Official Website","url": "https://genshin.hoyoverse.com"},
+      {"name": "Channel WA","url": "https://api.whatsapp.com/send?phone=13109207335&text=Hello,%20Paimon"},
       {
         "name": "Facebook",
         "url": "https://www.facebook.com/GenshinImpact.id"

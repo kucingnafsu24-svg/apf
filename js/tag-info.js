@@ -197,6 +197,8 @@
   if(d&&typeof d==='object')Object.keys(d).forEach(function(n){var nk=norm(n);ks.push(nk);if(!o&&nk===k&&d[n]&&typeof d[n]==='object')o=d[n]});
   /* "alias": satu entri bisa dipakai oleh beberapa tag. Contoh: "alias": ["character:Navia(GI)", "character:Navia"] */
   if(!o&&d&&typeof d==='object')Object.keys(d).forEach(function(n){var e=d[n];if(!o&&e&&typeof e==='object'&&e.alias&&[].concat(e.alias).some(function(a){return norm(a)===k}))o=e});
+  /* cadangan: abaikan tanda baca / spasi (mis. "Ch." sama dengan "Ch", "Navia (GI)" sama dengan "Navia(GI)") */
+  if(!o&&d&&typeof d==='object'){var lo=function(x){return String(x).replace(/[^\p{L}\p{N}:]+/gu,'')},lk=lo(k);Object.keys(d).forEach(function(n){var e=d[n];if(o||!e||typeof e!=='object')return;if(lo(norm(n))===lk||[].concat(e.alias||[]).some(function(a){return lo(norm(a))===lk}))o=e})}
   /* channel yang sama ada sebagai VTuber dan YouTuber (mis. Arvaduh): bila salah satu belum punya entri, pakai entri yang lain */
   if(!o&&d&&typeof d==='object'){var alt=/^vtubers?:/.test(k)?k.replace(/^vtubers?:/,'youtubers:'):/^youtubers?:/.test(k)?k.replace(/^youtubers?:/,'vtubers:'):'';
    if(alt)Object.keys(d).forEach(function(n){if(!o&&norm(n)===alt&&d[n]&&typeof d[n]==='object')o=d[n]})}
