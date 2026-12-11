@@ -148,20 +148,20 @@ function chDlMap(c){var d=c&&c.download;if(!d)return null;
  if(Array.isArray(d))return {'':d};
  if(typeof d==='object'&&(d.links||d.title))return {'':[d]};
  return typeof d==='object'?d:null}
-/* Satu baris tombol unduh ringkas (dipakai di samping chapter). label = nama bahasa (boleh kosong) */
-function chDlGroup(label,groups){var b=[];
- groups.forEach(function(g){g.links.forEach(function(l){b.push(dlA(l,'dl-btn dl-sm',g.title))})});
- return b.length?'<div class="chd-g">'+(label?'<span class="chd-l">'+esc(label)+'</span>':'')+b.join('')+'</div>':''}
-function chDlInner(p,lang){var n=chCur(p),L=chList(p),m=n?chDlMap(L[n-1]):null;if(!m)return '';
- var ks=Object.keys(m),key=null,lw=String(lang||'').toLowerCase();
- ks.forEach(function(k){if(k&&k.toLowerCase()===lw)key=k});
- if(key===null&&m['']!==undefined)key='';
- if(key===null&&!lw&&ks.length)key=ks[0];
- return key===null?'':chDlGroup('',dnorm(m[key]))}
-/* Semua bahasa sekaligus, untuk baris di Daftar chapter */
-function chDlRow(c){var m=chDlMap(c);if(!m)return '';
- return Object.keys(m).map(function(k){return chDlGroup(k,dnorm(m[k]))}).join('')}
-function chHasDl(p){var n=chCur(p);return !!(n&&chDlMap(chList(p)[n-1]))}
+/* Satu ikon unduh per chapter; diklik muncul pilihan bahasa. Bila satu bahasa punya beberapa link (mirror/part), semuanya dikelompokkan di bawah nama bahasanya. */
+var DLICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+function chDlMenu(c){var m=chDlMap(c);if(!m)return '';
+ var h=Object.keys(m).map(function(k){var a=[];
+  dnorm(m[k]).forEach(function(g){g.links.forEach(function(l){a.push({url:l.url,name:l.name,title:g.title})})});
+  if(!a.length)return '';
+  if(k&&a.length===1)return dlA({url:a[0].url,name:k},'chdl-a',a[0].title||a[0].name);
+  return '<div class="chdl-g">'+(k?'<span class="chdl-l">'+esc(k)+'</span>':'')+a.map(function(l){return dlA(l,'chdl-a',l.title)}).join('')+'</div>'}).join('');
+ return h?'<details class="chdl"><summary aria-label="Unduh chapter" title="Unduh">'+DLICO+'</summary><div class="chdl-m"><span class="chdl-h">Pilih bahasa</span>'+h+'</div></details>':''}
+function chHasDl(p){var n=chCur(p);return !!(n&&chDlMenu(chList(p)[n-1]))}
+/* hanya satu menu terbuka; menutup saat klik di luar, memilih link, atau tekan Escape */
+function chDlClose(keep){[].forEach.call(document.querySelectorAll('details.chdl[open]'),function(d){if(d!==keep)d.removeAttribute('open')})}
+document.addEventListener('click',function(e){var t=e.target,d=t.closest&&t.closest('details.chdl');chDlClose(d&&!t.closest('a')?d:null)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')chDlClose(null)});
 /* Tombol "Salin" di pojok kanan atas tiap kotak kode (seperti GitHub) */
 function bindCode(){
  var bs=document.querySelectorAll('.entry pre');
@@ -203,10 +203,11 @@ var CHCSS='<style>.cht{margin:22px 0 10px;font-size:18px;color:var(--head)}.is-c
  '.chl{display:flex;flex-direction:column;gap:8px}'+
  '.chi{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.chi:hover{border-color:var(--link)}'+
  '.chm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:var(--head);text-decoration:none}.chm small{opacity:.65;font-size:12px}'+
- '.chd{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0}.chd:empty{display:none}'+
- '.chd-g{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px}.chd-l{font-size:12px;opacity:.65;margin-right:2px}.dl-btn.dl-sm{padding:5px 14px;font-size:12.5px;white-space:nowrap}'+
- '.chh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}.chh .cht{margin:0}.is-comic .chh{max-width:820px;margin-left:auto;margin-right:auto}'+
- '@media(max-width:760px){.chi{flex-wrap:wrap}.chd{width:100%;align-items:flex-start}.chd-g{justify-content:flex-start}}'+
+ '.chdl{position:relative;flex:none}.chdl summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--link)}.chdl summary::-webkit-details-marker{display:none}'+
+ '.chdl summary:hover,.chdl[open] summary{border-color:var(--link)}.chdl summary svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
+ '.chdl-m{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:190px;max-width:min(280px,80vw);max-height:320px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.25)}'+
+ '.chdl-h,.chdl-l{display:block;padding:6px 10px;font-size:12px;opacity:.65}.chdl-g{border-top:1px solid var(--line)}.chdl-m a.chdl-a{display:block;padding:9px 10px;border-radius:7px;color:var(--head);font-size:14px;text-decoration:none;overflow-wrap:anywhere}.chdl-m a.chdl-a:hover{background:var(--bg);color:var(--link)}'+
+ '.chh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}.chh .cht{margin:0;min-width:0}.is-comic .chh{max-width:820px;margin-left:auto;margin-right:auto}'+
  '.chnav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}.chnav select{flex:1;min-width:0;max-width:320px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--head);font:inherit;font-size:14px}'+
  '.chb{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--link);text-decoration:none;font-size:13px;white-space:nowrap}.chb.off{opacity:.4;pointer-events:none}</style>';
 /* Riwayat baca (untuk "Lanjut baca" di /profile): disimpan di browser, maks. 20 komik, satu entri per komik (chapter terakhir) */
@@ -218,7 +219,7 @@ function recRead(p,n){try{var K='apf_reading',a=JSON.parse(localStorage.getItem(
 function chName(c,i){return esc(c.title||('Chapter '+(i+1)))}
 function chapList(p){var L=chList(p),b=esc(location.pathname);
  return CHCSS+'<h2 class="cht">Daftar Chapter ('+L.length+')</h2><div class="chl">'+L.map(function(c,i){
-  return '<div class="chi"><a class="chm" href="'+b+'?ch='+(i+1)+'"><b>'+chName(c,i)+'</b>'+(c.date?'<small>'+esc(c.date)+'</small>':'')+'</a><div class="chd">'+chDlRow(c)+'</div></div>'}).join('')+'</div>'}
+  return '<div class="chi"><a class="chm" href="'+b+'?ch='+(i+1)+'"><b>'+chName(c,i)+'</b>'+(c.date?'<small>'+esc(c.date)+'</small>':'')+'</a>'+chDlMenu(c)+'</div>'}).join('')+'</div>'}
 function chnav(p,n){var L=chList(p),b=esc(location.pathname);
  return '<div class="chnav">'+(n>1?'<a class="chb" href="'+b+'?ch='+(n-1)+'">\u2039 Sebelumnya</a>':'<span class="chb off">\u2039 Sebelumnya</span>')+
   '<select class="chs" aria-label="Pilih chapter"><option value="'+b+'">Daftar chapter</option>'+L.map(function(c,i){return '<option value="'+b+'?ch='+(i+1)+'"'+(i+1===n?' selected':'')+'>'+chName(c,i)+'</option>'}).join('')+'</select>'+
@@ -236,8 +237,7 @@ function galItems(g){return g.map(function(x,i){return '<a class="gal-i" href="'
 function gallery(p){var L=chList(p);if(!L.length)return galHtml(p);
  var n=chCur(p);if(!n)return chapList(p);
  var g=galHtml(p),nv=chnav(p,n);
- var ss=gsets(p),ln=ss.length?ss[gpick(ss)].name:'';
- return CHCSS+'<div class="chh"><h2 class="cht">'+chName(L[n-1],n-1)+'</h2><div class="chd" id="chdl">'+chDlInner(p,ln)+'</div></div>'+nv+(g||'<div class="empty">Halaman chapter ini belum tersedia.</div>')+nv}
+ return CHCSS+'<div class="chh"><h2 class="cht">'+chName(L[n-1],n-1)+'</h2>'+chDlMenu(L[n-1])+'</div>'+nv+(g||'<div class="empty">Halaman chapter ini belum tersedia.</div>')+nv}
 function galHtml(p){var s=gsets(p);if(!s.length)return '';var k=gpick(s);
  var sw=s.length>1?'<style>.glang{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.is-comic .glang{max-width:820px;margin:18px auto 4px}'+
   '.glang button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--head);font:inherit;font-size:13px;cursor:pointer}'+
@@ -264,7 +264,6 @@ function bindGallery(p){[].forEach.call(document.querySelectorAll('.chs'),functi
   k=n;g=sets[n].list;try{localStorage.setItem(GLK,sets[n].name)}catch(x){}
   [].forEach.call(gl.querySelectorAll('button'),function(x,j){x.className=j===n?'on':''});
   el.innerHTML=galItems(g);
-  var cd=document.getElementById('chdl');if(cd)cd.innerHTML=chDlInner(p,sets[n].name);
   if(lb){if(lb.parentNode)lb.parentNode.removeChild(lb);lb=null;document.documentElement.style.overflow=''}
   wire()};
  document.addEventListener('keydown',function(e){if(!lb||lb.hidden)return;
