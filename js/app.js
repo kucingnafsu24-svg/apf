@@ -215,14 +215,11 @@ function chList(p){if(!Array.isArray(p.chapters))return [];var out=[],by={};
    if(isMap(v))Object.keys(v).forEach(function(k){to[lname(k)]=v[k]});else to[lang]=v});
   if(c.date&&(!t.date||c.date>t.date))t.date=c.date});
  return out.map(function(t){return {title:t.title,date:t.date,gallery:lsort(t.gallery),download:Object.keys(t.download).length?lsort(t.download):null}})}
-function chLangs(c,href){var g=c.gallery||{},k=Object.keys(g).filter(function(x){return x&&gnorm(g[x]).length});
- return k.length?'<span class="chlg">'+k.map(function(x){return '<a href="'+href+'&amp;lang='+encodeURIComponent(x)+'">'+esc(x)+'</a>'}).join('')+'</span>':''}
 function chCur(p){var L=chList(p);if(!L.length)return 0;var n=parseInt(new URLSearchParams(location.search).get('ch'),10);return n>=1&&n<=L.length?n:0}
 function pgal(p){var L=chList(p);if(!L.length)return p.gallery;var n=chCur(p);return n?L[n-1].gallery:null}
 var CHCSS='<style>.cht{margin:22px 0 10px;font-size:18px;color:var(--head)}.is-comic .cht,.is-comic .chnav,.is-comic .chl{max-width:820px;margin-left:auto;margin-right:auto}'+
  '.chl{display:flex;flex-direction:column;gap:8px}'+
  '.chi{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.chi:hover{border-color:var(--link)}'+
- '.chw{flex:1;min-width:0}.chlg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chlg a{padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--link);font-size:12px;text-decoration:none}.chlg a:hover{border-color:var(--link)}'+
  '.chm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:var(--head);text-decoration:none}.chm small{opacity:.65;font-size:12px}'+
  '.chdl{position:relative;flex:none}.chdl summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--link)}.chdl summary::-webkit-details-marker{display:none}'+
  '.chdl summary:hover,.chdl[open] summary{border-color:var(--link)}.chdl summary svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
@@ -241,7 +238,7 @@ function chName(c,i){return esc(c.title||('Chapter '+(i+1)))}
 function chapList(p){var L=chList(p),b=esc(location.pathname);
  return CHCSS+'<h2 class="cht">Daftar Chapter ('+L.length+')</h2><div class="chl">'+L.map(function(c,i){
   var u=b+'?ch='+(i+1);
-  return '<div class="chi"><div class="chw"><a class="chm" href="'+u+'"><b>'+chName(c,i)+'</b>'+(c.date?'<small>'+esc(c.date)+'</small>':'')+'</a>'+chLangs(c,u)+'</div>'+chDlMenu(c)+'</div>'}).join('')+'</div>'}
+  return '<div class="chi"><div style="flex:1;min-width:0;display:flex;flex-direction:column"><a class="chm" href="'+u+'"><b>'+chName(c,i)+'</b>'+(c.date?'<small>'+esc(c.date)+'</small>':'')+'</a>'+'</div>'+chDlMenu(c)+'</div>'}).join('')+'</div>'}
 function chnav(p,n){var L=chList(p),b=esc(location.pathname);
  return '<div class="chnav">'+(n>1?'<a class="chb" href="'+b+'?ch='+(n-1)+'">\u2039 Sebelumnya</a>':'<span class="chb off">\u2039 Sebelumnya</span>')+
   '<select class="chs" aria-label="Pilih chapter"><option value="'+b+'">Daftar chapter</option>'+L.map(function(c,i){return '<option value="'+b+'?ch='+(i+1)+'"'+(i+1===n?' selected':'')+'>'+chName(c,i)+'</option>'}).join('')+'</select>'+
@@ -261,7 +258,7 @@ function gallery(p){var L=chList(p);if(!L.length)return galHtml(p);
  var g=galHtml(p),nv=chnav(p,n);
  return CHCSS+'<div class="chh"><h2 class="cht">'+chName(L[n-1],n-1)+'</h2>'+chDlMenu(L[n-1])+'</div>'+nv+(g||'<div class="empty">Halaman chapter ini belum tersedia.</div>')+nv}
 function galHtml(p){var s=gsets(p);if(!s.length)return '';var k=gpick(s);
- var sw=s.length>1||s[0].name?'<style>.glang{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.is-comic .glang{max-width:820px;margin:18px auto 4px}'+
+ var sw=s.length>1?'<style>.glang{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.is-comic .glang{max-width:820px;margin:18px auto 4px}'+
   '.glang button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--head);font:inherit;font-size:13px;cursor:pointer}'+
   '.glang button.on{background:var(--card);color:var(--link);border-color:var(--link);font-weight:600}</style>'+
   '<div class="glang" id="glang" role="group" aria-label="Pilih bahasa">'+s.map(function(x,i){return '<button type="button" data-l="'+i+'"'+(i===k?' class="on"':'')+'>'+esc(x.name)+'</button>'}).join('')+'</div>':'';
