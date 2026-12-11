@@ -965,7 +965,7 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
    Header, kolom samping, dan slider dibuat lebih ringkas supaya semua menu muat
    dan konten utama tidak terdorong ke bawah layar. */
 @media(min-width:981px) and (max-width:1440px){
-  .wrap{max-width:100%;padding:0 28px}
+  .wrap{max-width:92vw;padding:0 24px}
   .bar{gap:18px}
   nav{gap:2px}
   nav a{padding:6px 11px;font-size:13.5px}
@@ -977,7 +977,7 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
   .layout:not(.full):not(.yt) .article{max-width:880px}
 }
 @media(min-width:981px) and (max-width:1200px){
-  .wrap{padding:0 20px}
+  .wrap{max-width:94vw;padding:0 16px}
   .bar{gap:12px}
   nav a{padding:6px 8px;font-size:13px}
   .sbox{width:150px;padding:0 12px}.sbox:focus-within{width:210px}
