@@ -458,14 +458,14 @@ if(list){
    el.hidden=false};
   sec(mg,c.filter(function(p){return !isMh(p)}),'Manga','/manga?type=manga');
   sec(mw,c.filter(isMh),'Manhwa','/manga?type=manhwa')}).catch(function(){})}
- /* Bagian Trending: 5 post paling banyak dikomentari (seri -> terbaru). Hanya di beranda, tidak termasuk post sponsor/hidden. */
+ /* Bagian Trending: 10 post paling banyak dikomentari (seri -> terbaru). Hanya di beranda, tidak termasuk post sponsor/hidden. */
 
  if(HOME){var tr=$('trend');if(tr&&tr!==dummy){
-  var tp=P.filter(function(p){return !isHid(p)&&!p.sponsored}).sort(function(a,b){return (b.comments-a.comments)||(a.date<b.date?1:a.date>b.date?-1:0)}).slice(0,5);
+  var tp=P.filter(function(p){return !isHid(p)&&!p.sponsored}).sort(function(a,b){return (b.comments-a.comments)||(a.date<b.date?1:a.date>b.date?-1:0)}).slice(0,10);
   if(tp.length>=3){tr.innerHTML='<div class="title"><h2>Trending</h2><i></i></div><div class="trk">'+tp.map(function(p,i){
    var u=MODE.base+encodeURIComponent(p.slug),t=p.thumb;
    return '<a class="tr-c" href="'+u+'"><span class="tr-m'+(p.image?'':' '+t.cls)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'<b>'+esc(t.title)+'</b>')+'<em class="tr-n">'+(i+1)+'</em></span><span class="tr-t">'+esc(p.title)+'</span><span class="tr-s">'+(p.hasLabels?esc(p.labels[0])+(p.comments?' · ':''):'')+(p.comments?p.comments+' komentar':'')+'</span></a>'}).join('')+'</div>';
-   tr.hidden=false}}}
+   tr.hidden=false;trendSlide(tr)}}}
  if(MODE.comic){var ty0=qs.get('type'),mt=ty0==='manhwa'?'Manhwa':'Manga';document.title=mt+' — All Pirate File';if(!label&&!tv)$('ttl').textContent=mt}
  if(MODE.font){document.title='Font — All Pirate File';if(!label&&!tv)$('ttl').textContent='Font'}
  if(MODE.channel){document.title='Channel — All Pirate File';if(!label&&!tv)$('ttl').textContent='Post Channel Terbaru'}
@@ -542,11 +542,29 @@ if(list){
    if(ty==='comic')a.classList.add('is-comic');
    /* membaca chapter (?ch=N): sampul besar & sinopsis disembunyikan agar halaman chapter langsung terlihat; info manga ada di Daftar chapter */
    var rd=ty==='comic'&&chCur(p)>0;if(rd)recRead(p,chCur(p));
-   a.innerHTML=hd+(rd?'':thumb(p,true)+ent)+gallery(p)+bottomRows(p)+vd+audios(p)+(rd&&chHasDl(p)?'':downloads(p))+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
+   /* halaman chapter: hanya gambar (plus navigasi chapter), tanpa info, tag, komentar, atau rekomendasi */
+   a.innerHTML=rd?gallery(p):hd+thumb(p,true)+ent+gallery(p)+bottomRows(p)+vd+audios(p)+downloads(p)+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
   bindVideos();bindAudios();bindGallery(p);bindCode();
  }
 }
 }
+
+/* Trending di PC: geser dengan drag mouse atau tombol panah (di HP tetap geser jari bawaan browser) */
+function trendSlide(tr){var k=tr.querySelector('.trk'),h=tr.querySelector('.title');if(!k||!h)return;
+ var nav=document.createElement('div');nav.className='tr-nav';
+ nav.innerHTML='<button type="button" aria-label="Geser ke kiri">\u2039</button><button type="button" aria-label="Geser ke kanan">\u203A</button>';
+ h.appendChild(nav);var bs=nav.children;
+ function mark(){var max=k.scrollWidth-k.clientWidth;nav.hidden=max<2;bs[0].disabled=k.scrollLeft<2;bs[1].disabled=k.scrollLeft>max-2}
+ [-1,1].forEach(function(d,i){bs[i].onclick=function(){k.scrollBy({left:d*k.clientWidth*.8,behavior:'smooth'})}});
+ k.addEventListener('scroll',mark);window.addEventListener('resize',mark);mark();
+ var down=false,x=0,s=0,moved=false;
+ k.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x=e.clientX;s=k.scrollLeft});
+ window.addEventListener('pointermove',function(e){if(!down)return;var d=e.clientX-x;if(Math.abs(d)>5){moved=true;k.classList.add('drag')}if(moved)k.scrollLeft=s-d});
+ function up(){down=false;k.classList.remove('drag')}
+ window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+ k.addEventListener('dragstart',function(e){e.preventDefault()});
+ /* setelah digeser, jangan sampai kartu ikut terbuka */
+ k.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true)}
 
 function slider(f){
  if(!Array.isArray(f)||!f.length)return;

@@ -41,7 +41,7 @@
 
  /* ---------- 2) Sebelumnya / Selanjutnya ---------- */
  var art=document.getElementById('article');
- if(!art)return;
+ if(!art||MODE.comic)return; /* komik: pindah chapter saja, tanpa navigasi ke judul lain */
 
  try{
   var css='.pnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}'+

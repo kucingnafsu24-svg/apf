@@ -845,6 +845,10 @@ nav a.on:hover,.topics a.on:hover{background:#46464b}
 .tr-c:hover .tr-t{color:var(--link)}
 .tr-s{font-size:12px;color:var(--alt)}
 .pg-more .trend{display:none}
+.tr-nav{display:none;gap:6px;flex:none}
+.tr-nav button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--head);font-size:18px;line-height:1;cursor:pointer}
+.tr-nav button:disabled{opacity:.35;cursor:default}
+@media(hover:hover) and (pointer:fine){.tr-nav{display:flex}.tr-nav[hidden]{display:none}.trk{cursor:grab}.trk.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.trk.drag .tr-c{cursor:grabbing}}
 @media(max-width:640px){.tr-c{flex-basis:150px}}
 
 /* Manga (beranda) */
