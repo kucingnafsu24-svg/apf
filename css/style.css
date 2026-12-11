@@ -960,3 +960,31 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 /* ===== Thumbnail besar di atas artikel: kotak mengikuti bentuk gambar (tidak ada bidang abu-abu di kiri/kanan) ===== */
 .article>.thumb:has(img),#article div.thumb:has(img){width:fit-content!important;max-width:100%;background:none!important;margin-left:auto!important;margin-right:auto!important}
 .article>.thumb:has(img) img,#article div.thumb:has(img) img{width:auto;max-width:100%;height:auto;max-height:min(640px,80vh);object-fit:contain}
+
+/* ===== Penyesuaian layar laptop (981px–1440px) =====
+   Header, kolom samping, dan slider dibuat lebih ringkas supaya semua menu muat
+   dan konten utama tidak terdorong ke bawah layar. */
+@media(min-width:981px) and (max-width:1440px){
+  .wrap{max-width:100%;padding:0 28px}
+  .bar{gap:18px}
+  nav{gap:2px}
+  nav a{padding:6px 11px;font-size:13.5px}
+  .sbox{width:190px}.sbox:focus-within{width:250px}
+  .layout{grid-template-columns:minmax(0,1fr) 280px;gap:36px;padding-top:28px;padding-bottom:48px}
+  .post{grid-template-columns:minmax(0,1fr) 220px;gap:24px;padding:22px 0}
+  .post h3{font-size:19px}
+  .w-dc iframe{height:340px}
+  .layout:not(.full):not(.yt) .article{max-width:880px}
+}
+@media(min-width:981px) and (max-width:1200px){
+  .wrap{padding:0 20px}
+  .bar{gap:12px}
+  nav a{padding:6px 8px;font-size:13px}
+  .sbox{width:150px;padding:0 12px}.sbox:focus-within{width:210px}
+  .layout{grid-template-columns:minmax(0,1fr) 260px;gap:28px}
+  .post{grid-template-columns:minmax(0,1fr) 190px;gap:20px}
+}
+/* Slider tidak boleh lebih tinggi dari ±setengah layar */
+@media(min-width:981px){.slide{max-height:max(240px,46vh)}}
+/* Layar pendek (laptop 720–900px): kolom samping ikut menggulir agar bagian bawahnya tidak tersembunyi */
+@media(min-width:981px) and (max-height:900px){aside{position:static}}
