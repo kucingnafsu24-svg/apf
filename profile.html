@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 <style>
-.pf{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start;max-width:1100px;margin:0 auto;padding-top:28px;padding-bottom:56px}
+.pf{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start;margin:0 auto;padding-top:28px;padding-bottom:56px}
 .pf [hidden]{display:none!important}
 .pf svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .box{border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -69,16 +69,27 @@
 .fi .mini{flex:none}
 .pn{margin:22px 0 0;font-size:12.5px;color:var(--alt)}
 
+@media(min-width:761px){.topics{display:none}}
 @media(max-width:860px){.pf{grid-template-columns:1fr;gap:22px;padding-top:18px}.rd{grid-template-columns:1fr}.lib{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 </style>
 <script src="/js/fade.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
+ <button id="menu" type="button" aria-label="Menu topik" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <a class="logo" href="/" aria-label="All Pirate File"><img src="/images/logo/apf-logo.svg" alt="All Pirate File" onerror="this.replaceWith(document.createTextNode('All Pirate File'))"></a>
+ <nav><a href="/category/Art">Art</a><a href="/category/Psd">Psd</a><a href="/category/Clipfile">Clipfile</a><a href="/category/Asmr">Asmr</a><a href="/category/Cosplayer">Cosplayer</a><a href="/category/Live2d">Live2d</a><a href="/category/animation">Animation</a><a class="n-pc" href="/category/Game%20PC">Game PC</a><a class="n-an" href="/category/Game%20Android">Game Android</a></nav>
  <div class="tools">
+  <div class="sbox">
+   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" placeholder="Cari artikel…" aria-label="Cari artikel" autocomplete="off">
+   <div class="sres" id="sres"></div>
+  </div>
+  <button id="sbtn" aria-label="Cari"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
  </div>
-</div></header>
+</div>
+</header>
+<div class="topics" id="topics"></div>
 
 <main class="wrap pf">
  <aside>
@@ -121,11 +132,16 @@
 <script src="/js/config.js"></script>
 <script src="/js/favorites.js"></script>
 <script src="/js/favorites-sync.js"></script>
+<script src="/js/extras.js?v=20261207"></script>
+<script src="/js/search.js"></script>
 <script src="/js/lib.js"></script>
 <script src="/js/auth.js"></script>
 <script>
 (function(){
 var S=window.APF_SAVED,C=window.APF_CONFIG||{},RK='apf_reading';
+/* panel topik (menu HP) = link kategori yang sama dengan menu di header */
+(function(){var tp=document.getElementById('topics'),nv=document.querySelector('header nav');if(!tp||!nv)return;
+ tp.innerHTML=[].map.call(nv.querySelectorAll('a'),function(a){return '<a href="'+a.getAttribute('href')+'">'+a.textContent+'</a>'}).join('')})();
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var okUrl=function(u){return /^(https?:\/\/|\/(?!\/))/.test(u||'')};
