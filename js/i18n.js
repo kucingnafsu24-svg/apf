@@ -8,7 +8,7 @@
   'Trending':'Trending','Mungkin maksud Anda:':'Did you mean:','Memuat…':'Loading…','Tidak ada artikel.':'No articles.','Read more':'Read more',
   'Cari artikel…':'Search articles…','Cari':'Search','Menu topik':'Topics menu','Ganti tampilan':'Change view',
   'Sebelumnya':'Previous','Halaman pertama':'First page','Halaman terakhir':'Last page','Berikutnya':'Next','Ikuti Kami':'Follow Us','Dukung Kami':'Support Us',
-  'Tersimpan':'Saved','Postingan tersimpan':'Saved posts','Artist favorit':'Favorite artists','Tersimpan & favorit':'Saved & favorites','Simpan':'Save','Topik':'Topics',
+  'Tersimpan':'Saved','Lanjut baca':'Continue reading','Hapus riwayat':'Clear history','Lanjutkan':'Continue','Edit profil':'Edit profile','Keluar':'Sign out','Profil Saya':'My Profile','Riwayat Baca':'Reading History','Belum login':'Not signed in','Postingan tersimpan':'Saved posts','Artist favorit':'Favorite artists','Tersimpan & favorit':'Saved & favorites','Simpan':'Save','Topik':'Topics',
   'Traktir di Trakteer':'Treat us on Trakteer','Donate kami disini':'Donate here','Tutup':'Close','Buka':'Open','Semua':'All',
   'Ruang iklan tersedia · hubungi kami':'Ad space available · contact us','Halaman':'Pages','Simpanan':'Saved','Favorit':'Favorites',
   /* halaman channel / tag (kartu info dari data/tag-info.json) */
@@ -53,6 +53,11 @@
  var R=[[/\b1 komentar\b/g,'1 comment'],[/\b(\d+) komentar\b/g,'$1 comments'],[/\b1 post\b/g,'1 post'],[/\b(\d+) post\b/g,'$1 posts'],
   [/^post (.+)$/,'posted $1'],
   [/^(\d{1,2}) (Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Agt|Sep|Okt|Nov|Des) (\d{4})$/,function(m,d,mo,y){var M={Mei:'May',Agu:'Aug',Agt:'Aug',Okt:'Oct',Des:'Dec'};return (M[mo]||mo)+' '+(+d)+', '+y}],[/\bTerakhir: /g,'Latest: '],[/\b(\d+) ch\b/g,'$1 ch']];
+ /* pasang tombol ID/EN di header bila halaman belum punya (supaya ada di semua halaman) */
+ (function(){var tl=document.querySelector('header .tools,.tools');if(!tl||document.getElementById('lang'))return;
+  var d=document.createElement('div');d.className='lang';d.id='lang';d.setAttribute('role','group');d.setAttribute('aria-label','Bahasa');
+  d.innerHTML='<button type="button" data-l="id" class="on" aria-pressed="true">ID</button><button type="button" data-l="en" aria-pressed="false">EN</button>';
+  tl.insertBefore(d,tl.firstChild)})();
  var lang='id';try{lang=localStorage.getItem('apf-ui-lang')==='en'?'en':'id'}catch(e){}
  function tr(t){var e=D[t];if(e===undefined)e=DL[t.toLowerCase()];if(e!==undefined)return e;var o=t;R.forEach(function(r){o=o.replace(r[0],r[1])});return o}
  var tn=new WeakMap(),at=new WeakMap(),ATTR=['placeholder','aria-label','title'],busy=false;
