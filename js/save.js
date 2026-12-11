@@ -88,7 +88,7 @@ function mount(){
   var want=!saved,ok=want?S.addPost(slug):S.delPost(slug);
   if(!ok){say('Gagal menyimpan: penyimpanan browser tidak tersedia.');return}
   saved=want;paint();
-  say(want?'Disimpan. <a href="/saved.html">Lihat daftar</a>':'Dihapus dari simpanan.');
+  say(want?'Disimpan. <a href="/profile">Lihat daftar</a>':'Dihapus dari simpanan.');
  };
  refresh();
  window.addEventListener('storage',refresh);window.addEventListener('pageshow',refresh);

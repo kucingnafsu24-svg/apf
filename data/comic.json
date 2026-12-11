@@ -75,15 +75,19 @@
           ]
         },
         "download": {
+          "Indonesia": [
+            {
+              "title": "Sensei de Umeru Ana Toki Hen ID",
+              "links": [
+                {"name": "local","url": "/pdf/Sensei de Umeru Ana Toki Hen/Chapter 1 ID.pdf"}
+              ]
+            }
+            ],
           "Japanese": [
             {
               "title": "Sensei de Umeru Ana Toki Hen JP",
               "links": [
-                {"name": "Pixeldrain", "url": "https://sfl.gl/uhlDqr"},
-                {"name": "gdrive","url": "https://sfl.gl/himo71"},
-                {"name": "Mega","url": "https://sfl.gl/zLkElRA"},
-                {"name": "Dropbox","url": "https://sfl.gl/2TnotQ4"},
-                {"name": "PCloud","url": "https://sfl.gl/l8DnmHZs"}
+                {"name": "local","url": "/pdf/Sensei de Umeru Ana Toki Hen/Chapter 1 JP.pdf"}
               ]
             }
           ],
@@ -91,11 +95,7 @@
             {
               "title": "Sensei de Umeru Ana Toki Hen EN",
               "links": [
-                {"name": "Pixeldrain","url": "https://sfl.gl/5Yt1Zj"},
-                {"name": "gdrive","url": "https://sfl.gl/1fSB"},
-                {"name": "Mega","url": "https://sfl.gl/1xfAS5"},
-                {"name": "Dropbox","url": "https://sfl.gl/QbDDlVX"},
-                {"name": "PCloud","url": "https://sfl.gl/frjm"}
+                {"name": "local","url": "/pdf/Sensei de Umeru Ana Toki Hen/Chapter 1 EN.pdf"}
               ]
             }
           ]

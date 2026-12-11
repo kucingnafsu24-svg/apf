@@ -24,7 +24,7 @@ var S=window.APF_SAVED={ok:ok,
 /* ikon penanda di header (semua halaman) -> daftar tersimpan */
 var tl=document.querySelector('.tools');
 if(tl&&!tl.querySelector('.bm')){
- var a=document.createElement('a');a.className='bm';a.href='/saved.html';
+ var a=document.createElement('a');a.className='bm';a.href='/profile';
  a.setAttribute('aria-label','Tersimpan & favorit');a.title='Tersimpan & favorit';
  a.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>';
  tl.appendChild(a);
@@ -39,8 +39,8 @@ if(tp&&mq){
  var mk=function(){
   var d=document.createElement('div');d.className='tp-saved';
   d.innerHTML='<div class="tp-h">Tersimpan</div>'+
-   '<a class="tp-i" href="/saved.html">'+BK+'<span>Postingan tersimpan</span><b data-n="p"></b></a>'+
-   '<a class="tp-i" href="/saved.html#artist">'+HT+'<span>Artist favorit</span><b data-n="a"></b></a>';
+   '<a class="tp-i" href="/profile">'+BK+'<span>Postingan tersimpan</span><b data-n="p"></b></a>'+
+   '<a class="tp-i" href="/profile#artist">'+HT+'<span>Artist favorit</span><b data-n="a"></b></a>';
   return d};
  var counts=function(d){
   var p=S.posts().length,a=S.artists().length,bp=d.querySelector('[data-n="p"]'),ba=d.querySelector('[data-n="a"]');

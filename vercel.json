@@ -13,6 +13,10 @@
       "destination": "/post.html"
     },
     {
+      "source": "/profile",
+      "destination": "/profile.html"
+    },
+    {
       "source": "/manga",
       "destination": "/index.html"
     },

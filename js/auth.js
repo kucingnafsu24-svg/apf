@@ -22,7 +22,7 @@ if(ok&&tl&&!isLogin){
  var s=session(),a=document.createElement('a'),
   nm=s?who(s.user):'Login';
  a.className='acct'+(s?' in':'');
- a.href='/login.html'+(s?'':'?next='+encodeURIComponent(location.pathname+location.search));
+ a.href=s?'/profile':'/login.html?next='+encodeURIComponent(location.pathname+location.search);
  a.setAttribute('aria-label',s?'Akun saya':'Login');
  a.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="acct-a"></span><span class="acct-t"></span>';
  var paint=function(u){

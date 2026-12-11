@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Profil — All Pirate File</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.pf{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start;max-width:1100px;margin:0 auto;padding-top:28px;padding-bottom:56px}
+.pf [hidden]{display:none!important}
+.pf svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+
+/* kartu profil */
+.pc{padding:28px 22px 22px;text-align:center}
+.pc-av{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--link) center/cover no-repeat;color:#fff;font-size:38px;font-weight:600}
+.pc h1{margin:0;font-size:21px;font-weight:700;color:var(--head);overflow-wrap:anywhere}
+.pc-e{margin:4px 0 0;font-size:13px;color:var(--alt);overflow-wrap:anywhere}
+.pc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.pc-st div{padding:10px 4px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.pc-st b{display:block;font-size:20px;color:var(--head)}.pc-st span{font-size:11.5px;color:var(--alt)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+.btn+.btn{margin-top:10px}
+.btn.pri{background:var(--link);color:#fff}.btn.pri:hover{filter:brightness(1.1)}
+.btn.gh{border:1px solid var(--line);color:var(--head);background:none}.btn.gh:hover{background:var(--bg)}
+.pc-n{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--alt)}
+
+/* bagian kanan */
+.sc+.sc{margin-top:34px}
+.sc-h{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sc-h h2{margin:0;font-size:19px;font-weight:700;color:var(--head)}.sc-h svg{color:var(--link)}
+.sc-h .sp{flex:1}
+.mini{padding:6px 14px;border:1px solid var(--line);border-radius:18px;font-size:12.5px;font-weight:600;color:var(--alt);background:none;cursor:pointer}.mini:hover{background:var(--card);color:var(--head)}
+.emp{padding:34px 16px;border:1px dashed var(--line);border-radius:12px;text-align:center;font-size:14px;color:var(--alt);line-height:1.6}
+.emp a{color:var(--link);font-weight:600}
+
+/* lanjut baca */
+.rd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ri{position:relative;display:flex;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ri:hover{border-color:var(--link)}
+.ri-i{flex:none;width:64px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--bg) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--alt)}
+.ri-b{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding-right:22px}
+.ri-b a{font-weight:700;color:var(--head);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ri-b a:hover{color:var(--link)}
+.ri-b small{font-size:12.5px;color:var(--alt)}
+.ri-b .go{align-self:flex-start;margin-top:6px;padding:5px 14px;border-radius:16px;background:var(--link);color:#fff;font-size:12.5px;font-weight:600}
+.x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;font-size:13px;line-height:1;color:var(--alt);background:none;cursor:pointer}.x:hover{background:var(--bg);color:var(--head)}
+
+/* library */
+.tb{display:flex;gap:8px;margin:0 0 16px}
+.tb button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:20px;font-size:14px;font-weight:600;color:var(--body);background:none;cursor:pointer}
+.tb button:hover{background:var(--card)}
+.tb button.on{background:var(--head);border-color:var(--head);color:var(--bg)}
+.tb b{font-size:12.5px;font-weight:600;opacity:.75}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.lc{position:relative}
+.lc-i{display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--card) center/cover no-repeat;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:13px;font-weight:700;color:var(--alt)}
+.lc:hover .lc-i{border-color:var(--link)}
+.lc-t{display:block;margin-top:8px;font-size:13.5px;font-weight:600;line-height:1.35;color:var(--head);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lc-t:hover{color:var(--link)}
+.lc .x{background:rgba(0,0,0,.6);color:#fff;top:6px;right:6px}.lc .x:hover{background:#000}
+.lc.gone{opacity:.7}.lc.gone .lc-i{font-weight:400}
+.fl{display:grid;gap:10px}
+.fi{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fi a{flex:1;min-width:0;font-weight:600;color:var(--head);overflow-wrap:anywhere}.fi a:hover{color:var(--link)}
+.fi .mini{flex:none}
+.pn{margin:22px 0 0;font-size:12.5px;color:var(--alt)}
+
+@media(max-width:860px){.pf{grid-template-columns:1fr;gap:22px;padding-top:18px}.rd{grid-template-columns:1fr}.lib{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+</style>
+<script src="/js/fade.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="/" aria-label="All Pirate File"><img src="/images/logo/apf-logo.svg" alt="All Pirate File" onerror="this.replaceWith(document.createTextNode('All Pirate File'))"></a>
+ <div class="tools">
+ </div>
+</div></header>
+
+<main class="wrap pf">
+ <aside>
+  <div class="box pc">
+   <div class="pc-av" id="av">?</div>
+   <h1 id="nm">Memuat…</h1>
+   <p class="pc-e" id="em"></p>
+   <div class="pc-st">
+    <div><b id="s-p">0</b><span>Postingan</span></div>
+    <div><b id="s-a">0</b><span>Artist</span></div>
+    <div><b id="s-r">0</b><span>Riwayat</span></div>
+   </div>
+   <a class="btn pri" id="b-edit" href="/login.html" hidden><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit profil</a>
+   <a class="btn pri" id="b-in" href="/login.html?next=%2Fprofile" hidden>Login</a>
+   <button class="btn gh" id="b-out" type="button" hidden>Keluar</button>
+   <p class="pc-n" id="note"></p>
+  </div>
+ </aside>
+
+ <section>
+  <div class="sc">
+   <div class="sc-h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h2>Lanjut baca</h2><span class="sp"></span><button type="button" class="mini" id="rd-clr" hidden>Hapus riwayat</button></div>
+   <div id="rd"></div>
+  </div>
+
+  <div class="sc">
+   <div class="sc-h"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><h2>Library</h2></div>
+   <div class="tb" role="tablist">
+    <button type="button" id="tab-post" role="tab" class="on">Postingan <b id="n-post">0</b></button>
+    <button type="button" id="tab-artist" role="tab">Artist <b id="n-artist">0</b></button>
+   </div>
+   <div id="lib"></div>
+   <div class="fl" id="favs" hidden></div>
+   <p class="pn">Tanpa login, daftar ini tersimpan di browser perangkat ini (hilang jika data browser dihapus). Jika kamu login, postingan dan artist juga tersimpan di akunmu dan ikut ke perangkat lain. Riwayat baca hanya tersimpan di browser ini.</p>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap"><span>© 2021 Fletro Pro. All rights reserved.</span><span>All Pirate File</span></div></footer>
+<script src="/js/config.js"></script>
+<script src="/js/favorites.js"></script>
+<script src="/js/favorites-sync.js"></script>
+<script src="/js/lib.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+(function(){
+var S=window.APF_SAVED,C=window.APF_CONFIG||{},RK='apf_reading';
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var okUrl=function(u){return /^(https?:\/\/|\/(?!\/))/.test(u||'')};
+var bgi=function(u){return okUrl(u)?' style="background-image:url('+esc(JSON.stringify(String(u)))+')"':''};
+var slugOf=function(p){return String(p.slug||String(p.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).toLowerCase()};
+var map={},loaded=false;
+
+/* ---------- kartu profil ---------- */
+var ref='';try{ref=new URL(C.supabaseUrl,location.href).hostname.split('.')[0]}catch(e){}
+function session(){try{var s=JSON.parse(localStorage.getItem('sb-'+ref+'-auth-token'));return s&&s.user&&s.refresh_token?s:null}catch(e){return null}}
+function who(u){var m=u.user_metadata||{};return m.display_name||m.full_name||m.name||m.user_name||String(u.email||'Akun').split('@')[0]}
+function avatarOf(u){var m=u.user_metadata||{},a=m.avatar_custom||m.avatar_url||m.picture||'';return /^https:\/\//.test(a)?a:''}
+function card(u){
+ var av=$('av');
+ if(u){var n=who(u),v=avatarOf(u);
+  $('nm').textContent=n;$('em').textContent=u.email||'';
+  av.style.backgroundImage=v?'url('+JSON.stringify(v)+')':'';av.textContent=v?'':(Array.from(n)[0]||'?').toUpperCase();
+  $('b-edit').hidden=false;$('b-out').hidden=false;$('b-in').hidden=true;
+  $('note').textContent='';
+ }else{
+  $('nm').textContent='Belum login';$('em').textContent='';av.style.backgroundImage='';av.textContent='?';
+  $('b-edit').hidden=true;$('b-out').hidden=true;$('b-in').hidden=false;
+  $('note').textContent='Login agar postingan dan artist favoritmu tersimpan di akun dan ikut ke perangkat lain.';
+ }}
+var s0=session();card(s0&&s0.user);
+window.addEventListener('apf-user',function(e){if(e.detail&&session())card(e.detail)});
+$('b-out').onclick=function(){
+ var b=this;b.disabled=true;b.textContent='Keluar…';
+ var done=function(){try{localStorage.removeItem(RK)}catch(e){}location.href='/'};
+ try{window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey).auth.signOut().then(done,done)}catch(e){done()}};
+
+/* ---------- Lanjut baca ---------- */
+function readRows(){try{var a=JSON.parse(localStorage.getItem(RK));return Array.isArray(a)?a.filter(function(x){return x&&typeof x.k==='string'&&x.k}):[]}catch(e){return []}}
+function ago(t){var m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return m+' menit lalu';var h=Math.round(m/60);if(h<24)return h+' jam lalu';var d=Math.round(h/24);if(d<31)return d+' hari lalu';return new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+function drawRead(){
+ var rows=readRows();$('s-r').textContent=rows.length;$('rd-clr').hidden=!rows.length;
+ if(!rows.length){$('rd').innerHTML='<div class="emp">Belum ada riwayat baca. Buka chapter komik dan riwayatnya muncul di sini.<br><a href="/manga">Cari komik</a></div>';return}
+ $('rd').innerHTML='<div class="rd">'+rows.slice(0,6).map(function(r){
+  var url='/k/'+encodeURIComponent(r.k)+'?ch='+(+r.c||1);
+  return '<div class="ri" data-k="'+esc(r.k)+'"><a class="ri-i" href="'+url+'"'+bgi(r.im)+' aria-label="'+esc(r.n)+'">'+(okUrl(r.im)?'':esc(String(r.n||'?').charAt(0).toUpperCase()))+'</a>'+
+   '<div class="ri-b"><a href="/k/'+encodeURIComponent(r.k)+'">'+esc(r.n)+'</a><small>'+esc(r.ct||('Chapter '+r.c))+' · '+ago(r.t||Date.now())+'</small><a class="go" href="'+url+'">Lanjutkan</a></div>'+
+   '<button type="button" class="x" aria-label="Hapus dari riwayat">✕</button></div>'}).join('')+'</div>'}
+$('rd').onclick=function(e){var b=e.target.closest&&e.target.closest('.x');if(!b)return;var k=b.closest('.ri').getAttribute('data-k');
+ try{localStorage.setItem(RK,JSON.stringify(readRows().filter(function(x){return x.k!==k})))}catch(x){}drawRead()};
+$('rd-clr').onclick=function(){try{localStorage.removeItem(RK)}catch(e){}drawRead()};
+
+/* ---------- Library: postingan & artist ---------- */
+if(!S||!S.ok){$('lib').innerHTML='<div class="emp">Browser ini memblokir penyimpanan (mungkin mode privat), jadi daftar tidak bisa dipakai.</div>';return}
+function drawPosts(){
+ var rows=S.posts();$('n-post').textContent=rows.length;$('s-p').textContent=rows.length;
+ if(!loaded)return;
+ if(!rows.length){$('lib').innerHTML='<div class="emp">Belum ada postingan yang disimpan. Tekan tombol <b>Simpan</b> di halaman artikel.<br><a href="/">Ke beranda</a></div>';return}
+ $('lib').innerHTML='<div class="lib">'+rows.map(function(r){
+  var p=map[r.k],s=r.k;
+  if(!p)return '<div class="lc gone" data-s="'+esc(s)+'"><div class="lc-i">Tidak tersedia</div><span class="lc-t">'+esc(s)+'</span><button type="button" class="x" aria-label="Hapus">✕</button></div>';
+  var href=(p._comic?'/k/':p._ch?'/c/':'/g/')+encodeURIComponent(s),t=p.thumb||{};
+  return '<div class="lc" data-s="'+esc(s)+'"><a class="lc-i" href="'+href+'"'+bgi(p.image)+' aria-label="'+esc(p.title)+'">'+(okUrl(p.image)?'':esc(t.title||String(p.title||'').slice(0,24)))+'</a>'+
+   '<a class="lc-t" href="'+href+'">'+esc(p.title)+'</a><button type="button" class="x" aria-label="Hapus dari simpanan">✕</button></div>'}).join('')+'</div>'}
+function drawArtists(){
+ var rows=S.artists();$('n-artist').textContent=rows.length;$('s-a').textContent=rows.length;
+ if(!rows.length){$('favs').innerHTML='<div class="emp">Belum ada artist favorit. Buka halaman artist lalu tekan tombol <b>Favorit</b>.<br><a href="/">Ke beranda</a></div>';return}
+ $('favs').innerHTML=rows.map(function(r){
+  return '<div class="fi" data-k="'+esc(r.k)+'"><a href="/artist/'+encodeURIComponent(r.n||r.k)+'">'+esc(r.n||r.k)+'</a><button type="button" class="mini">Hapus</button></div>'}).join('')}
+function show(w){
+ $('tab-post').classList.toggle('on',w==='post');$('tab-artist').classList.toggle('on',w==='artist');
+ $('lib').hidden=w!=='post';$('favs').hidden=w!=='artist';
+ try{history.replaceState(null,'',w==='artist'?'#artist':location.pathname+location.search)}catch(e){}}
+$('tab-post').onclick=function(){show('post')};$('tab-artist').onclick=function(){show('artist')};
+$('lib').onclick=function(e){var b=e.target.closest&&e.target.closest('.x');if(!b)return;S.delPost(b.closest('.lc').getAttribute('data-s'));drawPosts()};
+$('favs').onclick=function(e){var b=e.target.closest&&e.target.closest('.mini');if(!b)return;S.delArtist(b.closest('.fi').getAttribute('data-k'));drawArtists()};
+window.addEventListener('storage',function(){drawPosts();drawArtists();drawRead()});
+
+drawRead();drawArtists();$('n-post').textContent=S.posts().length;$('s-p').textContent=S.posts().length;
+$('lib').innerHTML='<div class="emp">Memuat…</div>';
+show(location.hash==='#artist'?'artist':'post');
+
+/* tiga data dimuat terpisah: posts.json (/g/slug), comic.json (/k/slug), channel.json (/c/slug) */
+var getJ=function(u){return fetch(u).then(function(x){return x.json()}).then(function(d){return Array.isArray(d)?d:(d&&d.posts)||[]})};
+var okA=function(a){return {ok:1,a:a}},noA=function(){return {ok:0,a:[]}};
+Promise.all([getJ('/data/posts.json').then(okA,noA),getJ('/data/comic.json').then(okA,noA),getJ('/data/channel.json').then(okA,noA)]).then(function(r){
+ if(!r[0].ok&&!r[1].ok&&!r[2].ok){$('lib').innerHTML='<div class="emp">Gagal memuat data postingan. Coba lagi nanti.</div>';return}
+ r[2].a.forEach(function(p){if(p&&typeof p==='object'){p._ch=true;map[slugOf(p)]=p}});
+ r[1].a.forEach(function(p){if(p&&typeof p==='object'){p._comic=true;map[slugOf(p)]=p}});
+ r[0].a.forEach(function(p){if(p&&typeof p==='object')map[slugOf(p)]=p});
+ loaded=true;drawPosts();
+});
+})();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
