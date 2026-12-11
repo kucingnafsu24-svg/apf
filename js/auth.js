@@ -50,6 +50,37 @@ if(ok&&tl&&!isLogin){
    }).catch(function(){});
   };
   sync();
+  /* menu akun (dropdown): klik tombol akun -> Profil, Riwayat baca, Tersimpan, Edit profil, Keluar */
+  var ms=document.createElement('style');
+  ms.textContent='.am{position:fixed;z-index:9998;width:260px;max-width:calc(100vw - 24px);padding:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 12px 32px rgba(0,0,0,.45)}.am[hidden]{display:none}'+
+   '.am-h{padding:14px 16px 12px;border-bottom:1px solid var(--line)}.am-h b{display:block;font-size:14.5px;color:var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.am-h span{display:block;margin-top:2px;font-size:12px;color:var(--alt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+   '.am a,.am button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:0;background:none;color:var(--body);font:inherit;font-size:14px;text-align:left;cursor:pointer;text-decoration:none}.am a:hover,.am button:hover{background:var(--bg);color:var(--head)}'+
+   '.am svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
+   '.am hr{margin:6px 0;border:0;border-top:1px solid var(--line)}.am .am-o,.am .am-o:hover{color:#f0647a}';
+  document.head.appendChild(ms);
+  var am=document.createElement('div');am.className='am';am.hidden=true;am.setAttribute('role','menu');
+  am.innerHTML='<div class="am-h"><b></b><span></span></div>'+
+   '<a href="/profile" role="menuitem"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil Saya</a>'+
+   '<a href="/profile#riwayat" role="menuitem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Riwayat Baca</a>'+
+   '<a href="/profile#library" role="menuitem"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Tersimpan &amp; Favorit</a>'+
+   '<a href="/login.html" role="menuitem"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit Profil</a><hr>'+
+   '<button type="button" class="am-o" role="menuitem"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>';
+  document.body.appendChild(am);
+  var place=function(){var r=a.getBoundingClientRect();am.style.top=Math.round(r.bottom+8)+'px';am.style.left=Math.max(12,Math.min(innerWidth-am.offsetWidth-12,r.right-am.offsetWidth))+'px'};
+  var close=function(){am.hidden=true;a.setAttribute('aria-expanded','false')};
+  var fill=function(){var c=session();if(!c)return;am.querySelector('.am-h b').textContent=who(c.user);am.querySelector('.am-h span').textContent=c.user.email||''};
+  a.setAttribute('aria-haspopup','menu');a.setAttribute('aria-expanded','false');
+  a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
+   if(!am.hidden){close();return}fill();am.hidden=false;place();a.setAttribute('aria-expanded','true')});
+  document.addEventListener('click',function(e){if(!am.hidden&&!am.contains(e.target)&&!a.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('resize',close);window.addEventListener('scroll',function(){if(!am.hidden)place()},{passive:true});
+  am.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a');if(t)close()});
+  am.querySelector('.am-o').onclick=function(){var b=this;b.disabled=true;
+   var done=function(){try{localStorage.removeItem('apf_reading')}catch(x){}location.href='/'};
+   var go=function(){try{window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey).auth.signOut().then(done,done)}catch(x){done()}};
+   if(window.supabase)return go();
+   var sc=document.createElement('script');sc.src='/js/lib.js';sc.onload=go;sc.onerror=done;document.head.appendChild(sc)};
   document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
   window.addEventListener('focus',sync);
   window.addEventListener('apf-user',function(e){if(e.detail)paint(e.detail)});

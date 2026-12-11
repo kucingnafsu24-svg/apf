@@ -29,7 +29,7 @@
 .pc-n{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--alt)}
 
 /* bagian kanan */
-.sc+.sc{margin-top:34px}
+.sc+.sc{margin-top:34px}.sc{scroll-margin-top:90px}
 .sc-h{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .sc-h h2{margin:0;font-size:19px;font-weight:700;color:var(--head)}.sc-h svg{color:var(--link)}
 .sc-h .sp{flex:1}
@@ -99,12 +99,12 @@
  </aside>
 
  <section>
-  <div class="sc">
+  <div class="sc" id="riwayat">
    <div class="sc-h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h2>Lanjut baca</h2><span class="sp"></span><button type="button" class="mini" id="rd-clr" hidden>Hapus riwayat</button></div>
    <div id="rd"></div>
   </div>
 
-  <div class="sc">
+  <div class="sc" id="library">
    <div class="sc-h"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><h2>Library</h2></div>
    <div class="tb" role="tablist">
     <button type="button" id="tab-post" role="tab" class="on">Postingan <b id="n-post">0</b></button>
