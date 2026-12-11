@@ -4,7 +4,7 @@ if(!window.supabase){console.warn('[comments] library supabase-js belum termuat 
 if(!C.supabaseUrl||!C.supabaseAnonKey||/GANTI/.test(C.supabaseUrl)||/GANTI/.test(C.supabaseAnonKey)){console.warn('[comments] APF_CONFIG.supabaseUrl / supabaseAnonKey belum diisi');return}
 var sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey);
 var qs=new URLSearchParams(location.search);
-var slug=(qs.get('s')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'')).toLowerCase();
+var slug=window.APF_CKEY(qs.get('s')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||''));
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var safeImg=function(u){return /^https:\/\//.test(u||'')?u:''};
 var fmt=function(d){return new Date(d).toLocaleDateString('sv-SE')};

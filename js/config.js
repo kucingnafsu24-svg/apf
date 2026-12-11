@@ -61,3 +61,11 @@ window.APF_CONFIG = {
     if (e.key === 'PrintScreen') { try { navigator.clipboard.writeText(''); } catch (x) {} }
   });
 })();
+
+/* Kunci komentar & reaksi dipisah per jenis halaman. /g/ tetap slug polos (komentar lama aman),
+   yang lain diberi awalan: /c/x -> c--x, /k/x -> k--x, /f/x -> f--x */
+window.APF_CKEY = function (slug) {
+  var base = (window.APF_MODE || {}).base || '/g/';
+  var s = String(slug || '').toLowerCase();
+  return s && base !== '/g/' ? base.replace(/\//g, '') + '--' + s : s;
+};

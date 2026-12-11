@@ -13,7 +13,7 @@ function withCounts(P){
   .then(function(r){return r.ok?r.json():null}).then(function(a){
    if(!Array.isArray(a))return P;
    var m={};a.forEach(function(x){m[x.post_slug]=x.total});
-   P.forEach(function(p){if(p&&p.slug)p.comments=m[String(p.slug).toLowerCase()]||0});
+   P.forEach(function(p){if(p&&p.slug)p.comments=m[window.APF_CKEY(p.slug)]||0});
    return P}).catch(function(){return P});
 }
 fetch(MODE.data).then(function(x){return x.json()}).then(withCounts).then(init).catch(function(e){
@@ -405,7 +405,7 @@ var markNav=function(){var ct=curTag.replace(/^file:/,'category:');[].forEach.ca
  if(m){var g,v;try{g=lc2(decodeURIComponent(m[1]));v=lc2(decodeURIComponent(m[2]))}catch(e){g=lc2(m[1]);v=lc2(m[2])}
   on=ct===g+':'+v}
  var hr=a.getAttribute('href')||'';if(hr.indexOf('/manga')===0){var ty=(hr.match(/[?&]type=([a-z]+)/)||[])[1]||'',cy=String(new URLSearchParams(location.search).get('type')||'').toLowerCase();on=!!MODE.comic&&ty===(cy==='manhwa'||cy==='manga'?cy:'')}a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
-var drawTopics=function(a){$('topics').innerHTML=a.filter(function(t){return !(t&&t.url==='/channels')}).map(function(t){
+var drawTopics=function(a){$('topics').innerHTML=a.filter(function(t){return !(t&&t.url==='/channels')&&topicOf(t).g!=='artist'}/* nama artis tidak ditampilkan di bawah header */).map(function(t){
   var o=topicOf(t),on=false;
   if(o.g)on=curTag===lc2(o.g+':'+o.v)||!!(curPost&&(curPost.tags[o.g]||[]).some(function(x){return lc2(x)===lc2(o.v)}));
   else if(o.l)on=cur!=null&&lc2(o.l)===lc2(cur);

@@ -23,7 +23,7 @@ function client(){
  ready.catch(function(){ready=null});
  return ready}
 
-function slugOf(art){return String(art.getAttribute('data-slug')||'').toLowerCase()}
+function slugOf(art){return window.APF_CKEY(art.getAttribute('data-slug'))}
 function setCount(art,n,more){var s=art.querySelector('.ytp-cm span');if(s)s.textContent=n+(more?'+':'')}
 
 function draw(art,rows){
