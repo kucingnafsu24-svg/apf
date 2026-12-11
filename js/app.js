@@ -226,7 +226,7 @@ var CHCSS='<style>.cht{margin:22px 0 10px;font-size:18px;color:var(--head)}.is-c
  '.chdl-m{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:190px;max-width:min(280px,80vw);max-height:320px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.25)}'+
  '.chdl-h,.chdl-l{display:block;padding:6px 10px;font-size:12px;opacity:.65}.chdl-g{border-top:1px solid var(--line)}.chdl-m a.chdl-a{display:block;padding:9px 10px;border-radius:7px;color:var(--head);font-size:14px;text-decoration:none;overflow-wrap:anywhere}.chdl-m a.chdl-a:hover{background:var(--bg);color:var(--link)}'+
  '.chh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}.chh .cht{margin:0;min-width:0}.is-comic .chh{max-width:820px;margin-left:auto;margin-right:auto}'+
- '.chnav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}.chnav select{flex:1;min-width:0;max-width:320px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--head);font:inherit;font-size:14px}'+
+ '.chnav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}.chnav select{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--head);font:inherit;font-size:14px}'+
  '.chb{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--link);text-decoration:none;font-size:13px;white-space:nowrap}.chb.off{opacity:.4;pointer-events:none}</style>';
 /* Riwayat baca (untuk "Lanjut baca" di /profile): disimpan di browser, maks. 20 komik, satu entri per komik (chapter terakhir) */
 function recRead(p,n){try{var K='apf_reading',a=JSON.parse(localStorage.getItem(K)||'[]'),s=String(p.slug||'').toLowerCase(),c=chList(p)[n-1]||{};
@@ -258,10 +258,9 @@ function gallery(p){var L=chList(p);if(!L.length)return galHtml(p);
  var g=galHtml(p),nv=chnav(p,n);
  return CHCSS+'<div class="chh"><h2 class="cht">'+chName(L[n-1],n-1)+'</h2>'+chDlMenu(L[n-1])+'</div>'+nv+(g||'<div class="empty">Halaman chapter ini belum tersedia.</div>')+nv}
 function galHtml(p){var s=gsets(p);if(!s.length)return '';var k=gpick(s);
- var sw=s.length>1?'<style>.glang{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.is-comic .glang{max-width:820px;margin:18px auto 4px}'+
-  '.glang button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--head);font:inherit;font-size:13px;cursor:pointer}'+
-  '.glang button.on{background:var(--card);color:var(--link);border-color:var(--link);font-weight:600}</style>'+
-  '<div class="glang" id="glang" role="group" aria-label="Pilih bahasa">'+s.map(function(x,i){return '<button type="button" data-l="'+i+'"'+(i===k?' class="on"':'')+'>'+esc(x.name)+'</button>'}).join('')+'</div>':'';
+ var sw=s.length>1?'<style>.glang{display:flex;justify-content:center;margin:16px 0 8px}.is-comic .glang{max-width:820px;margin:14px auto 4px}'+
+  '.glang select{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--head);font:inherit;font-size:13px;cursor:pointer}</style>'+
+  '<div class="glang"><select id="glang" aria-label="Pilih bahasa">'+s.map(function(x,i){return '<option value="'+i+'"'+(i===k?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select></div>':'';
  return sw+'<div class="gal" id="gal">'+galItems(s[k].list)+'</div>'}
 function bindGallery(p){[].forEach.call(document.querySelectorAll('.chs'),function(x){x.onchange=function(){location.href=x.value}});
  var sets=gsets(p),el=document.getElementById('gal');if(!el||!sets.length)return;
@@ -281,10 +280,9 @@ function bindGallery(p){[].forEach.call(document.querySelectorAll('.chs'),functi
  function wire(){[].forEach.call(el.querySelectorAll('.gal-i'),function(a){a.onclick=function(e){e.preventDefault();open(+a.getAttribute('data-i'))}})}
  wire();
  var gl=document.getElementById('glang');
- if(gl)gl.onclick=function(e){var b=e.target.closest&&e.target.closest('button[data-l]');if(!b)return;
-  var n=+b.getAttribute('data-l');if(!sets[n]||n===k)return;
+ if(gl)gl.onchange=function(){
+  var n=+gl.value;if(!sets[n]||n===k)return;
   k=n;g=sets[n].list;dropQ();try{localStorage.setItem(GLK,sets[n].name)}catch(x){}
-  [].forEach.call(gl.querySelectorAll('button'),function(x,j){x.className=j===n?'on':''});
   el.innerHTML=galItems(g);
   if(lb){if(lb.parentNode)lb.parentNode.removeChild(lb);lb=null;document.documentElement.style.overflow=''}
   wire()};
