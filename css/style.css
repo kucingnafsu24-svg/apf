@@ -961,38 +961,34 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 .article>.thumb:has(img),#article div.thumb:has(img){width:fit-content!important;max-width:100%;background:none!important;margin-left:auto!important;margin-right:auto!important}
 .article>.thumb:has(img) img,#article div.thumb:has(img) img{width:auto;max-width:100%;height:auto;max-height:min(640px,80vh);object-fit:contain}
 
-/* ===== Penyesuaian layar laptop (981px–1440px) =====
-   Header, kolom samping, dan slider dibuat lebih ringkas supaya semua menu muat
-   dan konten utama tidak terdorong ke bawah layar. */
-@media(min-width:981px) and (max-width:1440px){
-  .wrap{max-width:92vw;padding:0 24px}
-  .bar{gap:18px}
-  nav{gap:2px}
-  nav a{padding:6px 11px;font-size:13.5px}
-  .sbox{width:190px}.sbox:focus-within{width:250px}
-  .layout{grid-template-columns:minmax(0,1fr) 280px;gap:36px;padding-top:28px;padding-bottom:48px}
-  .post{grid-template-columns:minmax(0,1fr) 220px;gap:24px;padding:22px 0}
-  .post h3{font-size:19px}
-  .w-dc iframe{height:340px}
-}
-@media(min-width:981px) and (max-width:1200px){
-  .wrap{max-width:94vw;padding:0 16px}
-  .bar{gap:12px}
-  nav a{padding:6px 8px;font-size:13px}
-  .sbox{width:150px;padding:0 12px}.sbox:focus-within{width:210px}
-  .layout{grid-template-columns:minmax(0,1fr) 260px;gap:28px}
-  .post{grid-template-columns:minmax(0,1fr) 190px;gap:20px}
-}
-/* Slider tidak boleh lebih tinggi dari ±setengah layar */
-@media(min-width:981px){.slide{max-height:max(240px,46vh)}}
-/* Layar pendek (laptop 720–900px): kolom samping ikut menggulir agar bagian bawahnya tidak tersembunyi */
-@media(min-width:981px) and (max-height:900px){aside{position:static}}
-/* Halaman post (desktop & laptop): artikel + kolom samping berada di tengah, ukuran teks lebih pas */
+/* ===== Tampilan laptop & desktop: konten di tengah, lebih ringkas =====
+   Semua halaman (beranda, post, manga, font, channel, video) memakai lebar maksimal yang sama,
+   sehingga ada ruang kosong di kiri dan kanan. Ubah angka 1140px bila ingin lebih lebar/sempit. */
 @media(min-width:981px){
-  .layout:has(>.article):not(.full):not(.yt){grid-template-columns:minmax(0,760px) 280px;justify-content:center;gap:48px}
-  .layout:has(>.article):not(.full):not(.yt) .article{max-width:none}
-  .layout:not(.yt) .article h1{font-size:30px;line-height:1.3}
-  .layout:not(.yt) .article .entry{font-size:16px}
+  .wrap,.layout.yt{max-width:1140px;margin-left:auto;margin-right:auto;padding:0 24px}
+  .bar{gap:16px}
+  nav{gap:2px}
+  nav a{padding:5px 10px;font-size:13px}
+  .sbox{width:180px;height:36px}.sbox:focus-within{width:240px}
+  .layout{grid-template-columns:minmax(0,1fr) 270px;gap:36px;padding-top:24px;padding-bottom:44px}
+  .layout.yt{grid-template-columns:minmax(0,1fr) 320px;gap:24px}
+  .layout:not(.full):not(.yt) .article{max-width:none}
+  .layout.full .article{max-width:780px}
+  .article h1{font-size:26px;line-height:1.3}
+  .entry{font-size:15px}
+  .post{grid-template-columns:minmax(0,1fr) 200px;gap:22px;padding:20px 0}
+  .post h3{font-size:18px}
+  .slide{max-height:max(220px,40vh)}
+  .slide .cap h3{font-size:20px}
+  .w-dc iframe{height:320px}
 }
-/* Halaman video (VTuber/YouTuber) di laptop: sejajar dengan header, tidak menempel ke tepi kiri */
-@media(min-width:981px){.layout.yt{max-width:min(1500px,92vw)}}
+/* Laptop kecil: menu header dirapatkan agar tetap muat */
+@media(min-width:981px) and (max-width:1100px){
+  .wrap,.layout.yt{padding:0 16px}
+  .bar{gap:10px}
+  nav a{padding:5px 7px;font-size:12.5px}
+  .sbox{width:140px}.sbox:focus-within{width:200px}
+  .layout{grid-template-columns:minmax(0,1fr) 250px;gap:24px}
+}
+/* Layar pendek: kolom samping ikut menggulir agar bagian bawahnya tidak tersembunyi */
+@media(min-width:981px) and (max-height:900px){aside{position:static}}
