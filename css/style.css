@@ -639,8 +639,19 @@ html{overflow-x:hidden}body{overflow-x:clip}/* jangan hidden di body: merusak he
 @media(max-width:760px){.vtabs{align-items:stretch}}
 
 /* ===== Pilihan server video (dropdown) ===== */
-.vsrv{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13.5px;font-weight:600;color:var(--alt)}
-.vsrv[hidden]{display:none}
+.vsrv{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 12px;font-size:13.5px;font-weight:600;color:var(--alt)}
+.vsw{display:flex;align-items:center;gap:8px}
+.vsw[hidden]{display:none}
+/* tombol Unduh di samping Server */
+.vdl{position:relative;flex:none}
+.vdl summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--head);font:inherit;font-weight:500}
+.vdl summary::-webkit-details-marker{display:none}
+.vdl summary:hover,.vdl[open] summary{border-color:var(--link)}
+.vdl summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vdl-m{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:180px;max-width:min(280px,80vw);max-height:320px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.vdl-h{display:block;padding:6px 10px;font-size:12px;opacity:.65}
+.vdl-m a.vdl-a{display:block;padding:9px 10px;border-radius:7px;color:var(--head);font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.vdl-m a.vdl-a:hover{background:var(--card);color:var(--link)}
 .vsel{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--head);font:inherit;font-weight:500;max-width:100%}
 
 /* ===== Tombol salin di kotak kode ===== */
