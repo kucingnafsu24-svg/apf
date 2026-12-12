@@ -35,7 +35,7 @@
     "vtubers:Gawr Gura Ch. hololive EN": {
     "name": "Gawr Gura Ch. hololive EN",
     "banner": "/images/Gawr Gura Ch. hololive EN/banner.webp",
-    "image": "/images/Gawr Gura Ch. hololive EN/2.webp",
+    "image": "/images/Gawr Gura Ch. hololive EN/1.webp",
     "desc": "<p><strong>[April 30, 2025 Graduated.]</strong><br>Shark-girl Idol of Hololive EN ! 🐟</p><hr><p>A descendant of the Lost City of Atlantis, who swam to Earth while saying, \"It's so boring down there LOLOLOL!\" She bought her clothes (and her shark hat) in the human world and she really loves them. In her spare time, she enjoys talking to marine life.</p><p><strong>For Inquiries</strong><br>Cover Corp: <a href='http://cover-corp.com/' target='_blank' rel='noopener'>http://cover-corp.com/</a><br>Official Twitter: <a href='https://twitter.com/hololive_En' target='_blank' rel='noopener'>https://twitter.com/hololive_En</a></p>",
     "info": {
       "Negara": ["Jepang", "English"],
@@ -64,10 +64,10 @@
       }
     ]
   },
-    "vtubers:Kiyomi Gummy Ch.": {
+    "vtubers:Kiyomi Gummy Ch": {
     "name": "Kiyomi Gummy Ch.",
     "banner": "/images/Kiyomi Gummy Ch/banner.webp",
-    "image": "/images/Kiyomi Gummy Ch/2.webp",
+    "image": "/images/Kiyomi Gummy Ch/1.webp",
     "desc":"<p>Permen itu manis, mau liat yg lebih manis itu senyum ku hihi. Aku kiyomi gummy maid terlucu siap melayani🍬</p>",
     "info": {
       "Negara": ["Indonesia"],
