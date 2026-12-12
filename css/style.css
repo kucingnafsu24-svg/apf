@@ -1074,3 +1074,5 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
  .sl::-webkit-scrollbar{display:block;width:6px}
  .sl::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
 }
+
+.yt-name b a{color:inherit;text-decoration:none}.yt-name b a:hover{color:var(--link)}

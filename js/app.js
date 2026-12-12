@@ -322,6 +322,11 @@ function related(cur,side){
   return '<a class="yt-i" href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+thumb(x.p,true)+'<span class="yt-tx"><b>'+esc(x.p.title)+'</b><small>'+esc(x.p.author)+'</small><small>'+fmt(x.p.date)+'</small></span></a>'}).join('')+'</section>';
  return '<section class="rec"><div class="title"><h2>Rekomendasi untuk Anda</h2><i></i></div><div class="rec-grid">'+pick.map(function(x){
   return '<div class="rec-i">'+thumb(x.p)+'<h3><a href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+esc(x.p.title)+'</a></h3><div class="rec-m">'+(x.why?'<span>'+esc(x.why)+'</span>':'')+'<span>'+fmt(x.p.date)+'</span></div></div>'}).join('')+'</div></section>'}
+/* Nama & foto di halaman video = channel VTuber/YouTuber (tag vtubers / youtubers), bukan Admin. Tanpa tag itu memakai penulis. */
+function chOf(p){var r=null;Object.keys(p.tags||{}).forEach(function(k){if(r||!/^(vtubers?|youtubers?)$/i.test(k))return;var v=[].concat(p.tags[k]||[])[0];if(v&&String(v).trim())r={k:k,v:String(v).trim()}});return r}
+function chName(p){var c=chOf(p);return c?'<b><a href="'+tlink(c.k,c.v)+'">'+esc(c.v)+'</a></b>':'<b>'+esc(p.author)+'</b>'}
+function chAvatar(p){var c=chOf(p);if(!c)return avatar(p);var C=window.APF_CONFIG||{},u=C.channels&&C.channels[c.v];
+ return u?'<img class="av" src="'+esc(u)+'" alt="" loading="lazy">':'<span class="av">'+esc(Array.from(c.v)[0].toUpperCase())+'</span>'}
 function authorLine(p){return '<div class="meta">'+avatar(p)+'<b>'+esc(p.author)+'</b></div>'}
 function chipRow(k,vals){return '<div class="tagrow"><span>'+esc(gname(k))+'</span>'+vals.map(function(v){
  return '<a class="tg tg-'+esc(k.replace(/[^a-z0-9]/g,''))+'" href="'+tlink(k,v)+'">'+esc(v)+'</a>'}).join('')+'</div>'}
@@ -538,7 +543,7 @@ if(list){
    var hs=[]; /* tag & kategori disembunyikan di halaman video */
    var rs=related(p,true),sd=document.querySelector('aside');if(rs&&sd)sd.insertAdjacentHTML('afterbegin',rs);
    a.innerHTML='<div class="crumb" hidden></div>'+vd+'<h1>'+esc(p.title)+'</h1>'+
-    '<div class="yt-ch">'+avatar(p)+'<div class="yt-name"><b>'+esc(p.author)+'</b><small>'+fmt(p.date)+'</small></div><div id="yt-actions"></div></div>'+
+    '<div class="yt-ch">'+chAvatar(p)+'<div class="yt-name">'+chName(p)+'<small>'+fmt(p.date)+'</small></div><div id="yt-actions"></div></div>'+
     '<div class="yt-desc clamp"><div class="yt-body"><div class="yt-meta"><b>'+fmt(p.date)+'</b>'+(hs.length?' <span class="yt-tags">'+hs.slice(0,6).join(' ')+'</span>':'')+'</div>'+ent+'</div><button type="button" class="yt-more">Selengkapnya</button></div>'+
     gallery(p)+audios(p)+(vd?'':downloads(p))+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>';
    var dsc=a.querySelector('.yt-desc'),bd=dsc.querySelector('.yt-body'),mb=dsc.querySelector('.yt-more');
