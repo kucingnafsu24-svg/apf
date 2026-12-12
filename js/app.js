@@ -535,11 +535,11 @@ if(list){
   if(ty==='video'&&vd){
    /* VIDEO (YouTuber/VTuber): tata letak mirip halaman tonton YouTube */
    a.classList.add('is-video');lay.classList.add('yt');
-   var hs=[];Object.keys(p.tags).forEach(function(k){p.tags[k].forEach(function(v){hs.push('<a href="'+tlink(k,v)+'">#'+esc(String(v).replace(/\s+/g,''))+'</a>')})});
+   var hs=[]; /* tag & kategori disembunyikan di halaman video */
    var rs=related(p,true),sd=document.querySelector('aside');if(rs&&sd)sd.insertAdjacentHTML('afterbegin',rs);
    a.innerHTML='<div class="crumb" hidden></div>'+vd+'<h1>'+esc(p.title)+'</h1>'+
     '<div class="yt-ch">'+avatar(p)+'<div class="yt-name"><b>'+esc(p.author)+'</b><small>'+fmt(p.date)+'</small></div><div id="yt-actions"></div></div>'+
-    '<div class="yt-desc clamp"><div class="yt-body"><div class="yt-meta"><b>'+fmt(p.date)+'</b>'+(hs.length?' <span class="yt-tags">'+hs.slice(0,6).join(' ')+'</span>':'')+'</div>'+ent+bottomRows(p)+'</div><button type="button" class="yt-more">Selengkapnya</button></div>'+
+    '<div class="yt-desc clamp"><div class="yt-body"><div class="yt-meta"><b>'+fmt(p.date)+'</b>'+(hs.length?' <span class="yt-tags">'+hs.slice(0,6).join(' ')+'</span>':'')+'</div>'+ent+'</div><button type="button" class="yt-more">Selengkapnya</button></div>'+
     gallery(p)+audios(p)+(vd?'':downloads(p))+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>';
    var dsc=a.querySelector('.yt-desc'),bd=dsc.querySelector('.yt-body'),mb=dsc.querySelector('.yt-more');
    if(bd.scrollHeight<=bd.clientHeight+2){dsc.classList.remove('clamp');mb.hidden=true}
