@@ -319,7 +319,7 @@ function related(cur,side){
  if(pick.length<(side?N:4))all.filter(function(x){return x.s<=0}).slice(0,N-pick.length).forEach(function(x){x.why='Terbaru';pick.push(x)});
  if(!pick.length)return '';
  if(side)return '<section class="yt-rec"><h2>Video lainnya</h2>'+pick.map(function(x){
-  return '<a class="yt-i" href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+thumb(x.p,true)+'<span class="yt-tx"><b>'+esc(x.p.title)+'</b><small>'+esc(x.p.author)+'</small><small>'+fmt(x.p.date)+'</small></span></a>'}).join('')+'</section>';
+  return '<a class="yt-i" href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+thumb(x.p,true)+'<span class="yt-tx"><b>'+esc(x.p.title)+'</b><small>'+esc(chWho(x.p).n)+'</small><small>'+fmt(x.p.date)+'</small></span></a>'}).join('')+'</section>';
  return '<section class="rec"><div class="title"><h2>Rekomendasi untuk Anda</h2><i></i></div><div class="rec-grid">'+pick.map(function(x){
   return '<div class="rec-i">'+thumb(x.p)+'<h3><a href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+esc(x.p.title)+'</a></h3><div class="rec-m">'+(x.why?'<span>'+esc(x.why)+'</span>':'')+'<span>'+fmt(x.p.date)+'</span></div></div>'}).join('')+'</div></section>'}
 /* Nama & foto di halaman video = channel VTuber/YouTuber (tag vtubers / youtubers), bukan Admin.
@@ -368,6 +368,9 @@ function fillChAv(){if(!TI){if(!TIQ)TIQ=fetch('/data/tag-info.json',{cache:'no-c
  fillMem();
  [].forEach.call(document.querySelectorAll('span.av[data-ck]'),function(e){var q=e.getAttribute('data-ck').split('|'),u=chImg({k:q[0],v:q.slice(1).join('|')});
   if(u){var im=document.createElement('img');im.className='av';im.alt='';im.loading='lazy';im.src=u;im.setAttribute('data-ck',e.getAttribute('data-ck'));e.parentNode.replaceChild(im,e)}})}
+/* di kartu/daftar: foto + nama channel VTuber/YouTuber (dari tag-info.json) menggantikan penulis; tanpa tag channel tetap penulis */
+function chWho(p){var cs=chAll(p);if(!cs.length)return {av:avatar(p),n:String(p.author)};
+ return {av:chAv1(cs[0]),n:cs.map(function(c){return c.v}).join(', ')}}
 function chHead(p){var cs=chAll(p),d='<small>'+fmt(p.date)+'</small>';
  if(!cs.length)return avatar(p)+'<div class="yt-name"><b>'+esc(p.author)+'</b>'+d+'</div>';
  if(cs.length===1)return chAv1(cs[0])+'<div class="yt-name"><b><a href="'+tlink(cs[0].k,cs[0].v)+'">'+esc(cs[0].v)+'</a></b>'+d+'</div>';
@@ -389,7 +392,7 @@ function bottomRows(p){var ks=[];
  var h=labelRow(p)+artistRow(p)+ks.map(function(k){return chipRow(k,p.tags[k])}).join('');
  if(!h)return '';
  return '<div class="tagrows tagbottom">'+h+'</div>'}
-function meta(p){return '<div class="meta">'+avatar(p)+'<b>'+esc(p.author)+'</b><span>post '+fmt(p.date)+'</span></div>'}
+function meta(p){var w=chWho(p);return '<div class="meta">'+w.av+'<b>'+esc(w.n)+'</b><span>post '+fmt(p.date)+'</span></div>'}
 /* Pilihan channel di halaman VTuber / YouTuber: daftar semua channel (nilai grup tag vtubers / youtubers) beserta jumlah post.
    Gambar channel (opsional): APF_CONFIG.channels = {"Nama Channel":"/images/channel/nama.webp"}; tanpa gambar tampil huruf awal. */
 function chanPicker(list,fam,cur){
@@ -412,20 +415,21 @@ function chanPicker(list,fam,cur){
  list.parentNode.insertBefore(el,list)}
 /* halaman tag VTuber/YouTuber: daftar tampil seperti halaman channel YouTube (kartu video 16:9 dalam grid) */
 var YT=false;
-function ytCard(p){var u=''+MODE.base+encodeURIComponent(p.slug),hv=vlist(p).length;
+function ytCard(p){var u=''+MODE.base+encodeURIComponent(p.slug),hv=vlist(p).length,w=chWho(p);
  return '<article class="ytc"><a class="ytc-th" href="'+u+'" tabindex="-1" aria-hidden="true">'+thumb(p,true)+(hv?'<span class="ytc-play">\u25B6 Video</span>':'')+'</a>'+
-  '<div class="ytc-tx">'+avatar(p)+'<div><h3><a href="'+u+'">'+esc(p.title)+'</a></h3><div class="ytc-m">'+esc(p.author)+'</div><div class="ytc-m">'+fmt(p.date)+'</div></div></div></article>'}
+  '<div class="ytc-tx">'+w.av+'<div><h3><a href="'+u+'">'+esc(p.title)+'</a></h3><div class="ytc-m">'+esc(w.n)+'</div><div class="ytc-m">'+fmt(p.date)+'</div></div></div></article>'}
 /* jenis isi di halaman channel: 'video' (video/livestream) atau 'post' (tulisan komunitas), dibaca dari grup tag Category */
 function ytKind(p){var g=String((window.APF_CONFIG&&window.APF_CONFIG.typeGroup)||'category').toLowerCase(),
  c=[].concat((p.tags&&p.tags[g])||[]).map(function(x){return String(x).toLowerCase().trim()}),
  v=c.some(function(x){return /^(video|live|stream|streaming|livestream|live stream)$/.test(x)});
  if(v)return 'video';if(c.indexOf('post')>-1)return 'post';return vlist(p).length?'video':'post'}
 /* kartu "Post" ala tab Postingan/Komunitas YouTube: avatar + nama + tanggal, teks, gambar lebar di bawahnya */
-function ytPost(p){var u=''+MODE.base+encodeURIComponent(p.slug),tx=String(p.excerpt||'').trim();
- return '<article class="ytp" data-slug="'+esc(p.slug)+'"><div class="ytp-h">'+avatar(p)+'<div><b>'+esc(p.author)+'</b><small>'+fmt(p.date)+'</small></div></div>'+
+function ytPost(p){var u=''+MODE.base+encodeURIComponent(p.slug),tx=String(p.excerpt||'').trim(),w=chWho(p);
+ return '<article class="ytp" data-slug="'+esc(p.slug)+'"><div class="ytp-h">'+w.av+'<div><b>'+esc(w.n)+'</b><small>'+fmt(p.date)+'</small></div></div>'+
   '<h3 class="ytp-t"><a href="'+u+'">'+esc(p.title)+'</a></h3>'+(tx&&tx!==String(p.title).trim()?'<p class="ytp-p">'+esc(tx)+'</p>':'')+
   (p.image?'<a class="ytp-i" href="'+u+'"><img src="'+esc(p.image)+'" alt="" loading="lazy"></a>':'')+
   '<div class="ytp-f"><button type="button" class="ytp-cm" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>'+(p.comments||0)+'</span> Komentar</button><a class="ytp-open" href="'+u+'">Buka postingan</a></div></article>'}
+fillChAv();
 function card(p){
  if(YT)return ytKind(p)==='post'?ytPost(p):ytCard(p);
  var ns=MODE.comic&&[p.type].concat(p.labels||[],Object.keys(p.tags||{}).reduce(function(s,k){return s.concat(p.tags[k])},[])).some(function(x){return /^(nsfw|r-?18|18\+)$/i.test(String(x||'').trim())});
