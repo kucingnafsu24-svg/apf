@@ -32,7 +32,72 @@
       }
     ]
   },
+    "vtubers:Gawr Gura Ch. hololive EN": {
+    "name": "Gawr Gura Ch. hololive EN",
+    "banner": "/images/Gawr Gura Ch. hololive EN/banner.webp",
+    "image": "/images/Gawr Gura Ch. hololive EN/2.webp",
+    "desc": "<p><strong>[April 30, 2025 Graduated.]</strong><br>Shark-girl Idol of Hololive EN ! 🐟</p><hr><p>A descendant of the Lost City of Atlantis, who swam to Earth while saying, \"It's so boring down there LOLOLOL!\" She bought her clothes (and her shark hat) in the human world and she really loves them. In her spare time, she enjoys talking to marine life.</p><p><strong>For Inquiries</strong><br>Cover Corp: <a href='http://cover-corp.com/' target='_blank' rel='noopener'>http://cover-corp.com/</a><br>Official Twitter: <a href='https://twitter.com/hololive_En' target='_blank' rel='noopener'>https://twitter.com/hololive_En</a></p>",
+    "info": {
+      "Negara": ["Jepang", "English"],
+      "Bergabung pada": "16 Jul 2020"
+    },
+    "links": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/@GawrGura"
+      },
+      {
+        "name": "Official Twitter",
+        "url": "https://twitter.com/hololive_En"
+      },
+      {
+        "name": "X",
+        "url": "http://twitter.com/gawrgura"
+      },
+      {
+        "name": "Twitch",
+        "url": "http://twitch.tv/gawrgura"
+      },
+      {
+        "name": "Cover Corp",
+        "url": "http://cover-corp.com"
+      }
+    ]
+  },
+    "vtubers:Kiyomi Gummy Ch.": {
+    "name": "Kiyomi Gummy Ch.",
+    "banner": "/images/Kiyomi Gummy Ch/banner.webp",
+    "image": "/images/Kiyomi Gummy Ch/2.webp",
+    "desc":"<p>Permen itu manis, mau liat yg lebih manis itu senyum ku hihi. Aku kiyomi gummy maid terlucu siap melayani🍬</p>",
+    "info": {
+      "Negara": ["Indonesia"],
+      "Bergabung pada": "5 Apr 2024"
+    },
+    "links": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCxp80KZerlkASQV6PYPgzcw"
+      },
+      {
+        "name": "Trakteer",
+        "url": "http://trakteer.id/gummychan"
+      },
+      {
+        "name": "Sociabuzz",
+        "url": "http://sociabuzz.com/kiyomigummy"
+      },
+      {
+        "name": "Tiktok",
+        "url": "http://tiktok.com/@kiyomigummy"
+      },
+      {
+        "name": "Discord",
+        "url": "http://discord.com/invite/fZjhwXue5X"
+      }
+    ]
+  },
   "vtubers:Arvaduh": {
+    "alias": ["Youtubers:Arvaduh"],
     "name": "Arvaduh",
     "banner": "/images/Arvaduh/banner.webp",
     "image": "/images/Arvaduh/15.webp",

@@ -1,5 +1,44 @@
 [
     {
+    "slug": "58",
+    "title": "[ORIGINAL] REFLECT - Gawr Gura",
+    "author": "Admin",
+    "date": "2021-106-21",
+    "image": "/images/Gawr Gura Ch. hololive EN/8.webp",
+    "excerpt": "𝐭𝐡𝐞 𝐦𝐚𝐠𝐢𝐜 𝐰𝐚𝐧𝐝 𝐭𝐞𝐥𝐥𝐬 𝐭𝐡𝐞 𝐭𝐫𝐮𝐭𝐡, 𝐢 𝐰𝐚𝐬 𝐞𝐧𝐜𝐡𝐚𝐧𝐭𝐞𝐝 𝐭𝐨 𝐦𝐞𝐞𝐭 𝐲𝐨𝐮. 𝐰𝐢𝐭𝐡 𝐡𝐚𝐩𝐩𝐢𝐧𝐞𝐬𝐬, 𝐭𝐞𝐚𝐫𝐬, 𝐚𝐧𝐝 𝐦𝐨𝐦𝐞𝐧𝐭𝐬.",
+  "content": "<p><strong>STREAMING:</strong> <a href='https://gawrgura.streamlink.to/reflect' target='_blank' rel='noopener'>https://gawrgura.streamlink.to/reflect</a><br><strong>GAWR GURA MERCH:</strong> <a href='https://hololive.booth.pm/items/3052025' target='_blank' rel='noopener'>https://hololive.booth.pm/items/3052025</a><br><strong>TWITTER:</strong> <a href='https://twitter.com/gawrgura' target='_blank' rel='noopener'>gawrgura</a></p><p>Click on CC for Official subtitles and translations.</p><hr><p>Music/Mix/Master - Farhan Sarasin<br>Lyrics - Neko Hacker, Gawr Gura<br>Illustration - Mochizuki Mochi<br>Logo - Spiritsnare</p><hr><p>© 2021 COVER Corp.<br>Unauthorized reuploading or redistribution of this copyrighted work is STRICTLY PROHIBITED.</p>",
+    "tags": {
+      "Vtubers": [
+        "Gawr Gura Ch. hololive EN"
+      ],
+      "Language": ["English", "Japanese"],
+      "tag": ["vtuberid", "vtuberindonesia", "vtuberen", "freetalk", "NoteableC", "vtuber", "mediashareon"],
+     "Category": ["membership", "vtuber", "vtubers", "youtubers", "video"]
+    },
+    "videoTitle": "[ORIGINAL] REFLECT - Gawr Gura",
+    "videos": [
+      {
+        "title": "video",
+        "poster": "/images/Gawr Gura Ch. hololive EN/8.webp",
+        "servers": [
+          {"name": "Lokal","url": "/videos/Gawr Gura Ch. hololive EN/[Original] Reflect - Gawr Gura.webm"},
+          {"name": "Server 1","url": " "},
+          {"name": "Server 2","url": "https://streamtape.com/e/OadvlMV1ryCZpmk/"},
+          {"name": "Server 2", "url": "https://mixdrop.top/e/xww4rp3dugvm7r"}
+        ]
+      }
+    ],
+    "download": [
+      {
+        "title": "[ORIGINAL] REFLECT - Gawr Gura",
+        "links": [
+          { "name": "Pixeldrain", "url": "https://sfl.gl/LDXw9"},
+          {"name": "Pcloud", "url": "https://sfl.gl/xVnORFn"}
+        ]
+      }
+    ]
+  },
+    {
     "slug": "22",
     "title": "‧₊☽「 AFTERTALK 」☾₊ tarik menarik bareng YuelaGuiGui",
     "author": "Admin",
@@ -319,7 +358,7 @@
     ]
   },
   {
-    "slug": "100",
+    "slug": "57",
     "title": "‧₊☽「 HANDCAM 」☾₊ Masak oseng-oseng tempe sama sop ayam【Vtuber ID】",
     "author": "Admin",
     "date": "2026-11-29",
