@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Request — All Pirate File</title>
+<meta name="description" content="Kirim request file, artist, atau konten yang kamu cari di All Pirate File.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.rq{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start;margin:0 auto;padding-top:28px;padding-bottom:56px}
+.rq h1{margin:0 0 4px;font-size:22px;font-weight:600;color:var(--head)}
+.rq .sub{margin:0 0 18px;color:var(--alt);font-size:14px;line-height:1.6}
+.rq-form{position:sticky;top:96px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.rq-form label{display:block;margin:0 0 14px;font-size:13px;font-weight:600;color:var(--head)}
+.rq-form label small{font-weight:400;color:var(--alt)}
+.rq-form input,.rq-form select,.rq-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--head);font:inherit;font-weight:400;font-size:14px}
+.rq-form textarea{min-height:96px;resize:vertical}
+.rq-form input:focus,.rq-form select:focus,.rq-form textarea:focus{outline:2px solid var(--link);outline-offset:1px;border-color:transparent}
+.rq-go{display:flex;justify-content:center;width:100%;padding:12px;border:0;border-radius:8px;background:var(--link);color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.rq-go:hover{filter:brightness(1.1)}.rq-go[disabled]{opacity:.6;cursor:wait}
+.rq-msg{margin:0 0 14px;padding:10px 12px;border-radius:8px;font-size:13px;background:var(--bg);color:var(--head)}
+.rq-msg.err{background:#3b1f1f;color:#fca5a5}.rq-msg.ok{background:#1d3324;color:#86efac}
+.rq-login{padding:14px;border-radius:10px;background:var(--bg);font-size:14px;color:var(--body);line-height:1.6}
+.rq-login a{display:inline-flex;margin-top:10px;padding:9px 18px;border-radius:8px;background:var(--link);color:#fff;font-weight:600}
+.rq-cnt{float:right;font-weight:400;color:var(--alt)}
+.rq-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.rq-tabs button{padding:7px 14px;border:1px solid var(--line);border-radius:20px;background:none;color:var(--body);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.rq-tabs button:hover{background:var(--card)}
+.rq-tabs button.on{background:var(--head);border-color:var(--head);color:var(--bg)}
+.rq-list{display:flex;flex-direction:column;gap:10px}
+.rq-i{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rq-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.rq-t h3{margin:0;font-size:15px;font-weight:600;color:var(--head);overflow-wrap:anywhere}
+.rq-b{flex:none;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;background:var(--bg);color:var(--alt)}
+.rq-b.processing{background:#1f2a44;color:#93b4ff}.rq-b.done{background:#1d3324;color:#86efac}.rq-b.rejected{background:#3b1f1f;color:#fca5a5}
+.rq-m{margin:6px 0 0;font-size:12.5px;color:var(--alt)}
+.rq-n{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--body);overflow-wrap:anywhere;white-space:pre-line}
+.rq-a{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--link);background:var(--bg);border-radius:0 8px 8px 0;font-size:13px;color:var(--head);overflow-wrap:anywhere}
+.rq-l{display:inline-block;margin-top:8px;font-size:13px;color:var(--link);overflow-wrap:anywhere}
+.rq-del{margin-top:8px;margin-left:12px;padding:0;border:0;background:none;color:var(--alt);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
+.rq-del:hover{color:#fca5a5}
+.rq-empty{padding:32px 16px;text-align:center;color:var(--alt);font-size:14px}
+@media(max-width:900px){.rq{grid-template-columns:1fr;gap:24px}.rq-form{position:static}}
+</style>
+<script src="/js/fade.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="/" aria-label="All Pirate File"><img src="/images/logo/apf-logo.svg" alt="All Pirate File" onerror="this.replaceWith(document.createTextNode('All Pirate File'))"></a>
+ <nav><a href="/category/Art">Art</a><a href="/category/Psd">Psd</a><a href="/category/Clipfile">Clipfile</a><a href="/category/Asmr">Asmr</a><a href="/category/Cosplayer">Cosplayer</a><a href="/category/Live2d">Live2d</a><a href="/category/animation">Animation</a><a class="n-pc" href="/category/Game%20PC">Game PC</a><a class="n-an" href="/category/Game%20Android">Game Android</a></nav>
+ <div class="tools">
+  <div class="sbox">
+   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" placeholder="Cari artikel…" aria-label="Cari artikel" autocomplete="off">
+   <div class="sres" id="sres"></div>
+  </div>
+  <button id="sbtn" aria-label="Cari"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+ </div>
+</div>
+</header>
+<main class="wrap rq">
+ <section>
+  <div class="rq-form" id="rq-form">
+   <h1>Request</h1>
+   <p class="sub">Cari file, artist, atau konten yang belum ada? Kirim request di sini. Status request akan kami update di daftar sebelah.</p>
+   <div class="rq-msg" id="rq-msg" role="status" hidden></div>
+   <div id="rq-body"><div class="rq-empty">Memuat…</div></div>
+  </div>
+ </section>
+ <section>
+  <h2 style="margin:0 0 14px;font-size:15px;font-weight:400;color:var(--head)">Daftar request</h2>
+  <div class="rq-tabs" id="rq-tabs" role="tablist">
+   <button type="button" class="on" data-s="all">Semua</button>
+   <button type="button" data-s="pending">Menunggu</button>
+   <button type="button" data-s="processing">Diproses</button>
+   <button type="button" data-s="done">Selesai</button>
+   <button type="button" data-s="rejected">Ditolak</button>
+  </div>
+  <div class="rq-list" id="rq-list"><div class="rq-empty">Memuat request…</div></div>
+ </section>
+</main>
+
+<footer><div class="wrap"><span>© 2021 Fletro Pro. All rights reserved.</span><span>All Pirate File</span></div></footer>
+<script src="/js/config.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/lib.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/request.js"></script>
+</body>
+</html>

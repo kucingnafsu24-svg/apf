@@ -24,6 +24,11 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/request.html",
+      "destination": "/request",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -38,6 +43,10 @@
     {
       "source": "/g/:s",
       "destination": "/post.html"
+    },
+    {
+      "source": "/request",
+      "destination": "/request.html"
     },
     {
       "source": "/login",
