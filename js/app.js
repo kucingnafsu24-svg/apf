@@ -83,9 +83,12 @@ function vlist(p){var g=[],m={};
   if(!ss.length)return;
   if(m[title])m[title].s=m[title].s.concat(ss);else{m[title]={title:title,s:ss,poster:String(o.poster||o.thumbnail||'')};g.push(m[title])}});
  g.forEach(function(x){x.s.forEach(function(s,j){if(!s.name)s.name='Server '+(j+1)})});return g}
-/* Unduh video: tombol di samping Server; klik -> pilih server mana yang dipakai untuk mengunduh (tidak mengganggu pemutar) */
-function vdlMenu(x){return '<details class="vdl"><summary aria-label="Unduh video" title="Unduh">'+DLICO+'<span>Unduh</span></summary><div class="vdl-m"><span class="vdl-h">Unduh lewat</span>'+
- x.s.map(function(q){return dlA({url:q.url,name:q.name},'vdl-a',q.name)}).join('')+'</div></details>'}
+/* Unduh video: link dari post.download dipindah ke samping Server (tombol Unduh -> pilih lewat mana). Bagian "Unduh" di bawah tidak ditampilkan lagi bila post punya video. */
+function vdlMenu(p){var L=[];dlist(p).forEach(function(g){g.links.forEach(function(l){L.push({url:l.url,name:l.name,title:g.title})})});
+ if(!L.length)return '';
+ var tut=/\/g\/tutorial\/?$/i.test(location.pathname)?'':'<a class="vdl-a vdl-tut" href="/g/tutorial" target="_blank" rel="noopener">Tutorial download</a>';
+ return '<details class="vdl"><summary aria-label="Unduh video" title="Unduh">'+DLICO+'<span>Download</span></summary><div class="vdl-m"><span class="vdl-h">Unduh lewat</span>'+
+ L.map(function(q){return dlA({url:q.url,name:q.name},'vdl-a',q.title||q.name)}).join('')+tut+'</div></details>'}
 function srvOpts(x){return x.s.map(function(s,j){return '<option value="'+j+'">'+esc(s.name)+'</option>'}).join('')}
 /* Thumbnail dulu: video baru dimuat setelah thumbnail diklik. Gambar = poster/thumbnail grup video, lalu poster/gambar post,
    lalu (khusus embed YouTube) thumbnail YouTube otomatis. */
@@ -107,7 +110,7 @@ function videos(p){var g=vlist(p);if(!g.length)return '';VG=g;VP=p;
  var vt=String([p.videoTitle,p.videostitle,p.videosTitle].filter(function(x){return x!=null&&String(x).trim()})[0]||'').trim()||'Streaming';
  return '<div class="sec"><div class="sec-h">'+esc(vt)+'</div><div class="sec-b"><div class="vplayer" id="vplayer">'+
   (g.length>1?'<div class="vtabs">'+g.map(function(x,i){return '<button type="button"'+(i?'':' class="on"')+' data-g="'+i+'">'+esc(x.title)+'</button>'}).join('')+'</div>':'')+
-  '<div class="vsrv">'+(g.some(function(x){return x.s.length>1})?'<label class="vsw"'+(g[0].s.length>1?'':' hidden')+'>Server <select class="vsel" aria-label="Pilih server">'+srvOpts(g[0])+'</select></label>':'')+vdlMenu(g[0])+'</div>'+
+  (function(h){return h?'<div class="vsrv">'+h+'</div>':''})((g.some(function(x){return x.s.length>1})?'<label class="vsw"'+(g[0].s.length>1?'':' hidden')+'>Server <select class="vsel" aria-label="Pilih server">'+srvOpts(g[0])+'</select></label>':'')+vdlMenu(p))+
   VCSS+'<div class="video">'+vfacade(vposter(p,g[0]))+'</div></div></div></div>'}
 /* Pemutar audio: post.audio=[{title,url}], post.audioTitle = judul bagian (bawaan "Musik") */
 function alist(p){return (Array.isArray(p.audio)?p.audio:[]).map(function(a){
@@ -189,11 +192,11 @@ function bindCode(){
  });
 }
 function bindVideos(){var vp=document.getElementById('vplayer');if(!vp)return;
- var box=vp.querySelector('.video'),bs=vp.querySelectorAll('.vtabs button'),lab=vp.querySelector('.vsw'),dl=vp.querySelector('.vdl'),sel=vp.querySelector('.vsel'),cg=0,ci=0,on=false;
+ var box=vp.querySelector('.video'),bs=vp.querySelectorAll('.vtabs button'),lab=vp.querySelector('.vsw'),sel=vp.querySelector('.vsel'),cg=0,ci=0,on=false;
  function cur(){return VG[cg].s[ci]||VG[cg].s[0]}
  function frame(){return box.querySelector('iframe')}
  function play(){on=true;box.innerHTML=vplayer(cur().url)}
- function pick(i){cg=i;ci=0;if(dl){var m=document.createElement('div');m.innerHTML=vdlMenu(VG[i]);dl.parentNode.replaceChild(m.firstChild,dl);dl=vp.querySelector('.vdl')}if(!sel)return;sel.innerHTML=srvOpts(VG[i]);lab.hidden=VG[i].s.length<2}
+ function pick(i){cg=i;ci=0;if(!sel)return;sel.innerHTML=srvOpts(VG[i]);lab.hidden=VG[i].s.length<2}
  box.onclick=function(e){if(!on&&e.target.closest&&e.target.closest('.vposter'))play()};
  [].forEach.call(bs,function(b){b.onclick=function(){var i=+b.getAttribute('data-g');[].forEach.call(bs,function(x){x.className=''});b.className='on';pick(i);
   if(on)play();else box.innerHTML=vfacade(vposter(VP,VG[i]))}});
@@ -537,7 +540,7 @@ if(list){
    a.innerHTML='<div class="crumb" hidden></div>'+vd+'<h1>'+esc(p.title)+'</h1>'+
     '<div class="yt-ch">'+avatar(p)+'<div class="yt-name"><b>'+esc(p.author)+'</b><small>'+fmt(p.date)+'</small></div><div id="yt-actions"></div></div>'+
     '<div class="yt-desc clamp"><div class="yt-body"><div class="yt-meta"><b>'+fmt(p.date)+'</b>'+(hs.length?' <span class="yt-tags">'+hs.slice(0,6).join(' ')+'</span>':'')+'</div>'+ent+bottomRows(p)+'</div><button type="button" class="yt-more">Selengkapnya</button></div>'+
-    gallery(p)+audios(p)+downloads(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>';
+    gallery(p)+audios(p)+(vd?'':downloads(p))+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>';
    var dsc=a.querySelector('.yt-desc'),bd=dsc.querySelector('.yt-body'),mb=dsc.querySelector('.yt-more');
    if(bd.scrollHeight<=bd.clientHeight+2){dsc.classList.remove('clamp');mb.hidden=true}
    mb.onclick=function(){var c=dsc.classList.toggle('clamp');mb.textContent=c?'Selengkapnya':'Tampilkan lebih sedikit'}}
@@ -546,7 +549,7 @@ if(list){
    /* membaca chapter (?ch=N): sampul besar & sinopsis disembunyikan agar halaman chapter langsung terlihat; info manga ada di Daftar chapter */
    var rd=ty==='comic'&&chCur(p)>0;if(rd)recRead(p,chCur(p));
    /* halaman chapter: hanya gambar (plus navigasi chapter), tanpa info, tag, komentar, atau rekomendasi */
-   a.innerHTML=rd?gallery(p):hd+thumb(p,true)+ent+gallery(p)+bottomRows(p)+vd+audios(p)+downloads(p)+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
+   a.innerHTML=rd?gallery(p):hd+thumb(p,true)+ent+gallery(p)+bottomRows(p)+vd+audios(p)+(vd?'':downloads(p))+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
   bindVideos();bindAudios();bindGallery(p);bindCode();
  }
 }

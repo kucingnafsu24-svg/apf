@@ -649,6 +649,7 @@ html{overflow-x:hidden}body{overflow-x:clip}/* jangan hidden di body: merusak he
 .vdl summary:hover,.vdl[open] summary{border-color:var(--link)}
 .vdl summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .vdl-m{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:180px;max-width:min(280px,80vw);max-height:320px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.vdl-m a.vdl-tut{border-top:1px solid var(--line);margin-top:4px;border-radius:0 0 7px 7px;color:var(--link)}
 .vdl-h{display:block;padding:6px 10px;font-size:12px;opacity:.65}
 .vdl-m a.vdl-a{display:block;padding:9px 10px;border-radius:7px;color:var(--head);font-weight:500;text-decoration:none;overflow-wrap:anywhere}
 .vdl-m a.vdl-a:hover{background:var(--card);color:var(--link)}
