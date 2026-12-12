@@ -331,26 +331,39 @@ function chAll(p){var r=[],seen={};Object.keys(p.tags||{}).forEach(function(k){i
 /* Foto channel dibaca dari /data/tag-info.json (kunci "vtubers:nama" / "youtubers:nama", huruf kecil, field image); cadangan: APF_CONFIG.channels */
 var TI=null,TIQ=null;
 function tiNorm(g,v){return String(g).trim().toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ')+':'+String(v).trim().toLowerCase().replace(/\s+/g,' ')}
-function chImg(c){var C=window.APF_CONFIG||{},u='',g=String(c.k).toLowerCase();
- if(TI){[g,'vtubers','vtuber','youtubers','youtuber','tag'].some(function(x){var o=TI[tiNorm(x,c.v)];if(o&&typeof o.image==='string'&&o.image){u=o.image;return true}})}
+/* cari entri tag-info.json dengan aturan yang sama seperti kartu info tag: kunci persis, alias, abaikan tanda baca (Ch. = Ch), vtubers <-> youtubers */
+function tiFind(g,v){if(!TI)return null;
+ var k=tiNorm(g,v),lo=function(x){return String(x).replace(/[^\p{L}\p{N}:]+/gu,'')},lk=lo(k),
+  alt=/^vtubers?:/.test(k)?k.replace(/^vtubers?:/,'youtubers:'):/^youtubers?:/.test(k)?k.replace(/^youtubers?:/,'vtubers:'):'',
+  ks=Object.keys(TI),pass=[function(n,e){return tiNorm2(n)===k},function(n,e){return [].concat(e.alias||[]).some(function(a){return tiNorm2(a)===k})},
+  function(n,e){return lo(tiNorm2(n))===lk||[].concat(e.alias||[]).some(function(a){return lo(tiNorm2(a))===lk})},function(n,e){return alt&&tiNorm2(n)===alt}];
+ for(var p=0;p<pass.length;p++)for(var q=0;q<ks.length;q++){var e=TI[ks[q]];if(e&&typeof e==='object'&&pass[p](ks[q],e))return e}
+ return null}
+function tiNorm2(s){s=String(s||'');var i=s.indexOf(':');if(i<1)return '';return tiNorm(s.slice(0,i),s.slice(i+1))}
+function chImg(c){var C=window.APF_CONFIG||{},u='',o=tiFind(c.k,c.v);
+ if(o&&typeof o.image==='string')u=o.image;
  if(!u&&C.channels&&C.channels[c.v])u=C.channels[c.v];
  return /^(https?:\/\/|\/(?!\/))/.test(u)?u:''}
 function chAv1(c){var u=chImg(c);
  return u?'<img class="av" src="'+esc(u)+'" alt="" loading="lazy" data-ck="'+esc(c.k+'|'+c.v)+'">':'<span class="av" data-ck="'+esc(c.k+'|'+c.v)+'">'+esc(Array.from(c.v)[0].toUpperCase())+'</span>'}
 /* setelah tag-info.json selesai dimuat, huruf awal diganti foto channel */
-/* Membership: post bertag "youtube membership" menampilkan isi field "membership" dari tag-info.json tepat di bawah video.
-   Dicari di entri channel (vtubers:/youtubers:nama) dulu; bila kosong, di entri tag "youtube membership" itu sendiri.
-   Isi boleh teks atau link (https://...); link jadi tombol, \n = baris baru; boleh juga daftar [..] atau {"url":..,"name":..}. */
-function isMemb(p){return Object.keys(p.tags||{}).some(function(k){return [].concat(p.tags[k]||[]).some(function(v){return /^youtube[\s_-]*membership$/i.test(String(v).trim())})})}
-function membItems(v){var o=[];[].concat(v==null?[]:v).forEach(function(x){if(x==null)return;
- if(typeof x==='object'){var u=String(x.url||''),n=String(x.name||x.title||'');if(/^https?:\/\//.test(u))o.push({u:u,t:n||'Join Membership'});else if(n)o.push({t:n});return}
- x=String(x).trim();if(!x)return;o.push(/^https?:\/\/\S+$/.test(x)?{u:x,t:'Join Membership'}:{t:x})});return o}
+/* Membership: post bertag "youtube membership" / "membership" menampilkan tag membership dari tag-info.json tepat di bawah video.
+   Sumber (entri channel vtubers:/youtubers:nama): field "membership": "Hana Famili" atau daftar, juga label "Membership" di "info": {"Membership":"Hana Famili"}.
+   Bila channel tidak punya, dicari di entri tag "youtube membership" itu sendiri. Isi link (https://...) jadi tombol; teks jadi tag. */
+function isMemb(p){var r=/^(youtube[\s_-]*)?membership$/i,a=[];Object.keys(p.tags||{}).forEach(function(k){a=a.concat(p.tags[k]||[])});
+ a=a.concat(p.category||[],p.categories||[],p.labels||[]);return a.some(function(v){return r.test(String(v).trim())})}
+function membItems(o){if(!o||typeof o!=='object')return [];var src=[].concat(o.membership==null?[]:o.membership);
+ if(o.info&&typeof o.info==='object')Object.keys(o.info).forEach(function(n){if(/membership/i.test(n))src=src.concat(o.info[n])});
+ var out=[];src.forEach(function(x){if(x==null)return;
+  if(typeof x==='object'){var u=String(x.url||''),n=String(x.name||x.title||'');if(/^https?:\/\//.test(u))out.push({u:u,t:n||'Join Membership'});else if(n)out.push({t:n});return}
+  x=String(x).trim();if(!x)return;out.push(/^https?:\/\/\S+$/.test(x)?{u:x,t:'Join Membership'}:{t:x})});return out}
 function fillMem(){var box=document.getElementById('vmem');if(!box||!VP||!TI)return;
- var p=VP,it=[];
- chAll(p).forEach(function(c){[String(c.k).toLowerCase(),'vtubers','vtuber','youtubers','youtuber','tag'].some(function(g){var o=TI[tiNorm(g,c.v)];var m=o&&membItems(o.membership);if(m&&m.length){it=it.concat(m);return true}})});
- if(!it.length){Object.keys(p.tags||{}).forEach(function(k){[].concat(p.tags[k]||[]).forEach(function(v){if(/^youtube[\s_-]*membership$/i.test(String(v).trim())&&!it.length){var o=TI[tiNorm(k,v)]||TI[tiNorm('category',v)]||TI[tiNorm('tag',v)];if(o)it=membItems(o.membership)}})})}
+ var p=VP,it=[],seen={};
+ var add=function(a){a.forEach(function(x){var k=(x.u||'')+'|'+x.t;if(!seen[k]){seen[k]=1;it.push(x)}})};
+ chAll(p).forEach(function(c){add(membItems(tiFind(c.k,c.v)))});
+ if(!it.length){Object.keys(p.tags||{}).forEach(function(k){[].concat(p.tags[k]||[]).forEach(function(v){if(/^(youtube[\s_-]*)?membership$/i.test(String(v).trim()))add(membItems(tiFind(k,v)||tiFind('category',v)||tiFind('tag',v)))})})}
  if(!it.length){box.hidden=true;box.innerHTML='';return}
- box.innerHTML='<div class="vmem-h">Membership</div>'+it.map(function(x){return x.u?'<a class="dl-btn" href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t)+'</a>':'<p>'+esc(x.t)+'</p>'}).join('');box.hidden=false}
+ box.innerHTML='<span class="vmem-h">Membership</span>'+it.map(function(x){return x.u?'<a class="vmem-t vmem-l" href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t)+'</a>':'<span class="vmem-t">'+esc(x.t)+'</span>'}).join('');box.hidden=false}
 function fillChAv(){if(!TI){if(!TIQ)TIQ=fetch('/data/tag-info.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){TI=d&&typeof d==='object'?d:{};fillChAv()}).catch(function(){TI={}});return}
  fillMem();
  [].forEach.call(document.querySelectorAll('span.av[data-ck]'),function(e){var q=e.getAttribute('data-ck').split('|'),u=chImg({k:q[0],v:q.slice(1).join('|')});
