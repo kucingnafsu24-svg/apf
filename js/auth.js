@@ -346,7 +346,7 @@ fetch('/data/announcement.json',{cache:'no-cache'}).then(function(r){if(!r.ok)th
  var a=(Array.isArray(d)?d:[]).filter(function(x){return x&&x.title});
  var TABS=[['general','Umum'],['update','Update situs'],['notification','Notifikasi']],KEY='apf_ann_read',read=[];
  try{read=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}if(!Array.isArray(read))read=[];
- var typeOf=function(p){return p.type==='update'||p.type==='notification'?p.type:'general'},idOf=function(p){return p.title+'|'+(p.date||'')};
+ var typeOf=function(p){return p.type==='update'||p.type==='notification'?p.type:'general'},idOf=function(p){return p.key||p.title+'|'+(p.date||'')};
  var unread=function(t){return a.some(function(p){return (!t||typeOf(p)===t)&&read.indexOf(idOf(p))<0})};
  var el=function(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
  var st=el('style','','.an-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;min-width:38px;margin-left:6px;padding:0;border:0;border-radius:20px;background:none;color:var(--head);font:600 13px/1 inherit;cursor:pointer;flex:none}.an-b span{display:none}.tools .an-b{padding:0;border-radius:20px}'+
@@ -382,9 +382,32 @@ fetch('/data/announcement.json',{cache:'no-cache'}).then(function(r){if(!r.ok)th
   var menu=bar.querySelector('#menu');bar.insertBefore(b,menu?menu.nextSibling:bar.firstChild)};
  place();draw();if(mq.addEventListener)mq.addEventListener('change',place);
 
+ /* Kabar request milik pengguna yang login (diterima / selesai / ditolak), masuk ke tab Notifikasi */
+ var C=window.APF_CONFIG||{},HEAD={processing:'Request diterima',done:'Request selesai',rejected:'Request ditolak'},client=null,last=0;
+ var logged=function(){try{var ref=new URL(C.supabaseUrl,location.href).hostname.split('.')[0];var v=JSON.parse(localStorage.getItem('sb-'+ref+'-auth-token'));return !!(v&&v.user)}catch(e){return false}};
+ var getLib=function(){return new Promise(function(res,rej){if(window.supabase)return res();var sc=document.createElement('script');sc.src='/js/lib.js';sc.onload=function(){res()};sc.onerror=rej;document.head.appendChild(sc)})};
+ var loadReq=function(){
+  if(!logged()||Date.now()-last<30000)return;last=Date.now();
+  getLib().then(function(){
+   client=client||window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey);
+   return client.auth.getSession().then(function(x){
+    var u=x.data&&x.data.session&&x.data.session.user;if(!u)return;
+    return client.from('requests').select('id,title,status,admin_note,created_at').eq('user_id',u.id).in('status',['processing','done','rejected']).order('created_at',{ascending:false}).limit(30).then(function(r){
+     if(r.error)return;
+     a=a.filter(function(p){return !p.req}).concat((r.data||[]).map(function(q){
+      return {req:true,type:'notification',key:'req:'+q.id+':'+q.status+':'+(q.admin_note||''),title:HEAD[q.status]+': '+q.title,
+       date:'Dikirim '+new Date(q.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),
+       text:q.admin_note?(q.status==='rejected'?'Alasan: ':'Admin: ')+q.admin_note:'',url:'/request'}}));
+     draw();
+    })})
+  }).catch(function(){});
+ };
+ loadReq();
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)loadReq()});
+
  var close=function(){o.hidden=true;b.setAttribute('aria-expanded','false')};
  var pos=function(){var r=b.getBoundingClientRect();o.style.top=Math.round(r.bottom+10)+'px';o.style.left=Math.max(12,Math.min(innerWidth-o.offsetWidth-12,r.right-o.offsetWidth+40))+'px'};
- b.onclick=function(){if(!o.hidden){close();return}o.hidden=false;pos();b.setAttribute('aria-expanded','true')};
+ b.onclick=function(){if(!o.hidden){close();return}o.hidden=false;pos();loadReq();b.setAttribute('aria-expanded','true')};
  document.addEventListener('click',function(e){if(!o.hidden&&!o.contains(e.target)&&!b.contains(e.target))close()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  window.addEventListener('resize',close);window.addEventListener('scroll',function(){if(!o.hidden)pos()},{passive:true});

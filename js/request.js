@@ -59,6 +59,7 @@
  }
  function tools(r,st){
   return '<div class="rq-adm" data-id="'+esc(r.id)+'" style="display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">'+
+   '<div style="display:flex;gap:8px"><button type="button" class="rq-set" data-s="processing" style="flex:1;padding:9px;border:0;border-radius:8px;background:#1f8a4c;color:#fff;font-weight:600;cursor:pointer">✓ Terima</button><button type="button" class="rq-set" data-s="rejected" style="flex:1;padding:9px;border:0;border-radius:8px;background:#be1e2d;color:#fff;font-weight:600;cursor:pointer">✕ Tolak</button></div>'+
    '<select aria-label="Status" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--head)">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k===st?' selected':'')+'>'+ST[k]+'</option>'}).join('')+'</select>'+
    '<textarea aria-label="Balasan admin" maxlength="500" placeholder="Balasan admin (terlihat semua orang)" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--head);font:inherit">'+esc(r.admin_note||'')+'</textarea>'+
    '<div style="display:flex;gap:8px"><button type="button" class="rq-save">Simpan</button><button type="button" class="rq-del" data-id="'+esc(r.id)+'">Hapus request</button></div></div>';
@@ -89,6 +90,8 @@
   filter=b.getAttribute('data-s');[].forEach.call($('rq-tabs').children,function(x){x.className=x===b?'on':''});draw();
  });
  $('rq-list').addEventListener('click',function(e){
+  var q=e.target.closest&&e.target.closest('.rq-set');
+  if(q){var box=q.closest('.rq-adm');box.querySelector('select').value=q.getAttribute('data-s');box.querySelector('.rq-save').click();return}
   var v=e.target.closest&&e.target.closest('.rq-save');
   if(v){var w=v.closest('.rq-adm');v.disabled=true;
    sb.from('requests').update({status:w.querySelector('select').value,admin_note:w.querySelector('textarea').value.trim()||null}).eq('id',w.getAttribute('data-id')).select('id').then(function(r){
