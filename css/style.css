@@ -1051,3 +1051,14 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
  .layout.full.has-sl{grid-template-columns:230px minmax(0,1fr)}
  .layout.yt.has-sl{grid-template-columns:230px minmax(0,1fr) 340px;gap:32px}
 }
+
+/* ===== Kolom kanan bisa digulir sendiri (komputer/laptop) =====
+   Kolom kanan menempel di layar; kalau isinya lebih tinggi dari layar, bisa di-scroll di dalamnya. */
+@media(min-width:981px){
+ aside{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+ aside::-webkit-scrollbar{width:6px}
+ aside::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+ .sl{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+ .sl::-webkit-scrollbar{display:block;width:6px}
+ .sl::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+}
