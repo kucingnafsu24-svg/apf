@@ -50,7 +50,7 @@ if(ok&&tl&&!isLogin){
    }).catch(function(){});
   };
   sync();
-  /* menu akun (dropdown): klik tombol akun -> Profil, Riwayat baca, Tersimpan, Edit profil, Keluar */
+  /* menu akun (dropdown): klik tombol akun -> Profil, Request, Edit profil, Keluar */
   var ms=document.createElement('style');
   ms.textContent='.am{position:fixed;z-index:9998;width:260px;max-width:calc(100vw - 24px);padding:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 12px 32px rgba(0,0,0,.45)}.am[hidden]{display:none}'+
    '.am-h{padding:14px 16px 12px;border-bottom:1px solid var(--line)}.am-h b{display:block;font-size:14.5px;color:var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.am-h span{display:block;margin-top:2px;font-size:12px;color:var(--alt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
@@ -61,8 +61,7 @@ if(ok&&tl&&!isLogin){
   var am=document.createElement('div');am.className='am';am.hidden=true;am.setAttribute('role','menu');
   am.innerHTML='<div class="am-h"><b></b><span></span></div>'+
    '<a href="/profile" role="menuitem"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil Saya</a>'+
-   '<a href="/profile#riwayat" role="menuitem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Riwayat Baca</a>'+
-   '<a href="/profile#library" role="menuitem"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Tersimpan &amp; Favorit</a>'+
+   '<a href="/request" role="menuitem"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM12 7v6M9 10h6"/></svg>Request</a>'+
    '<a href="/login.html" role="menuitem"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit Profil</a><hr>'+
    '<button type="button" class="am-o" role="menuitem"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>';
   document.body.appendChild(am);
