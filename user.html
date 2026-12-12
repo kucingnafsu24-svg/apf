@@ -47,8 +47,7 @@
 <script src="/js/fade.js"></script>
 <style>
 .up{padding-top:24px;padding-bottom:56px}
-.up-ban{height:170px;border-radius:14px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),linear-gradient(120deg,#2a2150,#6b4fd8 50%,#1d1a2e)}
-.up-g{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start;padding:0 24px;margin-top:-60px;position:relative}
+.up-g{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start}
 .up .box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px;margin:0;overflow:visible;contain:none;content-visibility:visible;position:relative}
 .up aside{gap:22px}
 .up-me{text-align:center}
@@ -67,7 +66,7 @@
 .up-c{display:block;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--body);overflow-wrap:anywhere}
 .up-c+.up-c{margin-top:10px}.up-c:hover{border-color:var(--link)}.up-c small{display:block;margin-bottom:6px;color:var(--alt)}
 .up-e{padding:40px 16px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--alt);font-size:14px}
-@media(max-width:860px){.up-g{grid-template-columns:1fr;padding:0 8px}.up-ban{height:130px}}
+@media(max-width:860px){.up-g{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -85,7 +84,6 @@
 </div>
 </header>
 <main class="wrap up">
- <div class="up-ban"></div>
  <div class="up-g">
   <aside>
    <div class="box up-me">
