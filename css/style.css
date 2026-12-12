@@ -1041,3 +1041,13 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
  .sl .chc span{font-size:11.5px}
  .sl .chh .sec-more{margin-top:10px}
 }
+
+/* ===== Lebar penuh (komputer/laptop, >=981px): konten mengikuti lebar layar ===== */
+@media(min-width:981px){
+ .wrap,.layout.yt,body:has(.layout.has-sl) .wrap,body:has(.layout.has-sl) .layout.yt{max-width:none;width:100%;padding-left:32px;padding-right:32px;box-sizing:border-box}
+}
+@media(min-width:1200px){
+ .layout.has-sl{grid-template-columns:230px minmax(0,1fr) 300px;gap:36px}
+ .layout.full.has-sl{grid-template-columns:230px minmax(0,1fr)}
+ .layout.yt.has-sl{grid-template-columns:230px minmax(0,1fr) 340px;gap:32px}
+}
