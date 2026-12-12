@@ -338,3 +338,55 @@ run($('f-pw'),function(f){
 
 $('out').onclick=function(){sb.auth.signOut().then(function(){location.href='/'})};
 })();
+
+/* ---------- Pengumuman: isi dari /data/announcement.json ("type": general | update | notification) ---------- */
+(function(){
+var tl=document.querySelector('.tools');if(!tl)return;
+fetch('/data/announcement.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return []}).then(function(d){
+ var a=(Array.isArray(d)?d:[]).filter(function(x){return x&&x.title});
+ var TABS=[['general','Umum'],['update','Update situs'],['notification','Notifikasi']],KEY='apf_ann_read',read=[];
+ try{read=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}if(!Array.isArray(read))read=[];
+ var typeOf=function(p){return p.type==='update'||p.type==='notification'?p.type:'general'},idOf=function(p){return p.title+'|'+(p.date||'')};
+ var unread=function(t){return a.some(function(p){return (!t||typeOf(p)===t)&&read.indexOf(idOf(p))<0})};
+ var el=function(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+ var st=el('style','','.an-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;min-width:38px;margin-left:6px;padding:0;border:0;border-radius:20px;background:none;color:var(--head);font:600 13px/1 inherit;cursor:pointer;flex:none}.an-b span{display:none}.tools .an-b{padding:0;border-radius:20px}'+
+  '.an-b svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.an-b.new:after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#f0647a}'+
+  '@media(min-width:1100px){.tools .an-b{padding:0 18px;background:var(--link);color:#fff}.tools .an-b:hover{background:var(--link);filter:brightness(1.1)}.an-b span{display:inline}}'+
+  '@media(max-width:760px){.an-b{order:0;margin:0 -6px 0 -8px;width:40px;height:40px}}'+
+  '.an-p{position:fixed;z-index:9998;width:500px;max-width:calc(100vw - 24px);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--body);box-shadow:0 16px 40px rgba(0,0,0,.5);overflow:hidden}.an-p[hidden]{display:none}'+
+  '.an-t{display:flex;gap:4px;margin:18px 20px 0;padding:6px;border-radius:12px;background:var(--bg)}.an-t button{position:relative;flex:1;padding:11px 6px;border:0;border-radius:9px;background:none;color:var(--alt);font:600 12px/1.2 inherit;cursor:pointer}.an-t button.on{background:var(--link);color:#fff}'+
+  '.an-l{height:320px;max-height:calc(100vh - 250px);overflow:auto;padding:10px 20px}.an-i{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.an-i:last-child{border:0}.an-i h3{margin:0;font-size:15px;color:var(--head)}.an-i.new h3:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#f0647a;vertical-align:middle}'+
+  '.an-i small{color:var(--alt)}.an-i p{margin:8px 0 0;font-size:14px;line-height:1.6;white-space:pre-line}.an-i a{display:inline-block;margin-top:8px;color:var(--link);font-weight:600}'+
+  '.an-e{display:flex;height:100%;align-items:center;justify-content:center;color:var(--alt);font-size:14px}.an-r{display:block;width:100%;padding:18px;border:0;border-top:1px solid var(--line);background:none;color:var(--alt);font:600 13px/1 inherit;cursor:pointer}.an-r:hover{color:var(--head)}');
+ document.head.appendChild(st);
+ var b=el('button','an-b');b.type='button';b.setAttribute('aria-label','Pengumuman');b.setAttribute('aria-expanded','false');
+ b.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 11v3h4l9 5V6L7 11zM19 9.5a4 4 0 0 1 0 6M7 14l1 6h3l-1-5"/></svg>';b.appendChild(el('span','','Pengumuman'));
+ var o=el('div','an-p'),tabs=el('div','an-t'),list=el('div','an-l'),mark=el('button','an-r','Tandai semua dibaca'),cur='general';
+ o.hidden=true;o.setAttribute('role','dialog');o.setAttribute('aria-label','Pengumuman');mark.type='button';
+ var draw=function(){
+  b.classList.toggle('new',unread());
+  [].forEach.call(tabs.children,function(t){t.className=t.getAttribute('data-t')===cur?'on':''});
+  list.textContent='';
+  var rows=a.filter(function(p){return typeOf(p)===cur});
+  if(!rows.length){list.appendChild(el('div','an-e',cur==='notification'?'Tidak ada notifikasi':'Belum ada pengumuman'));return}
+  rows.forEach(function(p){var i=el('div','an-i'+(read.indexOf(idOf(p))<0?' new':''));i.appendChild(el('h3','',p.title));if(p.date)i.appendChild(el('small','',p.date));if(p.text)i.appendChild(el('p','',p.text));
+   if(/^(https?:\/\/|\/(?!\/))/.test(p.url||'')){var l=el('a','','Selengkapnya');l.href=p.url;i.appendChild(l)}list.appendChild(i)})};
+ TABS.forEach(function(t){var x=el('button','',t[1]);x.type='button';x.setAttribute('data-t',t[0]);x.onclick=function(e){e.stopPropagation();cur=t[0];draw()};tabs.appendChild(x)});
+ mark.onclick=function(){read=a.map(idOf);try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}draw()};
+ o.appendChild(tabs);o.appendChild(list);o.appendChild(mark);document.body.appendChild(o);
+
+ /* PC: di header kanan, sebelum tombol akun. HP: di kiri, di samping tombol menu. */
+ var mq=window.matchMedia('(max-width:760px)'),bar=tl.parentNode;
+ var place=function(){
+  if(!mq.matches){tl.insertBefore(b,tl.querySelector('.acct'));return}
+  var menu=bar.querySelector('#menu');bar.insertBefore(b,menu?menu.nextSibling:bar.firstChild)};
+ place();draw();if(mq.addEventListener)mq.addEventListener('change',place);
+
+ var close=function(){o.hidden=true;b.setAttribute('aria-expanded','false')};
+ var pos=function(){var r=b.getBoundingClientRect();o.style.top=Math.round(r.bottom+10)+'px';o.style.left=Math.max(12,Math.min(innerWidth-o.offsetWidth-12,r.right-o.offsetWidth+40))+'px'};
+ b.onclick=function(){if(!o.hidden){close();return}o.hidden=false;pos();b.setAttribute('aria-expanded','true')};
+ document.addEventListener('click',function(e){if(!o.hidden&&!o.contains(e.target)&&!b.contains(e.target))close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ window.addEventListener('resize',close);window.addEventListener('scroll',function(){if(!o.hidden)pos()},{passive:true});
+});
+})();
