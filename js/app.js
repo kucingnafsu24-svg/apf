@@ -170,8 +170,8 @@ function chDlMenu(c){var m=chDlMap(c);if(!m)return '';
  return h?'<details class="chdl"><summary aria-label="Unduh chapter" title="Unduh">'+DLICO+'</summary><div class="chdl-m"><span class="chdl-h">Pilih bahasa</span>'+h+'</div></details>':''}
 function chHasDl(p){var n=chCur(p);return !!(n&&chDlMenu(chList(p)[n-1]))}
 /* hanya satu menu terbuka; menutup saat klik di luar, memilih link, atau tekan Escape */
-function chDlClose(keep){[].forEach.call(document.querySelectorAll('details.chdl[open],details.vdl[open]'),function(d){if(d!==keep)d.removeAttribute('open')})}
-document.addEventListener('click',function(e){var t=e.target,d=t.closest&&t.closest('details.chdl,details.vdl');chDlClose(d&&!t.closest('a')?d:null)});
+function chDlClose(keep){[].forEach.call(document.querySelectorAll('details.chdl[open],details.vdl[open],details.chpk[open]'),function(d){if(d!==keep)d.removeAttribute('open')})}
+document.addEventListener('click',function(e){var t=e.target,d=t.closest&&t.closest('details.chdl,details.vdl,details.chpk');chDlClose(d&&!t.closest('a')?d:null)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')chDlClose(null)});
 /* Tombol "Salin" di pojok kanan atas tiap kotak kode (seperti GitHub) */
 function bindCode(){
@@ -322,11 +322,31 @@ function related(cur,side){
   return '<a class="yt-i" href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+thumb(x.p,true)+'<span class="yt-tx"><b>'+esc(x.p.title)+'</b><small>'+esc(x.p.author)+'</small><small>'+fmt(x.p.date)+'</small></span></a>'}).join('')+'</section>';
  return '<section class="rec"><div class="title"><h2>Rekomendasi untuk Anda</h2><i></i></div><div class="rec-grid">'+pick.map(function(x){
   return '<div class="rec-i">'+thumb(x.p)+'<h3><a href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+esc(x.p.title)+'</a></h3><div class="rec-m">'+(x.why?'<span>'+esc(x.why)+'</span>':'')+'<span>'+fmt(x.p.date)+'</span></div></div>'}).join('')+'</div></section>'}
-/* Nama & foto di halaman video = channel VTuber/YouTuber (tag vtubers / youtubers), bukan Admin. Tanpa tag itu memakai penulis. */
-function chOf(p){var r=null;Object.keys(p.tags||{}).forEach(function(k){if(r||!/^(vtubers?|youtubers?)$/i.test(k))return;var v=[].concat(p.tags[k]||[])[0];if(v&&String(v).trim())r={k:k,v:String(v).trim()}});return r}
-function chName(p){var c=chOf(p);return c?'<b><a href="'+tlink(c.k,c.v)+'">'+esc(c.v)+'</a></b>':'<b>'+esc(p.author)+'</b>'}
-function chAvatar(p){var c=chOf(p);if(!c)return avatar(p);var C=window.APF_CONFIG||{},u=C.channels&&C.channels[c.v];
- return u?'<img class="av" src="'+esc(u)+'" alt="" loading="lazy">':'<span class="av">'+esc(Array.from(c.v)[0].toUpperCase())+'</span>'}
+/* Nama & foto di halaman video = channel VTuber/YouTuber (tag vtubers / youtubers), bukan Admin.
+   Bila ada beberapa channel (kolaborasi) digabung seperti YouTube: foto bertumpuk + nama digabung, klik untuk memilih channel yang dikunjungi.
+   Tanpa tag itu memakai penulis. */
+function chKey(s){return String(s).toLowerCase().replace(/[【\[\(「『][^】\]\)」』]*[】\]\)」』]/g,' ').replace(/[^\p{L}\p{N}]+/gu,'')||String(s).toLowerCase()}
+function chAll(p){var r=[],seen={};Object.keys(p.tags||{}).forEach(function(k){if(!/^(vtubers?|youtubers?)$/i.test(k))return;
+ [].concat(p.tags[k]||[]).forEach(function(v){v=String(v).trim();if(!v)return;var q=chKey(v);if(seen[q])return;seen[q]=1;r.push({k:k,v:v})})});return r}
+/* Foto channel dibaca dari /data/tag-info.json (kunci "vtubers:nama" / "youtubers:nama", huruf kecil, field image); cadangan: APF_CONFIG.channels */
+var TI=null,TIQ=null;
+function tiNorm(g,v){return String(g).trim().toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ')+':'+String(v).trim().toLowerCase().replace(/\s+/g,' ')}
+function chImg(c){var C=window.APF_CONFIG||{},u='',g=String(c.k).toLowerCase();
+ if(TI){[g,'vtubers','vtuber','youtubers','youtuber','tag'].some(function(x){var o=TI[tiNorm(x,c.v)];if(o&&typeof o.image==='string'&&o.image){u=o.image;return true}})}
+ if(!u&&C.channels&&C.channels[c.v])u=C.channels[c.v];
+ return /^(https?:\/\/|\/(?!\/))/.test(u)?u:''}
+function chAv1(c){var u=chImg(c);
+ return u?'<img class="av" src="'+esc(u)+'" alt="" loading="lazy" data-ck="'+esc(c.k+'|'+c.v)+'">':'<span class="av" data-ck="'+esc(c.k+'|'+c.v)+'">'+esc(Array.from(c.v)[0].toUpperCase())+'</span>'}
+/* setelah tag-info.json selesai dimuat, huruf awal diganti foto channel */
+function fillChAv(){if(!TI){if(!TIQ)TIQ=fetch('/data/tag-info.json').then(function(r){return r.json()}).then(function(d){TI=d&&typeof d==='object'?d:{};fillChAv()}).catch(function(){TI={}});return}
+ [].forEach.call(document.querySelectorAll('span.av[data-ck]'),function(e){var q=e.getAttribute('data-ck').split('|'),u=chImg({k:q[0],v:q.slice(1).join('|')});
+  if(u){var im=document.createElement('img');im.className='av';im.alt='';im.loading='lazy';im.src=u;im.setAttribute('data-ck',e.getAttribute('data-ck'));e.parentNode.replaceChild(im,e)}})}
+function chHead(p){var cs=chAll(p),d='<small>'+fmt(p.date)+'</small>';
+ if(!cs.length)return avatar(p)+'<div class="yt-name"><b>'+esc(p.author)+'</b>'+d+'</div>';
+ if(cs.length===1)return chAv1(cs[0])+'<div class="yt-name"><b><a href="'+tlink(cs[0].k,cs[0].v)+'">'+esc(cs[0].v)+'</a></b>'+d+'</div>';
+ return '<details class="chpk"><summary aria-label="Pilih channel"><span class="chpk-av">'+cs.slice(0,3).map(chAv1).join('')+'</span>'+
+  '<span class="yt-name"><b>'+cs.map(function(c){return esc(c.v)}).join(', ')+'</b>'+d+'</span><svg class="chpk-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'+
+  '<div class="chpk-m"><span class="vdl-h">Kunjungi channel</span>'+cs.map(function(c){return '<a class="vdl-a chpk-a" href="'+tlink(c.k,c.v)+'">'+chAv1(c)+'<span>'+esc(c.v)+'</span></a>'}).join('')+'</div></details>'}
 function authorLine(p){return '<div class="meta">'+avatar(p)+'<b>'+esc(p.author)+'</b></div>'}
 function chipRow(k,vals){return '<div class="tagrow"><span>'+esc(gname(k))+'</span>'+vals.map(function(v){
  return '<a class="tg tg-'+esc(k.replace(/[^a-z0-9]/g,''))+'" href="'+tlink(k,v)+'">'+esc(v)+'</a>'}).join('')+'</div>'}
@@ -543,7 +563,7 @@ if(list){
    var hs=[]; /* tag & kategori disembunyikan di halaman video */
    var rs=related(p,true),sd=document.querySelector('aside');if(rs&&sd)sd.insertAdjacentHTML('afterbegin',rs);
    a.innerHTML='<div class="crumb" hidden></div>'+vd+'<h1>'+esc(p.title)+'</h1>'+
-    '<div class="yt-ch">'+chAvatar(p)+'<div class="yt-name">'+chName(p)+'<small>'+fmt(p.date)+'</small></div><div id="yt-actions"></div></div>'+
+    '<div class="yt-ch">'+chHead(p)+'<div id="yt-actions"></div></div>'+
     '<div class="yt-desc clamp"><div class="yt-body"><div class="yt-meta"><b>'+fmt(p.date)+'</b>'+(hs.length?' <span class="yt-tags">'+hs.slice(0,6).join(' ')+'</span>':'')+'</div>'+ent+'</div><button type="button" class="yt-more">Selengkapnya</button></div>'+
     gallery(p)+audios(p)+(vd?'':downloads(p))+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>';
    var dsc=a.querySelector('.yt-desc'),bd=dsc.querySelector('.yt-body'),mb=dsc.querySelector('.yt-more');
@@ -555,7 +575,7 @@ if(list){
    var rd=ty==='comic'&&chCur(p)>0;if(rd)recRead(p,chCur(p));
    /* halaman chapter: hanya gambar (plus navigasi chapter), tanpa info, tag, komentar, atau rekomendasi */
    a.innerHTML=rd?gallery(p):hd+thumb(p,true)+ent+gallery(p)+bottomRows(p)+vd+audios(p)+(vd?'':downloads(p))+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
-  bindVideos();bindAudios();bindGallery(p);bindCode();
+  bindVideos();fillChAv();bindAudios();bindGallery(p);bindCode();
  }
 }
 }
