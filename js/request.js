@@ -7,7 +7,7 @@
  var CATS=['Gambar','Psd','Clipfile','Asmr','Cosplayer','Live2d','Animasi','Game PC','Manga','Font','VTuber / YouTuber','Lainnya'];
  var ST={pending:'Menunggu',processing:'Diproses',done:'Selesai',rejected:'Ditolak'};
  var COOLDOWN=30000; /* jeda antar kiriman di browser (batas harian dijaga di database) */
- var sb=null,user=null,rows=[],filter='all',lastSend=0;
+ var sb=null,user=null,rows=[],filter='all',lastSend=0,admin=false;
 
  function say(m,kind){var el=$('rq-msg');if(!m){el.hidden=true;return}el.hidden=false;el.className='rq-msg'+(kind?' '+kind:'');el.textContent=m}
  function ok(){return !!(window.supabase&&C.supabaseUrl&&C.supabaseAnonKey&&!/GANTI/.test(C.supabaseUrl)&&!/GANTI/.test(C.supabaseAnonKey))}
@@ -52,6 +52,17 @@
   },function(err){btn.disabled=false;say(human(err),'err')});
  }
 
+ /* ---------- admin (hak akses dijaga database: tools/admin.sql) ---------- */
+ function checkAdmin(){
+  admin=false;if(!user){draw();return}
+  sb.rpc('apf_is_admin').then(function(r){admin=!r.error&&r.data===true;draw()},function(){draw()});
+ }
+ function tools(r,st){
+  return '<div class="rq-adm" data-id="'+esc(r.id)+'" style="display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">'+
+   '<select aria-label="Status" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--head)">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k===st?' selected':'')+'>'+ST[k]+'</option>'}).join('')+'</select>'+
+   '<textarea aria-label="Balasan admin" maxlength="500" placeholder="Balasan admin (terlihat semua orang)" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--head);font:inherit">'+esc(r.admin_note||'')+'</textarea>'+
+   '<div style="display:flex;gap:8px"><button type="button" class="rq-save">Simpan</button><button type="button" class="rq-del" data-id="'+esc(r.id)+'">Hapus request</button></div></div>';
+ }
  /* ---------- daftar ---------- */
  function draw(){
   var box=$('rq-list'),a=rows.filter(function(r){return filter==='all'||r.status===filter});
@@ -63,7 +74,7 @@
     (r.note?'<p class="rq-n">'+esc(r.note)+'</p>':'')+
     (r.link&&/^https?:\/\//i.test(r.link)?'<a class="rq-l" href="'+esc(r.link)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(r.link)+'</a>':'')+
     (r.admin_note?'<div class="rq-a"><b>Admin:</b> '+esc(r.admin_note)+'</div>':'')+
-    (mine?'<div><button type="button" class="rq-del" data-id="'+esc(r.id)+'">Hapus request</button></div>':'')+
+    (admin?tools(r,st):mine?'<div><button type="button" class="rq-del" data-id="'+esc(r.id)+'">Hapus request</button></div>':'')+
     '</article>'}).join('');
  }
  function load(){
@@ -78,6 +89,13 @@
   filter=b.getAttribute('data-s');[].forEach.call($('rq-tabs').children,function(x){x.className=x===b?'on':''});draw();
  });
  $('rq-list').addEventListener('click',function(e){
+  var v=e.target.closest&&e.target.closest('.rq-save');
+  if(v){var w=v.closest('.rq-adm');v.disabled=true;
+   sb.from('requests').update({status:w.querySelector('select').value,admin_note:w.querySelector('textarea').value.trim()||null}).eq('id',w.getAttribute('data-id')).select('id').then(function(r){
+    v.disabled=false;
+    if(r.error||!(r.data||[]).length){say(r.error?human(r.error):'Gagal menyimpan: akun ini belum punya izin admin.','err');return}
+    say('Request diperbarui.','ok');load();
+   });return}
   var b=e.target.closest&&e.target.closest('.rq-del');if(!b||!confirm('Hapus request ini?'))return;
   b.disabled=true;
   sb.from('requests').delete().eq('id',b.getAttribute('data-id')).then(function(r){
@@ -89,7 +107,7 @@
  /* ---------- mulai ---------- */
  if(ok()){
   sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey);
-  sb.auth.getSession().then(function(r){user=r.data&&r.data.session&&r.data.session.user||null;drawForm();load()},function(){drawForm();load()});
-  sb.auth.onAuthStateChange(function(_e,s){var n=s&&s.user||null;if((n&&n.id)!==(user&&user.id)){user=n;drawForm();draw()}});
+  sb.auth.getSession().then(function(r){user=r.data&&r.data.session&&r.data.session.user||null;drawForm();load();checkAdmin()},function(){drawForm();load()});
+  sb.auth.onAuthStateChange(function(_e,s){var n=s&&s.user||null;if((n&&n.id)!==(user&&user.id)){user=n;drawForm();setTimeout(checkAdmin,0)}});
  }else{drawForm();load()}
 })();
