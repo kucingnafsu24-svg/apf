@@ -338,7 +338,21 @@ function chImg(c){var C=window.APF_CONFIG||{},u='',g=String(c.k).toLowerCase();
 function chAv1(c){var u=chImg(c);
  return u?'<img class="av" src="'+esc(u)+'" alt="" loading="lazy" data-ck="'+esc(c.k+'|'+c.v)+'">':'<span class="av" data-ck="'+esc(c.k+'|'+c.v)+'">'+esc(Array.from(c.v)[0].toUpperCase())+'</span>'}
 /* setelah tag-info.json selesai dimuat, huruf awal diganti foto channel */
-function fillChAv(){if(!TI){if(!TIQ)TIQ=fetch('/data/tag-info.json').then(function(r){return r.json()}).then(function(d){TI=d&&typeof d==='object'?d:{};fillChAv()}).catch(function(){TI={}});return}
+/* Membership: post bertag "youtube membership" menampilkan isi field "membership" dari tag-info.json tepat di bawah video.
+   Dicari di entri channel (vtubers:/youtubers:nama) dulu; bila kosong, di entri tag "youtube membership" itu sendiri.
+   Isi boleh teks atau link (https://...); link jadi tombol, \n = baris baru; boleh juga daftar [..] atau {"url":..,"name":..}. */
+function isMemb(p){return Object.keys(p.tags||{}).some(function(k){return [].concat(p.tags[k]||[]).some(function(v){return /^youtube[\s_-]*membership$/i.test(String(v).trim())})})}
+function membItems(v){var o=[];[].concat(v==null?[]:v).forEach(function(x){if(x==null)return;
+ if(typeof x==='object'){var u=String(x.url||''),n=String(x.name||x.title||'');if(/^https?:\/\//.test(u))o.push({u:u,t:n||'Join Membership'});else if(n)o.push({t:n});return}
+ x=String(x).trim();if(!x)return;o.push(/^https?:\/\/\S+$/.test(x)?{u:x,t:'Join Membership'}:{t:x})});return o}
+function fillMem(){var box=document.getElementById('vmem');if(!box||!VP||!TI)return;
+ var p=VP,it=[];
+ chAll(p).forEach(function(c){[String(c.k).toLowerCase(),'vtubers','vtuber','youtubers','youtuber','tag'].some(function(g){var o=TI[tiNorm(g,c.v)];var m=o&&membItems(o.membership);if(m&&m.length){it=it.concat(m);return true}})});
+ if(!it.length){Object.keys(p.tags||{}).forEach(function(k){[].concat(p.tags[k]||[]).forEach(function(v){if(/^youtube[\s_-]*membership$/i.test(String(v).trim())&&!it.length){var o=TI[tiNorm(k,v)]||TI[tiNorm('category',v)]||TI[tiNorm('tag',v)];if(o)it=membItems(o.membership)}})})}
+ if(!it.length){box.hidden=true;box.innerHTML='';return}
+ box.innerHTML='<div class="vmem-h">Membership</div>'+it.map(function(x){return x.u?'<a class="dl-btn" href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t)+'</a>':'<p>'+esc(x.t)+'</p>'}).join('');box.hidden=false}
+function fillChAv(){if(!TI){if(!TIQ)TIQ=fetch('/data/tag-info.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){TI=d&&typeof d==='object'?d:{};fillChAv()}).catch(function(){TI={}});return}
+ fillMem();
  [].forEach.call(document.querySelectorAll('span.av[data-ck]'),function(e){var q=e.getAttribute('data-ck').split('|'),u=chImg({k:q[0],v:q.slice(1).join('|')});
   if(u){var im=document.createElement('img');im.className='av';im.alt='';im.loading='lazy';im.src=u;im.setAttribute('data-ck',e.getAttribute('data-ck'));e.parentNode.replaceChild(im,e)}})}
 function chHead(p){var cs=chAll(p),d='<small>'+fmt(p.date)+'</small>';
@@ -562,7 +576,7 @@ if(list){
    a.classList.add('is-video');lay.classList.add('yt');
    var hs=[]; /* tag & kategori disembunyikan di halaman video */
    var rs=related(p,true),sd=document.querySelector('aside');if(rs&&sd)sd.insertAdjacentHTML('afterbegin',rs);
-   a.innerHTML='<div class="crumb" hidden></div>'+vd+'<h1>'+esc(p.title)+'</h1>'+
+   a.innerHTML='<div class="crumb" hidden></div>'+vd+(isMemb(p)?'<div class="vmem" id="vmem" hidden></div>':'')+'<h1>'+esc(p.title)+'</h1>'+
     '<div class="yt-ch">'+chHead(p)+'<div id="yt-actions"></div></div>'+
     '<div class="yt-desc clamp"><div class="yt-body"><div class="yt-meta"><b>'+fmt(p.date)+'</b>'+(hs.length?' <span class="yt-tags">'+hs.slice(0,6).join(' ')+'</span>':'')+'</div>'+ent+'</div><button type="button" class="yt-more">Selengkapnya</button></div>'+
     gallery(p)+audios(p)+(vd?'':downloads(p))+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>';

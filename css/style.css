@@ -1096,3 +1096,11 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 .chpk-m .vdl-h{display:block;padding:6px 10px;font-size:12px;opacity:.65}
 .chpk-m a.chpk-a{padding:8px 10px;border-radius:7px;color:var(--head);font-weight:500;text-decoration:none;overflow-wrap:anywhere}
 .chpk-m a.chpk-a:hover{background:var(--card);color:var(--link)}
+
+/* Membership di bawah video */
+.vmem{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid #c8102e;border-radius:10px;background:var(--card)}
+.vmem[hidden]{display:none}
+.vmem-h{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--head);margin-bottom:8px}
+.vmem p{margin:0 0 6px;white-space:pre-line;overflow-wrap:anywhere;color:var(--head)}
+.vmem p:last-child{margin-bottom:0}
+.vmem .dl-btn{margin:0 8px 6px 0}
