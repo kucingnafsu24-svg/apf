@@ -33,6 +33,10 @@
   ],
   "rewrites": [
     {
+      "source": "/user/:id",
+      "destination": "/user.html"
+    },
+    {
       "source": "/sb/:path*",
       "destination": "https://uondmguwobgfksgavuag.supabase.co/:path*"
     },

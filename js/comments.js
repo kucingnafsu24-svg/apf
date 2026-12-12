@@ -201,7 +201,7 @@ function render(){
   var body=(c.body?'<p>'+esc(c.body)+'</p>':'')+(img?'<a class="cx-pic" href="'+esc(img)+'" target="_blank" rel="noopener"><img src="'+esc(img)+'" alt="" loading="lazy"></a>':'');
   if(c.spoiler)body='<div class="cx-spo" title="Klik untuk membuka spoiler">'+body+'<span class="cx-spl">Spoiler — klik untuk lihat</span></div>';
   return '<div class="c-item">'+(av?'<img class="cx-av" src="'+esc(av)+'" alt="" loading="lazy">':'<span class="av">'+esc(Array.from(c.author_name||'?')[0])+'</span>')+
-   '<div><div class="c-h"><b>'+esc(c.author_name)+'</b><span>'+fmt(c.created_at)+'</span>'+(user&&user.id===c.user_id?'<button type="button" class="c-del" data-id="'+c.id+'">Hapus</button>':'')+'</div>'+
+   '<div><div class="c-h"><b><a href="/user/'+encodeURIComponent(c.user_id)+'">'+esc(c.author_name)+'</a></b><span>'+fmt(c.created_at)+'</span>'+(user&&user.id===c.user_id?'<button type="button" class="c-del" data-id="'+c.id+'">Hapus</button>':'')+'</div>'+
    body+'<div class="cx-act"><button type="button" class="cx-lk'+(mine[c.id]?' on':'')+'" data-id="'+c.id+'">'+ico('heart')+'<span>'+(n||'')+'</span></button></div></div></div>'}).join(''):'<div class="empty">Belum ada komentar.</div>';
  [].forEach.call(el.querySelectorAll('.c-del'),function(b){b.onclick=function(){
   if(!confirm('Hapus komentar ini?'))return;

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Profil pengguna — All Pirate File</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.rq{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start;margin:0 auto;padding-top:28px;padding-bottom:56px}
+.rq h1{margin:0 0 4px;font-size:22px;font-weight:600;color:var(--head)}
+.rq .sub{margin:0 0 18px;color:var(--alt);font-size:14px;line-height:1.6}
+.rq-form{position:sticky;top:96px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.rq-form label{display:block;margin:0 0 14px;font-size:13px;font-weight:600;color:var(--head)}
+.rq-form label small{font-weight:400;color:var(--alt)}
+.rq-form input,.rq-form select,.rq-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--head);font:inherit;font-weight:400;font-size:14px}
+.rq-form textarea{min-height:96px;resize:vertical}
+.rq-form input:focus,.rq-form select:focus,.rq-form textarea:focus{outline:2px solid var(--link);outline-offset:1px;border-color:transparent}
+.rq-go{display:flex;justify-content:center;width:100%;padding:12px;border:0;border-radius:8px;background:var(--link);color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.rq-go:hover{filter:brightness(1.1)}.rq-go[disabled]{opacity:.6;cursor:wait}
+.rq-msg{margin:0 0 14px;padding:10px 12px;border-radius:8px;font-size:13px;background:var(--bg);color:var(--head)}
+.rq-msg.err{background:#3b1f1f;color:#fca5a5}.rq-msg.ok{background:#1d3324;color:#86efac}
+.rq-login{padding:14px;border-radius:10px;background:var(--bg);font-size:14px;color:var(--body);line-height:1.6}
+.rq-login a{display:inline-flex;margin-top:10px;padding:9px 18px;border-radius:8px;background:var(--link);color:#fff;font-weight:600}
+.rq-cnt{float:right;font-weight:400;color:var(--alt)}
+.rq-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.rq-tabs button{padding:7px 14px;border:1px solid var(--line);border-radius:20px;background:none;color:var(--body);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.rq-tabs button:hover{background:var(--card)}
+.rq-tabs button.on{background:var(--head);border-color:var(--head);color:var(--bg)}
+.rq-list{display:flex;flex-direction:column;gap:10px}
+.rq-i{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rq-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.rq-t h3{margin:0;font-size:15px;font-weight:600;color:var(--head);overflow-wrap:anywhere}
+.rq-b{flex:none;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;background:var(--bg);color:var(--alt)}
+.rq-b.processing{background:#1f2a44;color:#93b4ff}.rq-b.done{background:#1d3324;color:#86efac}.rq-b.rejected{background:#3b1f1f;color:#fca5a5}
+.rq-m{margin:6px 0 0;font-size:12.5px;color:var(--alt)}
+.rq-n{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--body);overflow-wrap:anywhere;white-space:pre-line}
+.rq-a{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--link);background:var(--bg);border-radius:0 8px 8px 0;font-size:13px;color:var(--head);overflow-wrap:anywhere}
+.rq-l{display:inline-block;margin-top:8px;font-size:13px;color:var(--link);overflow-wrap:anywhere}
+.rq-del{margin-top:8px;margin-left:12px;padding:0;border:0;background:none;color:var(--alt);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
+.rq-del:hover{color:#fca5a5}
+.rq-empty{padding:32px 16px;text-align:center;color:var(--alt);font-size:14px}
+@media(max-width:900px){.rq{grid-template-columns:1fr;gap:24px}.rq-form{position:static}}
+</style>
+<script src="/js/fade.js"></script>
+<style>
+.up{padding-top:24px;padding-bottom:56px}
+.up-ban{height:170px;border-radius:14px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),linear-gradient(120deg,#2a2150,#6b4fd8 50%,#1d1a2e)}
+.up-g{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start;padding:0 24px;margin-top:-60px;position:relative}
+.up .box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px;margin:0;overflow:visible;contain:none;content-visibility:visible;position:relative}
+.up aside{gap:22px}
+.up-me{text-align:center}
+.up-av{width:120px;height:120px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--card);display:flex;align-items:center;justify-content:center;background:var(--link) center/cover no-repeat;color:#fff;font-size:46px;font-weight:600}
+.up h1{margin:0;font-size:22px;color:var(--head);overflow-wrap:anywhere}
+.up h2{margin:0 0 14px;font-size:17px;color:var(--head)}
+.up-lv{margin:18px 0 0;text-align:left;font-size:13px;color:var(--alt)}
+.up-lv b{color:var(--head);font-size:15px}
+.up-bar{height:6px;margin:8px 0 4px;border-radius:4px;background:var(--bg);overflow:hidden}.up-bar i{display:block;height:100%;background:var(--link)}
+.up-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.up-st div{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:11.5px;color:var(--alt)}.up-st b{display:block;font-size:20px;color:var(--head)}
+.up-since{font-size:13px;color:var(--alt)}
+.up-bd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.up-bd div{padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-align:center;font-size:12px;color:var(--alt);opacity:.45}
+.up-bd div.on{opacity:1;border-color:var(--link)}.up-bd b{display:block;font-size:13px;color:var(--head)}
+.up-c{display:block;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--body);overflow-wrap:anywhere}
+.up-c+.up-c{margin-top:10px}.up-c:hover{border-color:var(--link)}.up-c small{display:block;margin-bottom:6px;color:var(--alt)}
+.up-e{padding:40px 16px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--alt);font-size:14px}
+@media(max-width:860px){.up-g{grid-template-columns:1fr;padding:0 8px}.up-ban{height:130px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="/" aria-label="All Pirate File"><img src="/images/logo/apf-logo.svg" alt="All Pirate File" onerror="this.replaceWith(document.createTextNode('All Pirate File'))"></a>
+ <nav><a href="/category/Art">Art</a><a href="/category/Psd">Psd</a><a href="/category/Clipfile">Clipfile</a><a href="/category/Asmr">Asmr</a><a href="/category/Cosplayer">Cosplayer</a><a href="/category/Live2d">Live2d</a><a href="/category/animation">Animation</a><a class="n-pc" href="/category/Game%20PC">Game PC</a><a class="n-an" href="/category/Game%20Android">Game Android</a></nav>
+ <div class="tools">
+  <div class="sbox">
+   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" placeholder="Cari artikel…" aria-label="Cari artikel" autocomplete="off">
+   <div class="sres" id="sres"></div>
+  </div>
+  <button id="sbtn" aria-label="Cari"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+ </div>
+</div>
+</header>
+<main class="wrap up">
+ <div class="up-ban"></div>
+ <div class="up-g">
+  <aside>
+   <div class="box up-me">
+    <div class="up-av" id="av">?</div>
+    <h1 id="nm">Memuat…</h1>
+    <div class="up-lv"><b id="lv">Level 0</b><div class="up-bar"><i id="bar" style="width:0"></i></div><span id="next"></span></div>
+    <div class="up-st"><div><b id="xp">0</b>Total XP</div><div><b id="cm">0</b>Komentar</div><div><b id="lk">0</b>Disukai</div></div>
+    <div class="up-since" id="since"></div>
+   </div>
+   <div class="box"><h2>Badge <span id="bn"></span></h2><div class="up-bd" id="bd"></div></div>
+  </aside>
+  <section class="box"><h2>Komentar terbaru</h2><div id="list"><div class="up-e">Memuat…</div></div></section>
+ </div>
+</main>
+<footer><div class="wrap"><span>© 2021 Fletro Pro. All rights reserved.</span><span>All Pirate File</span></div></footer>
+<script src="/js/config.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/lib.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/user.js"></script>
+</body>
+</html>
