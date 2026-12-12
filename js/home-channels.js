@@ -39,7 +39,8 @@
 
  /* Carousel: tampil 3 channel (1 di layar sempit), otomatis bergulir satu per satu, urut dari yang terbaru di-update. */
  var timer=null,GAP=12,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- var perView=function(){return window.innerWidth<=560?1:3};
+ var inSl=function(){return !!(box.closest&&box.closest('.sl'))};
+ var perView=function(){return inSl()?999:(window.innerWidth<=560?1:3)};
  var card=function(c){var d=fmt(c.t);
   return '<a class="chc" href="/'+encodeURIComponent(c.g)+'/'+encodeURIComponent(c.n)+'"><i'+(c.img?' style="background-image:url(\''+esc(c.img)+'\')"':'')+'>'+(c.img?'':esc(c.n.charAt(0).toUpperCase()))+'</i>'+
    '<div><b>'+esc(c.n)+'</b><span>'+c.label+' · '+c.c+' post</span>'+(d?'<span>Terakhir: '+d+'</span>':'')+'</div></a>'};
@@ -47,6 +48,7 @@
   var N=perView(),trk=box.querySelector('.chh-g'),car=trk.parentNode;
   clearInterval(timer);timer=null;
   var a=chs.filter(function(c){return f==='all'||c.fams[f]}).sort(function(x,y){return y.t-x.t||y.c-x.c||x.n.localeCompare(y.n)});
+  if(inSl())a=a.slice(0,MAX);
   var loop=a.length>N&&!reduce,list=loop?a.concat(a.slice(0,N)):a;
   car.style.setProperty('--n',N);car.classList.toggle('static',!loop);
   trk.style.transition='none';trk.style.transform='translateX(0)';

@@ -1008,3 +1008,36 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
  aside #topics a.on{background:#46464b;color:var(--head)}
  aside #topics .tp-saved{display:none}
 }
+
+/* ===== Kolom kiri (>=1200px): Topik, Dukung Kami, Channel — semua tersusun ke bawah ===== */
+@media(min-width:1200px){
+ body:has(.layout.has-sl) .wrap,body:has(.layout.has-sl) .layout.yt{max-width:1280px}
+ .layout.has-sl{grid-template-columns:210px minmax(0,1fr) 270px;gap:32px}
+ .layout.full.has-sl{grid-template-columns:210px minmax(0,1fr)}
+ .layout.yt.has-sl{grid-template-columns:210px minmax(0,1fr) 300px;gap:28px}
+ .sl{display:flex;flex-direction:column;gap:30px;min-width:0;align-self:start;position:sticky;top:96px;max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-width:none}
+ .sl::-webkit-scrollbar{display:none}
+ /* Topik */
+ .sl #topics{position:static;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:2px;
+  width:auto;margin:0;padding:0;overflow:visible;transform:none;visibility:visible;background:none;border:0;box-shadow:none;font-size:14px}
+ .sl #topics:empty{display:none}
+ .sl #topics::before{content:"Topik";display:block;margin:0 0 10px;font-size:15px;font-weight:400;color:var(--head)}
+ .sl #topics a,.sl #topics a:first-child,.sl #topics a:last-child,.sl #topics a:first-of-type,.sl #topics a:last-of-type{flex:none;margin:0;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--body);white-space:normal;overflow-wrap:anywhere}
+ .sl #topics a:hover{background:var(--card);color:var(--head)}
+ .sl #topics a.on{background:#46464b;color:var(--head)}
+ .sl #topics .tp-saved{display:none}
+ /* Dukung Kami */
+ .sl .w-tk{margin:0}
+ /* Channel: daftar ke bawah, bukan carousel menyamping */
+ .sl .chh{margin:0}
+ .sl .chh .title{margin-bottom:10px}
+ .sl .chh .chtabs{gap:6px;margin:0 0 12px}
+ .sl .chh .chtabs button{padding:5px 10px;font-size:12.5px}
+ .sl .chcar{overflow:visible}
+ .sl .chcar .chtrk{flex-direction:column;gap:8px;transform:none!important;transition:none!important}
+ .sl .chcar .chc{flex:none;width:auto;padding:8px 10px;gap:10px;border-radius:10px}
+ .sl .chc i{width:38px;height:38px;font-size:16px}
+ .sl .chc b{font-size:13.5px}
+ .sl .chc span{font-size:11.5px}
+ .sl .chh .sec-more{margin-top:10px}
+}

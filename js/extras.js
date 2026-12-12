@@ -3,18 +3,33 @@
    2) Navigasi artikel Sebelumnya / Selanjutnya di post.html */
 (function(){
  var MODE=window.APF_MODE||{comic:false,data:'/data/posts.json',base:'/g/',home:'/'};
- /* ---------- 1a) Topik (komputer, >=761px): ditaruh di bagian atas kolom kanan ---------- */
+ /* ---------- 1a) Topik, Dukung Kami & Channel (komputer) ----------
+    >=1200px : kolom KIRI berisi Topik (atas), Dukung Kami, lalu Channel (daftar ke bawah)
+    761-1199 : Topik di bagian atas kolom kanan
+    <=760px  : seperti semula (menu garis tiga di HP) */
  try{
-  var tpe=document.getElementById('topics'),sde=document.querySelector('aside');
-  if(tpe&&sde){
-   var home=document.createComment('topics-home');tpe.parentNode.insertBefore(home,tpe);
-   var mqt=window.matchMedia('(min-width:761px)');
-   var placeTp=function(){
-    if(mqt.matches){if(tpe.parentNode!==sde)sde.insertBefore(tpe,sde.firstChild)}
-    else if(tpe.parentNode===sde){home.parentNode.insertBefore(tpe,home.nextSibling)}
+  var lay=document.getElementById('layout'),tpe=document.getElementById('topics'),sdr=document.querySelector('aside');
+  if(lay&&tpe&&sdr){
+   var mk=function(el){if(!el)return null;var c=document.createComment('home');el.parentNode.insertBefore(c,el);return {el:el,c:c}};
+   var H={tp:mk(tpe),tk:mk(sdr.querySelector('.w-tk')),ch:mk(document.getElementById('chh'))};
+   var sl=document.createElement('div');sl.className='sl';
+   var back=function(h){if(h&&h.c.nextSibling!==h.el)h.c.parentNode.insertBefore(h.el,h.c.nextSibling)};
+   var mqW=window.matchMedia('(min-width:1200px)'),mqM=window.matchMedia('(min-width:761px)');
+   var placeSl=function(){
+    if(mqW.matches){
+     if(!sl.parentNode)lay.insertBefore(sl,lay.firstChild);
+     [H.tp,H.tk,H.ch].forEach(function(h){if(h&&h.el.parentNode!==sl)sl.appendChild(h.el)});
+     lay.classList.add('has-sl');
+    }else{
+     lay.classList.remove('has-sl');
+     back(H.tk);back(H.ch);
+     if(mqM.matches){if(tpe.parentNode!==sdr)sdr.insertBefore(tpe,sdr.firstChild)}else back(H.tp);
+     if(sl.parentNode)sl.parentNode.removeChild(sl);
+    }
+    window.dispatchEvent(new Event('resize'));
    };
-   placeTp();
-   if(mqt.addEventListener)mqt.addEventListener('change',placeTp);else if(mqt.addListener)mqt.addListener(placeTp);
+   placeSl();
+   [mqW,mqM].forEach(function(q){if(q.addEventListener)q.addEventListener('change',placeSl);else if(q.addListener)q.addListener(placeSl)});
   }
  }catch(e){}
 
