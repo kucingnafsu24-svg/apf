@@ -3,6 +3,21 @@
    2) Navigasi artikel Sebelumnya / Selanjutnya di post.html */
 (function(){
  var MODE=window.APF_MODE||{comic:false,data:'/data/posts.json',base:'/g/',home:'/'};
+ /* ---------- 1a) Topik (komputer, >=761px): ditaruh di bagian atas kolom kanan ---------- */
+ try{
+  var tpe=document.getElementById('topics'),sde=document.querySelector('aside');
+  if(tpe&&sde){
+   var home=document.createComment('topics-home');tpe.parentNode.insertBefore(home,tpe);
+   var mqt=window.matchMedia('(min-width:761px)');
+   var placeTp=function(){
+    if(mqt.matches){if(tpe.parentNode!==sde)sde.insertBefore(tpe,sde.firstChild)}
+    else if(tpe.parentNode===sde){home.parentNode.insertBefore(tpe,home.nextSibling)}
+   };
+   placeTp();
+   if(mqt.addEventListener)mqt.addEventListener('change',placeTp);else if(mqt.addListener)mqt.addListener(placeTp);
+  }
+ }catch(e){}
+
  /* ---------- 1) Menu topik mobile ---------- */
  try{
   var b=document.getElementById('menu'),B=document.body;

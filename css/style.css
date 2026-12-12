@@ -993,29 +993,18 @@ body.is-home .pager{justify-content:flex-end;margin:14px 0 0;padding:0}
 /* Layar pendek: kolom samping ikut menggulir agar bagian bawahnya tidak tersembunyi */
 @media(min-width:981px) and (max-height:900px){aside{position:static}}
 
-/* ===== Topik di sisi kanan (komputer/laptop, >=761px) =====
-   Bar topik di bawah header diganti tombol garis tiga di ujung kanan header;
-   daftar topik muncul sebagai panel di sisi kanan, sama seperti menu topik di versi HP. */
+/* ===== Topik di kolom kanan (komputer/laptop, >=761px) =====
+   Bar topik di bawah header dipindah ke bagian atas kolom samping (dipindah oleh js/extras.js).
+   Di HP tetap memakai menu garis tiga seperti sebelumnya. */
 @media(min-width:761px){
- #menu{order:99;flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0 0 0 -4px;border-radius:50%;color:var(--head);cursor:pointer}
- #menu:hover{background:var(--card)}
- body:has(#topics:empty) #menu{display:none}
- #topics{position:fixed;top:0;right:0;left:auto;bottom:0;z-index:60;width:320px;max-width:86vw;box-sizing:border-box;
-  display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:2px;
-  padding:14px 12px 16px;overflow-x:hidden;overflow-y:auto;
-  background:var(--bg);border:0;border-left:1px solid var(--line);box-shadow:-8px 0 32px rgba(0,0,0,.25);
-  transform:translateX(105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
- #topics:empty{display:none}
- #topics::before{content:"Topik";display:block;padding:6px 14px 12px;font-size:16px;font-weight:600;color:var(--head)}
- #topics a,#topics a:first-of-type,#topics a:last-of-type,#topics a:first-child,#topics a:last-child{flex:none;margin:0;padding:11px 14px;border-radius:10px;font-size:15px;white-space:normal;overflow-wrap:anywhere}
- body.topics-open #topics{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s}
- body.topics-open::after{content:"";position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
- .tp-saved{display:block;order:-1;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
- .tp-saved .tp-h{padding:6px 14px 12px;font-size:16px;font-weight:600;color:var(--head)}
- #topics .tp-i{display:flex;align-items:center;gap:12px}
- #topics .tp-i svg{flex:none;width:20px;height:20px}
- #topics .tp-i span{flex:1;min-width:0}
- #topics .tp-i b{flex:none;min-width:24px;padding:1px 8px;border-radius:10px;background:var(--card);color:var(--alt);font-size:12.5px;font-weight:600;text-align:center}
- #topics .tp-i b:empty{display:none}
- #topics .tp-i:hover{background:var(--card)}
+ #menu{display:none}
+ aside #topics{position:static;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px;
+  width:auto;max-width:none;margin:0 0 28px;padding:0;overflow:visible;transform:none;visibility:visible;
+  background:none;border:0;box-shadow:none;font-size:13.5px}
+ aside #topics:empty{display:none}
+ aside #topics::before{content:"Topik";flex:0 0 100%;display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:15px;font-weight:400;color:var(--head)}
+ aside #topics a,aside #topics a:first-child,aside #topics a:last-child,aside #topics a:first-of-type,aside #topics a:last-of-type{flex:none;margin:0;padding:6px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--body);white-space:nowrap}
+ aside #topics a:hover{color:var(--head);border-color:var(--alt)}
+ aside #topics a.on{background:#46464b;color:var(--head)}
+ aside #topics .tp-saved{display:none}
 }
