@@ -1,5 +1,31 @@
 {
-  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/login.html",
+      "destination": "/login",
+      "permanent": false
+    },
+    {
+      "source": "/saved.html",
+      "destination": "/saved",
+      "permanent": false
+    },
+    {
+      "source": "/profile.html",
+      "destination": "/profile",
+      "permanent": false
+    },
+    {
+      "source": "/channels.html",
+      "destination": "/channels",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/sb/:path*",
@@ -12,6 +38,14 @@
     {
       "source": "/g/:s",
       "destination": "/post.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/saved",
+      "destination": "/saved.html"
     },
     {
       "source": "/profile",
