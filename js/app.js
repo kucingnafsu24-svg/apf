@@ -4,7 +4,8 @@ var MODE=window.APF_MODE||{comic:false,data:'/data/posts.json',base:'/g/',home:'
 var dummy={style:{},children:[],classList:{add:function(){},remove:function(){},toggle:function(){return false},contains:function(){return false}},addEventListener:function(){},scrollTo:function(){},focus:function(){}};
 var $=function(i){var e=document.getElementById(i);return e||(i==='posts'||i==='pop'||i==='labels'||i==='article'?null:dummy)};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var fmt=function(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})};
+var fmt=function(d){var s=String(d==null?'':d).trim(),x=/^\d{4}-\d{2}-\d{2}/.test(s)?new Date(s.slice(0,10)+'T00:00:00'):new Date(s);
+ return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})}; /* tanggal tak terbaca -> kosong, bukan "Invalid Date" */
 
 function withCounts(P){
  var C=window.APF_CONFIG;
