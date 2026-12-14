@@ -33,6 +33,10 @@
   ],
   "rewrites": [
     {
+      "source": "/tags",
+      "destination": "/tags.html"
+    },
+    {
       "source": "/user/:id",
       "destination": "/user.html"
     },

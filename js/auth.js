@@ -413,3 +413,6 @@ fetch('/data/announcement.json',{cache:'no-cache'}).then(function(r){if(!r.ok)th
  window.addEventListener('resize',close);window.addEventListener('scroll',function(){if(!o.hidden)pos()},{passive:true});
 });
 })();
+
+/* Tautan "Tags" di menu header */
+(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('a[href="/tags"]'))return;var a=document.createElement('a');a.href='/tags';a.textContent='Tags';n.appendChild(a)})();
