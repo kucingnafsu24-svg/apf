@@ -85,7 +85,9 @@ function vlist(p){var g=[],m={};
   if(m[title])m[title].s=m[title].s.concat(ss);else{m[title]={title:title,s:ss,poster:String(o.poster||o.thumbnail||'')};g.push(m[title])}});
  g.forEach(function(x){x.s.forEach(function(s,j){if(!s.name)s.name='Server '+(j+1)})});return g}
 /* Unduh video: link dari post.download dipindah ke samping Server (tombol Unduh -> pilih lewat mana). Bagian "Unduh" di bawah tidak ditampilkan lagi bila post punya video. */
-function vdlMenu(p){var L=[];dlist(p).forEach(function(g){g.links.forEach(function(l){L.push({url:l.url,name:l.name,title:g.title})})});
+/* Post dari posts.json: unduhan tetap di bagian "Unduh" di bawah. Halaman lain (mis. channel.json): di samping Server. */
+var VDL=!/\/posts\.json/.test(MODE.data);
+function vdlMenu(p){if(!VDL)return '';var L=[];dlist(p).forEach(function(g){g.links.forEach(function(l){L.push({url:l.url,name:l.name,title:g.title})})});
  if(!L.length)return '';
  var tut=/\/g\/tutorial\/?$/i.test(location.pathname)?'':'<a class="vdl-a vdl-tut" href="/g/tutorial" target="_blank" rel="noopener">Tutorial download</a>';
  return '<details class="vdl"><summary aria-label="Unduh video" title="Unduh">'+DLICO+'<span>Download</span></summary><div class="vdl-m"><span class="vdl-h">Unduh lewat</span>'+
@@ -597,7 +599,7 @@ if(list){
    a.innerHTML='<div class="crumb" hidden></div>'+vd+(isMemb(p)?'<div class="vmem" id="vmem" hidden></div>':'')+'<h1>'+esc(p.title)+'</h1>'+
     '<div class="yt-ch">'+chHead(p)+'<div id="yt-actions"></div></div>'+
     '<div class="yt-desc clamp"><div class="yt-body"><div class="yt-meta"><b>'+fmt(p.date)+'</b>'+(hs.length?' <span class="yt-tags">'+hs.slice(0,6).join(' ')+'</span>':'')+'</div>'+ent+'</div><button type="button" class="yt-more">Selengkapnya</button></div>'+
-    gallery(p)+audios(p)+(vd?'':downloads(p))+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>';
+    gallery(p)+audios(p)+(vd&&VDL?'':downloads(p))+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>';
    var dsc=a.querySelector('.yt-desc'),bd=dsc.querySelector('.yt-body'),mb=dsc.querySelector('.yt-more');
    if(bd.scrollHeight<=bd.clientHeight+2){dsc.classList.remove('clamp');mb.hidden=true}
    mb.onclick=function(){var c=dsc.classList.toggle('clamp');mb.textContent=c?'Selengkapnya':'Tampilkan lebih sedikit'}}
@@ -606,7 +608,7 @@ if(list){
    /* membaca chapter (?ch=N): sampul besar & sinopsis disembunyikan agar halaman chapter langsung terlihat; info manga ada di Daftar chapter */
    var rd=ty==='comic'&&chCur(p)>0;if(rd)recRead(p,chCur(p));
    /* halaman chapter: hanya gambar (plus navigasi chapter), tanpa info, tag, komentar, atau rekomendasi */
-   a.innerHTML=rd?gallery(p):hd+thumb(p,true)+ent+gallery(p)+bottomRows(p)+vd+audios(p)+(vd?'':downloads(p))+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
+   a.innerHTML=rd?gallery(p):hd+thumb(p,true)+ent+gallery(p)+bottomRows(p)+vd+audios(p)+(vd&&VDL?'':downloads(p))+related(p)+'<a class="back" href="'+MODE.home+'">\u2190 Semua artikel</a>'}
   bindVideos();fillChAv();bindAudios();bindGallery(p);bindCode();
  }
 }
