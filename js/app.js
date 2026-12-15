@@ -112,7 +112,9 @@ var VCSS='<style>.vposter{position:absolute;inset:0;width:100%;height:100%;paddi
 function videos(p){var g=vlist(p);if(!g.length)return '';VG=g;VP=p;
  var vt=String([p.videoTitle,p.videostitle,p.videosTitle].filter(function(x){return x!=null&&String(x).trim()})[0]||'').trim()||'Streaming';
  return '<div class="sec"><div class="sec-h">'+esc(vt)+'</div><div class="sec-b"><div class="vplayer" id="vplayer">'+
-  (g.length>1?'<div class="vtabs">'+g.map(function(x,i){return '<button type="button"'+(i?'':' class="on"')+' data-g="'+i+'">'+esc(x.title)+'</button>'}).join('')+'</div>':'')+
+  /* lebih dari 6 video: pilih lewat daftar turun seperti Server, tombol-tombolnya disembunyikan */
+  (g.length>6?'<div class="vsrv"><label class="vsw">Video <select class="vpick" aria-label="Pilih video" style="max-width:min(420px,70vw)">'+g.map(function(x,i){return '<option value="'+i+'">'+esc(x.title)+'</option>'}).join('')+'</select></label></div>':'')+
+  (g.length>1?'<div class="vtabs"'+(g.length>6?' style="display:none"':'')+'>'+g.map(function(x,i){return '<button type="button"'+(i?'':' class="on"')+' data-g="'+i+'">'+esc(x.title)+'</button>'}).join('')+'</div>':'')+
   (function(h){return h?'<div class="vsrv">'+h+'</div>':''})((g.some(function(x){return x.s.length>1})?'<label class="vsw"'+(g[0].s.length>1?'':' hidden')+'>Server <select class="vsel" aria-label="Pilih server">'+srvOpts(g[0])+'</select></label>':'')+vdlMenu(p))+
   VCSS+'<div class="video">'+vfacade(vposter(p,g[0]))+'</div></div></div></div>'}
 /* Pemutar audio: post.audio=[{title,url}], post.audioTitle = judul bagian (bawaan "Musik") */
@@ -664,3 +666,6 @@ function slider(f){
  sl.onmouseenter=function(){clearInterval(timer)};sl.onmouseleave=play;play();
 }
 })();
+
+document.addEventListener('change',function(e){var t=e.target;if(!t.classList||!t.classList.contains('vpick'))return;
+ var b=document.querySelector('.vtabs button[data-g="'+t.value+'"]');if(b)b.click()});

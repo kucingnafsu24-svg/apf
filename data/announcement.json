@@ -1,4 +1,8 @@
 [
+  { "type": "update", "title": "Menu topik diganti dengan kategori",
+  "date": "15 Desember 2026",
+  "text": "Sekarang menu kategori/tag untuk mengecek apakah ada kontennya atau tidak."
+},
   { "type": "general", "title": "Selamat datang di All Pirate File",
   "date": "12 Desember 2026",
   "text": "kalian bisa melihat post, channel dan manga disini."
