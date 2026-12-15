@@ -22,6 +22,20 @@ function collect(data){
 var ALIAS={vtubers:['vtubers','vtuber'],youtubers:['youtubers','youtuber']};
 function only(){var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();return h?ALIAS[h]||[h]:null}
 function has(s,w){return !w||w.some(function(k){return s.g[k]})}
+/* info tag dari /data/tag-info.json (aturan pencarian sama dengan tag-info.js: kunci persis, alias, abaikan tanda baca, vtubers <-> youtubers) */
+var TI={};
+function nk(g,v){return String(g).trim().toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ')+':'+String(v).trim().toLowerCase().replace(/\s+/g,' ')}
+function nk2(x){x=String(x||'');var i=x.indexOf(':');return i<1?'':nk(x.slice(0,i),x.slice(i+1))}
+function lo(x){return String(x).replace(/[^\p{L}\p{N}:]+/gu,'')}
+function info(g,v){var k=nk(g,v),lk=lo(k),alt=/^vtubers?:/.test(k)?k.replace(/^vtubers?:/,'youtubers:'):/^youtubers?:/.test(k)?k.replace(/^youtubers?:/,'vtubers:'):'',ks=Object.keys(TI);
+ var pass=[function(n,e){return nk2(n)===k},function(n,e){return [].concat(e.alias||[]).some(function(a){return nk2(a)===k})},
+  function(n,e){return lo(nk2(n))===lk||[].concat(e.alias||[]).some(function(a){return lo(nk2(a))===lk})},function(n,e){return alt&&nk2(n)===alt}];
+ for(var p=0;p<pass.length;p++)for(var q=0;q<ks.length;q++){var e=TI[ks[q]];if(e&&typeof e==='object'&&pass[p](ks[q],e))return e}
+ return null}
+function safeUrl(u){return typeof u==='string'&&/^(https?:\/\/|\/(?!\/))/.test(u)}
+function card(src,k,e){var i=info(k,e.v)||{},name=i.name||e.v,img=safeUrl(i.image)?i.image:'',desc=String(i.desc||'').split('\n')[0];
+ return '<a class="tg-c" href="'+esc(link(src,k,e.v))+'">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'<span class="tg-av">'+esc(Array.from(name)[0].toUpperCase())+'</span>')+
+  '<span class="tg-x"><b>'+esc(name)+'</b><small>'+e.n+' post</small>'+(desc?'<em>'+esc(desc)+'</em>':'')+'</span></a>'}
 function draw(){
  var q=$('tq').value.trim().toLowerCase(),s=sets[cur],w=only();
  [].forEach.call($('tabs').children,function(b,i){b.className=i===cur?'on':''});
@@ -30,9 +44,8 @@ function draw(){
  /* satu jenis saja yang tampil: tombol jenis -> #category, #vtubers, dst */
  $('types').innerHTML=keys.map(function(x){return '<a'+(x===k?' class="on"':'')+' href="#'+encodeURIComponent(x)+'">'+esc(gname(x))+'</a>'}).join('');
  var list=k?Object.keys(s.g[k]).filter(function(v){return v.indexOf(q)>-1}).sort():[];
- $('out').innerHTML=list.length?'<h2>'+esc(gname(k))+'</h2><div class="tg-l">'+list.map(function(v){var e=s.g[k][v];
-   return '<a href="'+esc(link(s.home,k,e.v))+'">'+esc(e.v)+'<small>'+e.n+'</small></a>'}).join('')+'</div>':'<p>Tag tidak ditemukan.</p>'}
-Promise.all(SRC.map(function(s){return fetch('/data/'+s[1]).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){return {name:s[0],home:s[2],g:collect(d)}}).catch(function(){return null})})).then(function(a){
+ $('out').innerHTML=list.length?'<h2>'+esc(gname(k))+'</h2><div class="tg-g">'+list.map(function(v){return card(s.home,k,s.g[k][v])}).join('')+'</div>':'<p>Tag tidak ditemukan.</p>'}
+fetch('/data/tag-info.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(d){TI=d&&typeof d==='object'?d:{}}).then(function(){return Promise.all(SRC.map(function(s){return fetch('/data/'+s[1]).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){return {name:s[0],home:s[2],g:collect(d)}}).catch(function(){return null})}))}).then(function(a){
  sets=a.filter(function(s){return s&&Object.keys(s.g).length});
  sets.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.name;b.onclick=function(){cur=i;draw()};$('tabs').appendChild(b)});
  $('tq').oninput=draw;
