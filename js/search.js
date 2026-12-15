@@ -270,7 +270,12 @@ function direct(q){
  Object.keys(vals).forEach(function(k){Object.keys(vals[k]).forEach(function(v){if(lower(v)===l)hit.push({k:k,v:v})})});
  var own=hit.filter(function(h){return h.k!=='tag'});if(own.length)hit=own;
  return hit.length===1?tagUrl(hit[0].k,hit[0].v):''}
+/* mengetik nama jenis tag saja ("kategori", "vtuber", ...) membuka menunya di /tags */
+var MENU={kategori:'category',category:'category',vtuber:'vtubers',vtubers:'vtubers',youtuber:'youtubers',youtubers:'youtubers',parody:'parody',parodi:'parody',
+ cosplayer:'cosplayer',artist:'artist',artis:'artist',genre:'genre',bahasa:'language',language:'language',software:'software',tag:'',tags:''};
+function menuUrl(q){var k=String(q||'').trim().toLowerCase();return Object.prototype.hasOwnProperty.call(MENU,k)?'/tags'+(MENU[k]?'#'+MENU[k]:''):''}
 function go(q){q=String(q||'').trim();if(!q)return;hAdd(q);
+ if(menuUrl(q)){location.href=menuUrl(q);return}
  var plain=function(){location.href=MODE.home+'?q='+encodeURIComponent(q)};
  load().then(function(){var u=direct(q);if(u)location.href=u;else plain()},plain)}
 
@@ -282,6 +287,7 @@ function refresh(){
   if(!tq){h+=histRows()+opRows('',false)}
   else{
    h+=headRow(tq);
+   if(menuUrl(tq))h+='<a class="sg-all" data-nav="1" href="'+menuUrl(tq)+'">Buka menu '+esc(tq)+' →</a>';
    if(!lt&&!(part&&part.key))h+=didYou(tq,'sg');
    if(lt){
     h+=actRows(lt);
