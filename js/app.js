@@ -104,7 +104,7 @@ function vfacade(u){return '<button type="button" class="vposter" aria-label="Pu
 function vfile(u){return /\.(mp4|webm|ogv|m4v|mov)(\?|#|$)/i.test(u)}
 function vloc(u){if(u.charAt(0)!=='/')return u;try{return encodeURI(decodeURI(u))}catch(e){return u}}
 function vplayer(u){return vfile(u)?'<video src="'+esc(vloc(u))+'" controls autoplay playsinline preload="metadata"></video>'
-  :'<iframe src="'+esc(vsrc(u))+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen scrolling="no" frameborder="0"></iframe>'}
+  :'<iframe src="'+esc(vsrc(u))+'" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen scrolling="no" frameborder="0"></iframe>'}
 function vsrc(u){return /youtube(?:-nocookie)?\.com\/embed\//.test(u)&&!/[?&]autoplay=/.test(u)?u+(u.indexOf('?')>-1?'&':'?')+'autoplay=1':u}
 var VCSS='<style>.vposter{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}.vposter img{width:100%;height:100%;object-fit:cover;display:block}'+
  '.vplay{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;transition:background .15s}'+
