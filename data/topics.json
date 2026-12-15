@@ -1,8 +1,8 @@
 [
-  { "name": "Game Pc", "Category": "Game PC" },
-  { "name": "2d animation", "Category": "2d animation" },
-  { "name": "3d animation", "Category": "3d animation" },
-  { "name": "youtube membership", "Category": "youtube membership" },
-  { "name": "Original Soundtrack", "Category": "Original Soundtrack" },
-  { "name": "cspfile", "Category": "clipfile" }
+  { "name": "Kategori", "url": "/tags#category" },
+  { "name": "VTuber", "url": "/tags#vtubers" },
+  { "name": "YouTuber", "url": "/tags#youtubers" },
+  { "name": "Parody", "url": "/tags#parody" },
+  { "name": "Cosplayer", "url": "/tags#cosplayer" },
+  { "name": "Artist", "url": "/tags#artist" }
 ]
