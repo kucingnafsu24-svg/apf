@@ -29,13 +29,13 @@ function nk2(x){x=String(x||'');var i=x.indexOf(':');return i<1?'':nk(x.slice(0,
 function lo(x){return String(x).replace(/[^\p{L}\p{N}:]+/gu,'')}
 function info(g,v){var k=nk(g,v),lk=lo(k),alt=/^vtubers?:/.test(k)?k.replace(/^vtubers?:/,'youtubers:'):/^youtubers?:/.test(k)?k.replace(/^youtubers?:/,'vtubers:'):'',ks=Object.keys(TI);
  var pass=[function(n,e){return nk2(n)===k},function(n,e){return [].concat(e.alias||[]).some(function(a){return nk2(a)===k})},
-  function(n,e){return lo(nk2(n))===lk||[].concat(e.alias||[]).some(function(a){return lo(nk2(a))===lk})},function(n,e){return alt&&nk2(n)===alt}];
+  function(n,e){return alt&&nk2(n)===alt}];  /* tanpa pencocokan "abaikan tanda baca": tag yang berbeda tidak boleh berbagi info */
  for(var p=0;p<pass.length;p++)for(var q=0;q<ks.length;q++){var e=TI[ks[q]];if(e&&typeof e==='object'&&pass[p](ks[q],e))return e}
  return null}
 function safeUrl(u){return typeof u==='string'&&/^(https?:\/\/|\/(?!\/))/.test(u)}
-function card(src,k,e){var i=info(k,e.v)||{},name=i.name||e.v,img=safeUrl(i.image)?i.image:'',desc=String(i.desc||'').split('\n')[0];
+function card(src,k,e){var i=info(k,e.v)||{},name=e.v,real=i.name&&i.name!==e.v?i.name:'',img=safeUrl(i.image)?i.image:'',desc=String(i.desc||'').split('\n')[0];
  return '<a class="tg-c" href="'+esc(link(src,k,e.v))+'">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'<span class="tg-av">'+esc(Array.from(name)[0].toUpperCase())+'</span>')+
-  '<span class="tg-x"><b>'+esc(name)+'</b><small>'+e.n+' post</small>'+(desc?'<em>'+esc(desc)+'</em>':'')+'</span></a>'}
+  '<span class="tg-x"><b>'+esc(name)+'</b><small>'+(real?esc(real)+' · ':'')+e.n+' post</small>'+(desc?'<em>'+esc(desc)+'</em>':'')+'</span></a>'}
 function draw(){
  var q=$('tq').value.trim().toLowerCase(),s=sets[cur],w=only();
  [].forEach.call($('tabs').children,function(b,i){b.className=i===cur?'on':''});
