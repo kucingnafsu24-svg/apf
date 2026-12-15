@@ -318,13 +318,27 @@ function related(cur,side){
  var all=P.filter(function(p){return p!==cur&&p.slug!==cur.slug}).map(score);
  if(side){var vv=all.filter(function(x){return postType(x.p)==='video'&&vlist(x.p).length});if(vv.length)all=vv}
  all.sort(function(a,b){return b.s-a.s||(a.p.date<b.p.date?1:a.p.date>b.p.date?-1:0)});
+ if(side)return sideList(cur,all);
  var N=side?10:6,pick=all.filter(function(x){return x.s>0}).slice(0,N);
  if(pick.length<(side?N:4))all.filter(function(x){return x.s<=0}).slice(0,N-pick.length).forEach(function(x){x.why='Terbaru';pick.push(x)});
  if(!pick.length)return '';
- if(side)return '<section class="yt-rec"><h2>Video lainnya</h2>'+pick.map(function(x){
-  return '<a class="yt-i" href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+thumb(x.p,true)+'<span class="yt-tx"><b>'+esc(x.p.title)+'</b><small>'+esc(chWho(x.p).n)+'</small><small>'+fmt(x.p.date)+'</small></span></a>'}).join('')+'</section>';
  return '<section class="rec"><div class="title"><h2>Rekomendasi untuk Anda</h2><i></i></div><div class="rec-grid">'+pick.map(function(x){
   return '<div class="rec-i">'+thumb(x.p)+'<h3><a href="'+MODE.base+encodeURIComponent(x.p.slug)+'">'+esc(x.p.title)+'</a></h3><div class="rec-m">'+(x.why?'<span>'+esc(x.why)+'</span>':'')+'<span>'+fmt(x.p.date)+'</span></div></div>'}).join('')+'</div></section>'}
+/* "Video lainnya" dipisah per channel: channel video yang sedang ditonton paling atas, lalu channel lain.
+   Video tanpa tag vtubers/youtubers dikumpulkan di "Video lain". `all` sudah urut: paling mirip, lalu terbaru. */
+function sideList(cur,all){
+ var mine={},G={},order=[];
+ chAll(cur).forEach(function(c){mine[chKey(c.v)]=c.v});
+ function add(key,name,p,own){var g=G[key];if(!g){g=G[key]={name:name,own:own,v:[],date:''};order.push(g)}g.v.push(p);if(String(p.date)>g.date)g.date=String(p.date)}
+ all.forEach(function(x){var cs=chAll(x.p),c=cs.filter(function(c){return mine[chKey(c.v)]})[0];
+  if(c)add(chKey(c.v),mine[chKey(c.v)],x.p,true);
+  else if(cs.length)add(chKey(cs[0].v),cs[0].v,x.p,false);
+  else add('','Video lain',x.p,!Object.keys(mine).length&&x.s>0)});
+ order.sort(function(a,b){return (b.own-a.own)||((a.name==='Video lain')-(b.name==='Video lain'))||(a.date<b.date?1:a.date>b.date?-1:0)});
+ if(!order.length)return '';
+ return '<section class="yt-rec">'+order.slice(0,5).map(function(g){
+  return '<h2>'+esc(g.name)+'</h2>'+g.v.slice(0,g.own?8:3).map(function(p){
+   return '<a class="yt-i" href="'+MODE.base+encodeURIComponent(p.slug)+'">'+thumb(p,true)+'<span class="yt-tx"><b>'+esc(p.title)+'</b><small>'+esc(chWho(p).n)+'</small><small>'+fmt(p.date)+'</small></span></a>'}).join('')}).join('')+'</section>'}
 /* Nama & foto di halaman video = channel VTuber/YouTuber (tag vtubers / youtubers), bukan Admin.
    Bila ada beberapa channel (kolaborasi) digabung seperti YouTube: foto bertumpuk + nama digabung, klik untuk memilih channel yang dikunjungi.
    Tanpa tag itu memakai penulis. */
@@ -456,7 +470,7 @@ function postType(p){if(MODE.comic)return 'comic';var T=(window.APF_CONFIG&&wind
  Object.keys(p.tags||{}).forEach(function(k){v.push(k);v=v.concat(p.tags[k])}); /* nama grup tag (mis. vtubers) juga ikut dicocokkan */
  v=v.concat(p.labels||[]).map(lc2);
  var hit=function(a){return (a||[]).some(function(x){return v.indexOf(lc2(x))>-1})};
- return hit(T.comic)?'comic':(hit(T.video)?'video':'')}
+ return hit(T.comic)?'comic':(hit(T.video)&&!/\/posts\.json/.test(MODE.data)?'video':'')}
 var AR={},ARk={};P.forEach(function(p){(p.tags.artist||[]).forEach(function(a){var k=lc2(a),c=ARk[k]||(ARk[k]=a);AR[c]=(AR[c]||0)+1})});
 var auto=Object.keys(AR).length?Object.keys(AR).sort(function(a,b){return AR[b]-AR[a]||a.localeCompare(b)}).map(function(a){return {name:a,artist:a}}):Object.keys(L).map(function(l){return {name:l}});
 /* satu topik: {"name":"Maplestar","artist":"Maplestar"} -> /?tag=artist:Maplestar
