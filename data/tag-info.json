@@ -742,7 +742,7 @@
   "character:main character": {
     "alias": ["character:male mc", "character:female mc", "character:mc"],
     "name": "Main characters",
-    "desc": "Male/female main characters"
+    "desc": "Male/female main characters from game"
   },
   "character:Navia(GI)": {
     "alias": ["character:Navia Caspar"],
@@ -797,12 +797,19 @@
   "character:Mavuika": {
     "name": "Mavuika",
     "image": "/images/Mavuika/Mavuika_Icon.webp",
-    "desc": "Mavuika is a playable Pyro character in Genshin Impact. Bearing the Ancient Name Kiongozi and known by her divine name Haborym, she is the current God of War and Pyro Archon of The Seven, presiding over Natlan.",
+    "desc": "Mavuika is a playable Pyro character in Genshin Impact.\nBearing the Ancient Name Kiongozi and known by her divine name Haborym, she is the current God of War and Pyro Archon of The Seven, presiding over Natlan.",
     "info": {
-      "Developer": [
-        "Mihoyo",
-        "hoyoverse"
-      ]
+      "Weapon":["Claymore"],
+      "Birthday":["August 28th"],
+      "Element": [ "Pyro"],
+      "Affil­i­a­tions":["Huitztlan", "Speaker's Chamber", "The Seven"],
+      "Special Dish":["Hymn of Gathered Flame"],
+      "Release Date":["January 01, 2025"],
+      "Biological":{
+        "Parent": "Haumia (deceased)",
+        "Younger sibling": "Hine (deceased)"
+      },
+      "Developer": ["Mihoyo", "hoyoverse"]
     },
     "links": [
       {
