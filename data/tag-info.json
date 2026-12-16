@@ -806,8 +806,8 @@
       "Special Dish":["Hymn of Gathered Flame"],
       "Release Date":["January 01, 2025"],
       "Biological":{
-        "Parent": "Haumia (deceased)",
-        "Younger sibling": "Hine (deceased)"
+        "Parent": "Haumia",
+        "Younger sibling": "Hine"
       },
       "Developer": ["Mihoyo", "hoyoverse"]
     },
@@ -854,12 +854,23 @@
     "name": "Lynette",
     "image": "/images/Lynette/Lynette_Icon.webp",
     "desc": "Lynette is a playable Ousia-aligned Anemo character in Genshin Impact. Quiet and reserved, Lynette functions as a magician's assistant to her brother Lyney. After their parents' death and having been saved from an abusive noble by their \"Father,\" Lynette has also served as \"eyes\" and \"ears\" for the House of the Hearth.",
-    "info": {
-      "Developer": [
-        "Mihoyo",
-        "hoyoverse"
-      ]
-    },
+   "info": {
+  "Weapon": ["Sword"],
+  "Birthday": ["February 2nd"],
+  "Element": ["Anemo"],
+  "Affiliations": ["Hotel Bouffes d'ete", "House of the Hearth"],
+  "Special Dish": ["A Leisurely Sip"],
+  "Release Date": ["August 16, 2023"],
+  "Biological": {
+    "Older sibling": "Lyney"
+  },
+  "Adoptive": {
+    "Parent": "Arlecchino",
+    "Younger sibling": "Freminet",
+    "Sibling": "Other House of the Hearth members"
+  },
+  "Developer": ["Mihoyo", "HoYoverse"]
+},
     "links": [
       {
         "name": "Official Website",

@@ -175,6 +175,7 @@
   '.ti p a{color:var(--link);text-decoration:underline}'+
   '.ti dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:13px}'+
   '.ti dt{color:var(--alt);font-weight:600}.ti dd{margin:0;color:var(--head);overflow-wrap:anywhere}'+
+  '.ti dt.ti-g{grid-column:1/-1;margin-top:6px;font-weight:700;color:var(--head)}'+
   '.ti dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.ti-v{display:flex;align-items:center;gap:6px}'+
   '.ti-v.ti-mem{color:#2ba640;font-weight:600}.ti-v.ti-mem::before{content:"\\2605";flex:none;width:15px;height:15px;border-radius:50%;background:#2ba640;color:#fff;font-size:10px;line-height:15px;text-align:center}'+
   '.ti-v.ti-pat{color:#ff424d;font-weight:600}.ti-v.ti-fan{color:#0096fa;font-weight:600}'+
@@ -210,12 +211,17 @@
   b.appendChild(el('h3','',String(o.name||k.slice(k.indexOf(':')+1))));
   if(o.desc)String(o.desc).split('\n').forEach(function(t){if(t.trim()){var p=el('p');rich(p,t);b.appendChild(p)}});
   if(o.info&&typeof o.info==='object'){
-   var dl=el('dl');Object.keys(o.info).forEach(function(n){
+   var dl=el('dl');
+   /* nilai berupa objek = kelompok, mis. "Adoptive": {"Parent": "...", "Sibling": "..."} -> judul kelompok + barisnya */
+   var rows=[];Object.keys(o.info).forEach(function(n){var v=o.info[n];
+    if(v&&typeof v==='object'&&!Array.isArray(v)){rows.push([n,null,1]);Object.keys(v).forEach(function(m){rows.push([m,v[m]])})}else rows.push([n,v])});
+   rows.forEach(function(r){var n=r[0];
+    if(r[2]){dl.appendChild(el('dt','ti-g',n));return}
     dl.appendChild(el('dt','',n));
     /* gaya per label: Patreon = merah + logo Patreon, Fanbox/Pixiv = biru + logo Fanbox, Membership lain = hijau + bintang */
     var kd=/patreon/i.test(n)?'pat':/fanbox|pixiv/i.test(n)?'fan':/membership/i.test(n)?'mem':'';
     var dd=el('dd');
-    [].concat(o.info[n]).forEach(function(v){
+    [].concat(r[1]).forEach(function(v){
      var ln=el('div','ti-v'+(kd?' ti-'+kd:''));
      if(kd==='pat')ln.appendChild(icon('patreon'));else if(kd==='fan')ln.appendChild(icon('fanbox'));
      ln.appendChild(document.createTextNode(String(v)));dd.appendChild(ln)});
