@@ -1,10 +1,10 @@
 [
   {
-    "slug": "contoh-anime",
-    "title": "Judul Anime Contoh",
+    "slug": "Arknights-S1",
+    "title": "Arknights S1 Prelude to Dawn BD",
     "date": "2026-12-16",
     "image": "/images/anime/contoh/1.webp",
-    "excerpt": "Judul Anime Contoh",
+    "excerpt": "Arknights S1",
     "tags": {
       "Category": ["Anime"],
       "Language": ["Indonesian"] },
@@ -21,6 +21,36 @@
         ]
       }
     ],
-    "download": [ { "title": "Judul Anime Contoh", "links": [ { "name": "MEGA", "url": "https://example.com/d" } ] } ]
+    "download": [
+      { "title": "Arknights S1 Prelude to Dawn BD Batch",
+    "links": [
+      { "name": "MEGA", "url": "https://example.com/d" } ] } ]
+  },
+    {
+    "slug": "Arknights-S2",
+    "title": "Arknights S2  BD",
+    "date": "2026-12-16",
+    "image": "/images/anime/contoh/1.webp",
+    "excerpt": "Arknights S1",
+    "tags": {
+      "Category": ["Anime"],
+      "Language": ["Indonesian"] },
+    "videos": [
+      { "title": "Episode 1",
+      "servers": [
+        { "name": "Server 1", "url": "https://example.com/e/1" },
+        { "name": "Server 2", "url": "https://example.com/e/2" }
+        ]
+      },
+      { "title": "Episode 2",
+      "servers": [
+        { "name": "Server 1", "url": "https://example.com/e/3" }
+        ]
+      }
+    ],
+    "download": [
+      { "title": "Arknights S2 BD Batch",
+    "links": [
+      { "name": "MEGA", "url": "https://example.com/d" } ] } ]
   }
 ]

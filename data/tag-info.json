@@ -917,10 +917,18 @@
     "image": "/images/Lumine/Lumine_Icon.webp",
     "desc": "The Traveler is the playable protagonist of Genshin Impact. In the opening cutscene, twin siblings from another world travel through the universe, until Asmoday blocked their path. The player gets to choose either Aether (male) or Lumine (female) as the Traveler and the Traveler's Sibling becomes captured. Their power to travel is sealed, leaving them stranded on Teyvat. They save Paimon by fishing her out of the water and she accompanies them as their new travel companion. Together they set out on a journey to find The Seven and reunite with the Traveler's lost sibling. Although players can choose the name they want to be referred by, the Traveler's Sibling refers to the Traveler by their real name, regardless of their custom name. In Natlan, the Traveler also gains the Ancient Name TMN (\"TMN,\" Tumaini).",
     "info": {
-      "Developer": [
-        "Mihoyo",
-        "hoyoverse"
-      ]
+    "Region": ["-"],
+    "Constel­lation":["Viatrix"],
+    "Weapon": ["Sword"],
+    "Birthday": ["Player's Choice"],
+    "Element": ["Adaptive"],
+    "Affiliations": ["-"],
+    "Special Dish": ["-"],
+    "Release Date": ["September 28, 2020"],
+    "Biological": {
+       "‍Sibling‍": "Aether‍"
+      },
+      "Developer": ["Mihoyo","hoyoverse"]
     },
     "links": [
       {
@@ -966,10 +974,18 @@
     "image": "/images/Aether/Aether_Icon.webp",
     "desc": "The Traveler is the playable protagonist of Genshin Impact. In the opening cutscene, twin siblings from another world travel through the universe, until Asmoday blocked their path. The player gets to choose either Aether (male) or Lumine (female) as the Traveler and the Traveler's Sibling becomes captured. Their power to travel is sealed, leaving them stranded on Teyvat. They save Paimon by fishing her out of the water and she accompanies them as their new travel companion. Together they set out on a journey to find The Seven and reunite with the Traveler's lost sibling. Although players can choose the name they want to be referred by, the Traveler's Sibling refers to the Traveler by their real name, regardless of their custom name. In Natlan, the Traveler also gains the Ancient Name TMN (\"TMN,\" Tumaini).",
     "info": {
-      "Developer": [
-        "Mihoyo",
-        "hoyoverse"
-      ]
+       "Region": ["-"],
+       "Constel­lation":["Viatrix"],
+       "Weapon": ["Sword"],
+       "Birthday": ["Player's Choice"],
+       "Element": ["Adaptive"],
+       "Affiliations": ["-"],
+       "Special Dish": ["-"],
+       "Release Date": ["September 28, 2020"],
+    "Biological": {
+       "‍Sibling‍": "Lumine"
+      },
+      "Developer": ["Mihoyo","hoyoverse"]
     },
     "links": [
       {
@@ -1013,12 +1029,22 @@
   "character:Kuki Shinobu": {
     "name": "Kuki Shinobu",
     "image": "/images/Kuki Shinobu/Kuki_Shinobu_Icon.webp",
-    "desc": "Kuki Shinobu(Japanese: 久岐忍 Kuki Shinobu) is a playable Electro character in Genshin Impact.A former shrine maiden of the Grand Narukami Shrine, she is the sidekick of Arataki Itto and Deputy Leader of the Arataki Gang. Due to her professionalism and certifications, Kuki Shinobu has helped the Arataki Gang out of many problems, and has even expanded the gang's business scope outside of the regular mischief and delinquency.",
+    "desc": "Kuki Shinobu (Japanese:久岐忍) is a playable Electro character in Genshin Impact.\nA former shrine maiden of the Grand Narukami Shrine, she is the sidekick of Arataki Itto and Deputy Leader of the Arataki Gang. Due to her professionalism and certifications, Kuki Shinobu has helped the Arataki Gang out of many problems, and has even expanded the gang's business scope outside of the regular mischief and delinquency.",
     "info": {
-      "Developer": [
-        "Mihoyo",
-        "hoyoverse"
-      ]
+       "Region": ["Inazuma"],
+       "Constel­lation":["Tribulatio Demptio"],
+       "Weapon": ["Sword"],
+       "Birthday": ["July 27th"],
+       "Element": ["Electro"],
+       "Affiliations": ["Arataki Gang ", "Kuki Clan", "Grand Narukami Shrine"],
+       "Special Dish": ["Omurice Waltz"],
+       "Release Date": ["June 21, 2022"],
+    "Biological": {
+       "Ancestry": ["Kuki Clan"],
+       "Parents": ["Shinobu and Miyuki's Mother", "unnamed father"],
+       "Older sibling": ["Miyuki"]
+      },
+      "Developer": ["Mihoyo", "hoyoverse"]
     },
     "links": [
       {
@@ -1065,6 +1091,18 @@
     "image": "/images/Kokomi/Sangonomiya_Kokomi_Icon.webp",
     "desc": "Sangonomiya Kokomi (Japanese: 珊瑚宮心海 Sangonomiya Kokomi) is a playable Hydro character in Genshin Impact. The young Divine Priestess of Watatsumi Island and a descendant of the Sangonomiya Clan, Kokomi is in charge of most of Watatsumi's affairs, shouldering heavy responsibilities alone in hopes for giving Watatsumi Island's people the hopes and happiness that they desire.",
     "info": {
+       "Region": ["Inazuma"],
+       "Constel­lation":["Dracaena Somnolenta"],
+       "Weapon": ["Catalyst"],
+       "Birthday": ["February 22nd"],
+       "Element": ["Hydro"],
+       "Affiliations": ["Watatsumi Island", "Sangonomiya Clan", "Watatsumi Army"],
+       "Special Dish": ["A Stunning Stratagem"],
+       "Release Date": ["September 21, 2021"],
+    "Biological": {
+       "Ancestry": ["Sangonomiya Clan"],
+       "Parents": ["Unnamed mother"]
+      },
       "Developer": [
         "Mihoyo",
         "hoyoverse"
