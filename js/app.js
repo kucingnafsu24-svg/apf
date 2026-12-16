@@ -471,7 +471,7 @@ if($('labels')){
 var qs0=new URLSearchParams(location.search),cur=labelFromUrl(),curTag=String(tagFromUrl()).toLowerCase(),curPost=null;
 var lc2=function(x){return String(x).toLowerCase()};
 /* jenis post: 'video' (khusus YouTuber/VTuber & hanya bila post punya video) / 'comic' bila ada category/tag/label yang cocok dengan config.postTypes, selain itu '' */
-function postType(p){if(MODE.comic)return 'comic';var T=(window.APF_CONFIG&&window.APF_CONFIG.postTypes)||{},v=[];
+function postType(p){if(MODE.comic)return 'comic';if(MODE.anime)return videos(p).length?'video':'';var T=(window.APF_CONFIG&&window.APF_CONFIG.postTypes)||{},v=[];
  Object.keys(p.tags||{}).forEach(function(k){v.push(k);v=v.concat(p.tags[k])}); /* nama grup tag (mis. vtubers) juga ikut dicocokkan */
  v=v.concat(p.labels||[]).map(lc2);
  var hit=function(a){return (a||[]).some(function(x){return v.indexOf(lc2(x))>-1})};
@@ -552,7 +552,7 @@ if(list){
    tr.hidden=false;trendSlide(tr)}}}
  if(MODE.comic){var ty0=qs.get('type'),mt=ty0==='manhwa'?'Manhwa':'Manga';document.title=mt+' — All Pirate File';if(!label&&!tv)$('ttl').textContent=mt}
  if(MODE.font){document.title='Font — All Pirate File';if(!label&&!tv)$('ttl').textContent='Font'}
- if(MODE.channel){document.title='Channel — All Pirate File';if(!label&&!tv)$('ttl').textContent='Post Channel Terbaru'}
+ if(MODE.channel){document.title=(MODE.anime?'Anime':'Channel')+' — All Pirate File';if(!label&&!tv)$('ttl').textContent=MODE.anime?'Anime Terbaru':'Post Channel Terbaru'}
  if(label)$('ttl').textContent='Label: '+label;
  if(tv)$('ttl').textContent=gname(tk)+': '+tv;
  /* halaman kategori/tag/label: judul disembunyikan dari tampilan (tetap ada untuk pembaca layar & SEO) */
@@ -588,7 +588,7 @@ if(list){
  var slug=(qs.get('s')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'')).toLowerCase();
  var p=P.concat(HID).filter(function(x){return x.slug===slug})[0],a=$('article');
  /* tautan lama: post yang sudah dipindah ke data lain (komik -> /k/slug, channel -> /c/slug, post biasa -> /g/slug) dialihkan */
- if(!p)[['/data/comic.json','/k/',MODE.comic],['/data/channel.json','/c/',MODE.channel],['/data/font.json','/f/',MODE.font],['/data/posts.json','/g/',!MODE.comic&&!MODE.channel&&!MODE.font]].forEach(function(o){if(o[2])return;
+ if(!p)[['/data/comic.json','/k/',MODE.comic],['/data/channel.json','/c/',MODE.channel&&!MODE.anime],['/data/anime.json','/a/',MODE.anime],['/data/font.json','/f/',MODE.font],['/data/posts.json','/g/',!MODE.comic&&!MODE.channel&&!MODE.font]].forEach(function(o){if(o[2])return;
   fetch(o[0]).then(function(r){return r.json()}).then(function(c){c=Array.isArray(c)?c:(c&&c.posts)||[];
    if(c.some(function(x){return x&&String(x.slug||'').toLowerCase()===slug}))location.replace(o[1]+encodeURIComponent(slug))}).catch(function(){})});
  if(!p){document.title='404 - Artikel tidak ditemukan — All Pirate File';a.innerHTML='<div style="text-align:center;padding:56px 0"><p style="margin:0;font-size:80px;line-height:1;font-weight:700;color:var(--link)">404</p><h1 style="margin:12px 0 8px;font-size:22px;font-weight:600;color:var(--head)">Artikel tidak ditemukan</h1><p style="margin:0 0 24px;color:var(--alt);font-size:14px;line-height:1.6">Alamat yang kamu buka tidak ada, sudah dihapus, atau salah ketik.</p><a href="/" style="display:inline-flex;padding:11px 20px;border-radius:8px;background:var(--link);color:#fff;font-size:14px;font-weight:600">Kembali ke beranda</a></div>'}
@@ -605,7 +605,7 @@ if(list){
    if(!q){try{console.warn('[post:'+s+'] tidak ditemukan di posts.json')}catch(e){}return ''}
    return '<a class="postbtn" href="'+MODE.base+encodeURIComponent(q.slug)+'">'+esc((l&&l.trim())||q.title)+'</a>'})};
   /* jenis post (video / komik) ditentukan dari category/tag/label lewat config.js -> postTypes */
-  var ty=postType(p),vd=videos(p),ent=p.content?'<div class="entry">'+pb(cc(p.content))+'</div>':'';
+  var ty=postType(p),vd=videos(p),ent=p.content&&!MODE.anime?'<div class="entry">'+pb(cc(p.content))+'</div>':'';
   a.classList.remove('is-video','is-comic');
   var hd='<div class="crumb" hidden></div><h1>'+esc(p.title)+'</h1>'+authorLine(p)+'<div class="meta"><span>'+fmt(p.date)+'</span></div>';
   var lay=$('layout');lay.classList.remove('yt');

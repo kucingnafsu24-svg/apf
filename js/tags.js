@@ -2,7 +2,7 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var SRC=[['Post','posts.json','/'],['Komik','comic.json','/manga'],['Channel','channel.json','/c'],['Font','font.json','/font']];
+var SRC=[['Post','posts.json','/'],['Komik','comic.json','/manga'],['Channel','channel.json','/c'],['Anime','anime.json','/anime'],['Font','font.json','/font']];
 var PRETTY=['artist','genre','category','parody','tag','cosplayer','game pc','language','publisher','developer','vtubers','vtuber','youtubers','youtuber'];
 var NAMES=(window.APF_CONFIG&&window.APF_CONFIG.tagGroups)||{},sets=[],cur=0;
 function gname(k){for(var n in NAMES)if(n.toLowerCase()===k)return NAMES[n];return k.charAt(0).toUpperCase()+k.slice(1)}

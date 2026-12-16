@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "contoh-anime",
+    "title": "Judul Anime Contoh",
+    "date": "2026-12-16",
+    "image": "/images/anime/contoh/1.webp",
+    "excerpt": "Judul Anime Contoh",
+    "tags": {
+      "Category": ["Anime"],
+      "Language": ["Indonesian"] },
+    "videos": [
+      { "title": "Episode 1",
+      "servers": [
+        { "name": "Server 1", "url": "https://example.com/e/1" },
+        { "name": "Server 2", "url": "https://example.com/e/2" }
+        ]
+      },
+      { "title": "Episode 2",
+      "servers": [
+        { "name": "Server 1", "url": "https://example.com/e/3" }
+        ]
+      }
+    ],
+    "download": [ { "title": "Judul Anime Contoh", "links": [ { "name": "MEGA", "url": "https://example.com/d" } ] } ]
+  }
+]

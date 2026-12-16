@@ -11,14 +11,16 @@ window.APF_MODE = (function () {
   var m = 'post';
   if (/^\/(manga|k)(\/|$)/.test(d)) m = 'comic';
   else if (/^\/(font|f)(\/|$)/.test(d)) m = 'font';
+  else if (/^\/(anime|a)(\/|$)/.test(d)) m = 'anime';
   else if (/^\/(c|vtubers?|youtubers?)(\/|$)/.test(d) || /^\/category\/(vtubers?|youtubers?|youtube[ -]membership)\/?$/.test(d)) m = 'channel';
   var T = {
     post: { data: '/data/posts.json', base: '/g/', home: '/' },
     comic: { data: '/data/comic.json', base: '/k/', home: '/manga' },
     channel: { data: '/data/channel.json', base: '/c/', home: '/c' },
-    font: { data: '/data/font.json', base: '/f/', home: '/font' }
+    font: { data: '/data/font.json', base: '/f/', home: '/font' },
+    anime: { data: '/data/anime.json', base: '/a/', home: '/anime' }
   }[m];
-  return { mode: m, comic: m === 'comic', channel: m === 'channel', font: m === 'font', data: T.data, base: T.base, home: T.home };
+  return { mode: m, comic: m === 'comic', channel: m === 'channel' || m === 'anime', anime: m === 'anime', font: m === 'font', data: T.data, base: T.base, home: T.home };
 })();
 
 // Isi dari Supabase: Project Settings -> API (Project URL & anon public key)

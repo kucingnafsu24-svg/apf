@@ -77,6 +77,14 @@
       "destination": "/channels.html"
     },
     {
+      "source": "/anime",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/a/:s",
+      "destination": "/post.html"
+    },
+    {
       "source": "/c",
       "destination": "/index.html"
     },
