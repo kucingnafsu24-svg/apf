@@ -1,4 +1,30 @@
 {
+    "category:Game Android": {
+    "name": "Game Android",
+    "image": "/images/Game Android/1.webp",
+    "desc": "Game yang support dengan sistem android",
+    "info": {
+      "sistem untuk": "Handphone"
+    }
+  },
+    "category:PSD": {
+    "alias": ["category:Photoshop Document"],
+    "name": "Photoshop Document",
+    "image": "/images/Game Android/1.webp",
+    "desc": "file psd",
+    "info": {
+      "sofwatre": ["Adobe Photoshop", "clip Studio Paint"]
+    }
+  },
+    "category:Game 18+": {
+    "alias": ["category:Game18+", "category:Game hentai","category:Game Hentai"],
+    "name": "Game Hentai",
+    "image": "/images/Game Hentai/1.webp",
+    "desc": "Game Hentai adalah game pornografi yang memiliki adegan seksual pada dalam game tersebut ",
+    "info": {
+      "sistem untuk": ["Android", "Windows", "PC", "HP", "Handphone"]
+    }
+  },
   "vtubers:cecillia hanarisu ch": {
     "name": "Cecillia Hanarisu Ch",
     "banner": "/images/Cecillia Hanarisu Ch/banner.webp",
