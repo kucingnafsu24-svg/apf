@@ -63,9 +63,12 @@ function tagFromUrl(){var q=new URLSearchParams(location.search).get('tag');if(q
  var m=location.pathname.match(/^\/([^\/]+)\/([^\/]+)\/?$/);if(!m)return '';
  try{var g=decodeURIComponent(m[1]).toLowerCase().replace(/-/g,' '),v=decodeURIComponent(m[2])}catch(e){return ''}
  return PRETTY[g]?g+':'+v:''}
+/* warna pinggir tag: jenis yang sudah punya warna di CSS dipakai apa adanya, jenis lain (character, vtubers, parody, ...) dapat warna tetap dari namanya */
+var TCOL={artist:1,genre:1,file:1,category:1,label:1};
+function tcls(k){k=String(k).toLowerCase().replace(/[^a-z0-9]/g,'');if(TCOL[k])return 'tg-'+k;var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return 'tg-'+k+' tg-c'+(h%8)}
 function chips(p){var ks=Object.keys(p.tags);if(!ks.length)return '';
  return '<div class="tagrows">'+ks.map(function(k){return '<div class="tagrow"><span>'+esc(gname(k))+'</span>'+
-  p.tags[k].map(function(v){return '<a class="tg tg-'+esc(k.replace(/[^a-z0-9]/g,''))+'" href="'+tlink(k,v)+'">'+esc(v)+'</a>'}).join('')+'</div>'}).join('')+'</div>'}
+  p.tags[k].map(function(v){return '<a class="tg '+tcls(k)+'" href="'+tlink(k,v)+'">'+esc(v)+'</a>'}).join('')+'</div>'}).join('')+'</div>'}
 function thumb(p,big){var b=p.comments?'<span class="badge"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'+p.comments+'</span>':'';
  if(p.image)return '<'+(big?'div':'a href="'+MODE.base+encodeURIComponent(p.slug)+'"')+' class="thumb">'+b+'<img src="'+esc(p.image)+'"'+(p.imageFull?' data-full="'+esc(p.imageFull)+'"':'')+' alt="" loading="lazy"></'+(big?'div':'a')+'>';
  var st=p.thumb.title.length>6?' style="font-size:'+(big?36:18)+'px"':'';
@@ -398,7 +401,7 @@ function chHead(p){var cs=chAll(p),d='<small>'+fmt(p.date)+'</small>';
   '<div class="chpk-m"><span class="vdl-h">Kunjungi channel</span>'+cs.map(function(c){return '<a class="vdl-a chpk-a" href="'+tlink(c.k,c.v)+'">'+chAv1(c)+'<span>'+esc(c.v)+'</span></a>'}).join('')+'</div></details>'}
 function authorLine(p){return '<div class="meta">'+avatar(p)+'<b>'+esc(p.author)+'</b></div>'}
 function chipRow(k,vals){return '<div class="tagrow"><span>'+esc(gname(k))+'</span>'+vals.map(function(v){
- return '<a class="tg tg-'+esc(k.replace(/[^a-z0-9]/g,''))+'" href="'+tlink(k,v)+'">'+esc(v)+'</a>'}).join('')+'</div>'}
+ return '<a class="tg '+tcls(k)+'" href="'+tlink(k,v)+'">'+esc(v)+'</a>'}).join('')+'</div>'}
 function labelRow(p){
  if(!p.hasLabels)return '';
  return '<div class="tagrow"><span>Label</span>'+p.labels.map(function(l){

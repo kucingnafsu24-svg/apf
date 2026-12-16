@@ -263,6 +263,7 @@ mark{background:rgba(255,200,40,.35);color:inherit;border-radius:3px;padding:0 2
 
 /* urutan artikel: label+artist di atas; genre, tags, file di bawah deskripsi */
 .tg-label{border-left:3px solid #f5a623}
+.tg-c0{border-left:3px solid #e8590c}.tg-c1{border-left:3px solid #1c7ed6}.tg-c2{border-left:3px solid #ae3ec9}.tg-c3{border-left:3px solid #0ca678}.tg-c4{border-left:3px solid #f03e3e}.tg-c5{border-left:3px solid #f59f00}.tg-c6{border-left:3px solid #3bc9db}.tg-c7{border-left:3px solid #94d82d}
 .tagbottom{margin:20px 0 24px}
 .entry+.tagrows{margin-top:20px}
 .tagbottom+.sec{margin-top:4px}
