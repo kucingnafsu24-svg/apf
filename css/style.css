@@ -524,8 +524,7 @@ mark{background:rgba(255,200,40,.35);color:inherit;border-radius:3px;padding:0 2
  .layout{grid-template-columns:minmax(0,1fr)}
  .layout>*{min-width:0}
 }
-.n-an{display:none}
-@media(max-width:760px){.n-pc{display:none}.n-an{display:block}}
+.n-an,.n-pc{display:block} /* Game PC dan Game Android: dua menu terpisah di PC maupun HP */
 html{overflow-x:hidden}body{overflow-x:clip}/* jangan hidden di body: merusak header sticky (menu & slider hilang saat pindah halaman) */
 
 /* ===== Gambar & video di isi artikel: menyesuaikan layar PC dan HP ===== */
@@ -678,6 +677,7 @@ html{overflow-x:hidden}body{overflow-x:clip}/* jangan hidden di body: merusak he
  nav a[href="/category/Asmr"]{order:3}
  nav a[href="/category/Cosplayer"]{order:4}
  nav a.n-an{order:5}
+ nav a.n-pc{order:6}
 }
 
 /* ===== HP: logo lebih kecil =====

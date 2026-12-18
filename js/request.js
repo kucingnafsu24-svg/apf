@@ -4,7 +4,7 @@
  var C=window.APF_CONFIG||{};
  var $=function(id){return document.getElementById(id)};
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
- var CATS=['Gambar','Psd','Clipfile','Asmr','Cosplayer','Live2d','Animasi','Game PC','Manga','Font','VTuber / YouTuber','Lainnya'];
+ var CATS=['Gambar','Psd','Clipfile','Asmr','Cosplayer','Live2d','Animasi','Game PC','Game Android','Manga','Font','VTuber / YouTuber','Lainnya'];
  var ST={pending:'Menunggu',processing:'Diproses',done:'Selesai',rejected:'Ditolak'};
  var COOLDOWN=30000; /* jeda antar kiriman di browser (batas harian dijaga di database) */
  var sb=null,user=null,rows=[],filter='all',lastSend=0,admin=false;
