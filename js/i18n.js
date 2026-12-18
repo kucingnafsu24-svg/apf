@@ -49,6 +49,10 @@
   ['male mc','MC laki-laki'],['female mc','MC perempuan'],['love','cinta'],['elf','elf'], ['big penis','penis besar'],['pregnant','hamil'], ['impregnation','menghamili'], ['big breast','payudara besar'], ['big oppai','oppai yg besar'],],TI={};
  TAGS.forEach(function(p){if(p[0]!==p[1]){D[p[1]]=p[0];TI[p[0].toLowerCase()]=p[1]}});
  var DL={};Object.keys(D).forEach(function(k){DL[k.toLowerCase()]=D[k]});
+ /* Jepang: kunci = teks Indonesia di atas; yang belum ada di sini jatuh ke bahasa Inggris. Tambah baris sesukamu. */
+ var JA={'Postingan Terakhir':'最新の投稿','Semua Postingan':'すべての投稿','Lihat semua':'すべて見る','Manga Terbaru':'最新のマンガ','Cari artikel…':'記事を検索…','Cari':'検索','Sebelumnya':'前へ','Berikutnya':'次へ','Ikuti Kami':'フォローする','Dukung Kami':'サポート','Tersimpan':'保存済み','Lanjut baca':'続きを読む','Hapus riwayat':'履歴を削除','Lanjutkan':'続ける','Edit profil':'プロフィール編集','Keluar':'ログアウト','Profil Saya':'マイプロフィール','Riwayat Baca':'閲覧履歴','Belum login':'未ログイン','Tutup':'閉じる','Buka':'開く','Semua':'すべて','Beranda':'ホーム','Selengkapnya':'もっと見る','Tampilkan lebih sedikit':'閉じる','Semua artikel':'すべての記事','Kategori':'カテゴリ','Artis':'アーティスト','Penerbit':'出版社','Pengembang':'開発元','Unduh':'ダウンロード','Memuat…':'読み込み中…','Tidak ada artikel.':'記事がありません。','Read more':'続きを読む','Favorit':'お気に入り','Bahasa':'言語','Negara':'国','Tanggal lahir':'誕生日','Ulang tahun':'誕生日','Jepang':'日本','Channel':'チャンネル','Trending':'トレンド'};
+ function trJ(t){var e=JA[t];return e!==undefined?e:tr(t)}
+ function trL(t){return lang==='en'?tr(t):lang==='ja'?trJ(t):trI(t)}
  function trI(t){var e=TI[t.toLowerCase()];return e===undefined?t:e}
  var R=[[/\b1 komentar\b/g,'1 comment'],[/\b(\d+) komentar\b/g,'$1 comments'],[/\b1 post\b/g,'1 post'],[/\b(\d+) post\b/g,'$1 posts'],
   [/^post (.+)$/,'posted $1'],
@@ -58,7 +62,9 @@
   var d=document.createElement('div');d.className='lang';d.id='lang';d.setAttribute('role','group');d.setAttribute('aria-label','Bahasa');
   d.innerHTML='<button type="button" data-l="id" class="on" aria-pressed="true">ID</button><button type="button" data-l="en" aria-pressed="false">EN</button>';
   tl.insertBefore(d,tl.firstChild)})();
- var lang='id';try{lang=localStorage.getItem('apf-ui-lang')==='en'?'en':'id'}catch(e){}
+ var lang='id';try{var sl=localStorage.getItem('apf-ui-lang');lang=sl==='en'||sl==='ja'?sl:'id'}catch(e){}
+ /* tombol JA ditambahkan di samping ID/EN */
+ (function(){var d=document.getElementById('lang');if(!d||d.querySelector('[data-l="ja"]'))return;var b=document.createElement('button');b.type='button';b.setAttribute('data-l','ja');b.setAttribute('aria-pressed','false');b.textContent='JA';d.appendChild(b)})();
  function tr(t){var e=D[t];if(e===undefined)e=DL[t.toLowerCase()];if(e!==undefined)return e;var o=t;R.forEach(function(r){o=o.replace(r[0],r[1])});return o}
  var tn=new WeakMap(),at=new WeakMap(),ATTR=['placeholder','aria-label','title'],busy=false;
  function text(n){
@@ -66,12 +72,12 @@
   if(r&&v!==r.s)r=null;               /* diubah JS lain: anggap teks baru */
   var o=r?r.o:v,t=o.trim();
   if(!t){return}
-  var want=o.replace(t,lang==='en'?tr(t):trI(t));
+  var want=o.replace(t,trL(t));
   if(want!==v){n.nodeValue=want;tn.set(n,{o:o,s:want})}else if(r)tn.set(n,{o:o,s:want})}
  function attrs(el){
   ATTR.forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v==null)return;
    var m=at.get(el)||{},r=m[a];if(r&&v!==r.s)r=null;
-   var o=r?r.o:v,want=o.replace(o.trim(),lang==='en'?tr(o.trim()):trI(o.trim()));
+   var o=r?r.o:v,want=o.replace(o.trim(),trL(o.trim()));
    if(want!==v){el.setAttribute(a,want);m[a]={o:o,s:want};at.set(el,m)}})}
  function walk(root){
   if(!root)return;
@@ -91,7 +97,9 @@
  var obs=new MutationObserver(function(ms){if(busy)return;
   ms.forEach(function(m){if(m.type==='childList')[].forEach.call(m.addedNodes,function(n){q.push(n)});else q.push(m.target)});
   if(q.length&&!sched){sched=true;requestAnimationFrame(flush)}});
- function setLang(l){lang=l==='en'?'en':'id';try{localStorage.setItem('apf-ui-lang',lang)}catch(e){}apply()}
+ function setLang(l){var old=lang;lang=l==='en'||l==='ja'?l:'id';try{localStorage.setItem('apf-ui-lang',lang)}catch(e){}apply();
+  /* post yang punya versi "en" di JSON: muat ulang agar judul & isinya ganti bahasa */
+  if(old!==lang&&window.APF_HAS_EN)location.reload()}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#lang button');if(b){e.preventDefault();setLang(b.getAttribute('data-l'))}});
  apply();
  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});

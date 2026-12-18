@@ -20,6 +20,7 @@ function withCounts(P){
 fetch(MODE.data).then(function(x){return x.json()}).then(withCounts).then(init).catch(function(e){
  var m=$('posts')||$('article');if(m)m.innerHTML='<div class="empty">Gagal memuat artikel. Periksa '+MODE.data.slice(1)+' (kemungkinan ada koma berlebih, kurung kurang, atau tanda kutip salah).<br><small>'+esc(e&&e.message||e)+'</small></div>';console.error(e)});
 
+var UILANG='id';try{var sl=localStorage.getItem('apf-ui-lang');UILANG=sl==='en'||sl==='ja'?sl:'id'}catch(e){}
 function init(P){
 if(!Array.isArray(P))P=[];
 var ciu=function(a){var z={};return a.filter(function(x){var k=String(x).trim().toLowerCase();if(z[k])return false;z[k]=1;return true})};
@@ -27,6 +28,18 @@ P=P.filter(Boolean).map(function(p){
  p.title=p.title||'Tanpa judul';
  p.slug=p.slug||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  p.slug=String(p.slug).toLowerCase();
+ /* versi bahasa lain (opsional) di JSON, dipakai sesuai tombol ID/EN yang aktif; slug tetap:
+    "en": {"title","excerpt","content","videos":[judul tiap video]}  -> dipakai saat EN aktif (post aslinya berbahasa Indonesia)
+    "id": {...sama...}                                              -> dipakai saat ID aktif (post aslinya berbahasa Inggris)
+    "ja": {...sama...}                                              -> dipakai saat JA aktif (bila kosong: pakai "en", lalu teks asli)
+    "lang": "ja"                                                    -> bahasa asli post (bila tidak diisi dianggap Indonesia) */
+ var isO=function(x){return x&&typeof x==='object'&&!Array.isArray(x)};
+ if(isO(p.en)||isO(p.id)||isO(p.ja))window.APF_HAS_EN=true;
+ var base=String(p.lang||'').toLowerCase();  /* bahasa asli post ("id", "en", "ja"); bila sama dengan tombol yang aktif, teks asli dipakai apa adanya */
+ var e=base===UILANG?null:UILANG==='en'?p.en:UILANG==='ja'?(isO(p.ja)?p.ja:p.en):p.id;
+ if(isO(e)){if(e.title)p.title=String(e.title);if(e.content!=null)p.content=String(e.content);
+  p.excerpt=e.excerpt!=null?String(e.excerpt):(e.content!=null?'':p.excerpt);
+  if(Array.isArray(e.videos)&&Array.isArray(p.videos))p.videos=p.videos.map(function(v,i){return e.videos[i]&&v&&typeof v==='object'?Object.assign({},v,{title:String(e.videos[i])}):v})}
  p.author=p.author||'Admin';
  p.hasLabels=!!(p.labels&&p.labels.length);
  p.labels=p.hasLabels?ciu(p.labels):['Umum'];

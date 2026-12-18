@@ -26,6 +26,7 @@
     }
   },
   "vtubers:cecillia hanarisu ch": {
+    "alias": ["Youtubers:cecillia hanarisu ch", "Youtubers:cecillia hanarisu", "vtubers:cecillia hanarisu ch"],
     "name": "Cecillia Hanarisu Ch",
     "banner": "/images/Cecillia Hanarisu Ch/banner.webp",
     "image": "/images/Cecillia Hanarisu Ch/2.webp",
@@ -643,7 +644,7 @@
     ]
   },
     "Parody:Genshin Impact": {
-    "alias": ["Parody:GI", "Parody:genshin impact", "Game:Genshin Impact", "Game:genshin impact", "Game:GI", "Game:gi", "Parody:gi"],
+    "alias": ["Parody:GI", "Parody:genshin impact", "Game:Genshin Impact", "Game:genshin impact", "Game:GI", "Game:gi", "Parody:gi", "Catregory:game genshin impact"],
     "name": "Genshin Impact",
     "banner": "/images/Genshin Impact/banner.webp",
     "image": "/images/Genshin Impact/1.webp",
@@ -864,15 +865,99 @@
     "Special Dish": ["A Leisurely Sip"],
     "Release Date": ["August 16, 2023"],
     "Biological": {
-       "Older sibling": "Lyney"
+       "Older sibling": [{"text":"Lyney", "tag": "character:Lyney" }]
       },
     "Adoptive": {
-       "Parent": "Arlecchino",
-       "Younger sibling": "Freminet",
+       "Parent": [{"text":"Arlecchino", "tag": "character:Arlecchino" }],
+       "Younger sibling": [{"text":"Freminet", "tag": "character:Freminet" }],
        "Sibling": "Other House of the Hearth members"
       },
   "Developer": ["Mihoyo", "HoYoverse"]
 },
+    "links": [
+      {
+        "name": "Official Website",
+        "url": "https://genshin.hoyoverse.com"
+      },
+      {
+        "name": "Channel WA",
+        "url": "https://api.whatsapp.com/send?phone=13109207335&text=Hello,%20Paimon"
+      },
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/GenshinImpact.id"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/genshinimpact"
+      },
+      {
+        "name": "X",
+        "url": "https://x.com/GenshinImpact"
+      },
+      {
+        "name": "Discord",
+        "url": "https://discord.com/genshinimpact"
+      },
+      {
+        "name": "Reddit",
+        "url": "https://www.reddit.com/r/Genshin_Impact/"
+      },
+      {
+        "name": "twitch",
+        "url": "https://www.twitch.tv/genshinimpactofficial"
+      },
+      {
+        "name": "Youtube",
+        "url": "https://www.youtube.com/@GenshinImpact/"
+      }
+    ]
+  },
+  "character:Lyney": {
+    "name": "Lyney",
+    "image": "/images/Lynette/Lynette_Icon.webp",
+    "desc": "Lyney is a playable Pneuma-aligned Pyro character in Genshin Impact.\nSkilled and eloquent, Lyney is Fontaine's Great Magician and Lynette's twin brother.\nAfter their parents' death and having been saved from an abusive noble by their \"Father,\" Lyney has undertaken missions for the House of the Hearth and has said that he will eventually become the successor of \"Father.\"",
+   "info": {
+    "Region": ["Fontaine"],
+    "Constel­lation":["Felis Fuscus"],
+    "Weapon": ["Bow"],
+    "Birthday": ["February 2nd"],
+    "Element": ["Pyro"],
+    "Affiliations": ["Hotel Bouffes d'ete", "House of the Hearth"],
+    "Special Dish": [{"text": "Cubic Tricks", "post": "363"}],
+    "Release Date": ["August 16, 2023"],
+    "Biological": {
+       "Younger sibling": [{"text":"Lynette", "tag": "character:Lynette" }]
+      },
+    "Adoptive": {
+       "Parent": [{"text":"Arlecchino", "tag": "character:Arlecchino" }],
+       "Younger sibling": [{"text":"Freminet", "tag": "character:Freminet" }],
+       "Sibling": "Other House of the Hearth members"
+      },
+  "Developer": ["Mihoyo", "HoYoverse"]
+},
+"id": {
+    "desc": "Lyney adalah karakter Pyro berjenis Pneuma yang dapat dimainkan di Genshin Impact.\nTerampil dan fasih berbicara, Lyney adalah Pesulap Agung Fontaine sekaligus kakak kembar Lynette.\nSetelah kedua orang tuanya meninggal dan diselamatkan dari seorang bangsawan yang kejam oleh \"Ayah\" mereka, Lyney menjalankan misi untuk House of the Hearth dan berkata bahwa suatu hari ia akan menjadi penerus \"Ayah\".",
+    "info": {
+      "Wilayah": ["Fontaine"],
+      "Konstelasi": ["Felis Fuscus"],
+      "Senjata": ["Busur"],
+      "Ulang tahun": ["2 Februari"],
+      "Elemen": ["Pyro"],
+      "Afiliasi": ["Hotel Bouffes d'ete", "House of the Hearth"],
+      "Hidangan Spesial": [{ "text": "Trik Kubus", "post": "363" }],
+      "Tanggal rilis": ["16 Agustus 2023"],
+      "Keluarga kandung": {
+        "Adik": [{ "text": "Lynette", "tag": "character:Lynette" }]
+      },
+      "Keluarga angkat": {
+        "Orang tua": [{ "text": "Arlecchino", "tag": "character:Arlecchino" }],
+        "Adik": [{ "text": "Freminet", "tag": "character:Freminet" }],
+        "Saudara": "Anggota House of the Hearth lainnya"
+      },
+      "Pengembang": ["Mihoyo", "HoYoverse"]
+    }
+  },
     "links": [
       {
         "name": "Official Website",
@@ -926,7 +1011,7 @@
     "Special Dish": ["-"],
     "Release Date": ["September 28, 2020"],
     "Biological": {
-       "‍Sibling‍": "Aether‍"
+       "‍Sibling‍": [{"text":"Aether‍", "tag": "character:Aether‍" }]
       },
       "Developer": ["Mihoyo","hoyoverse"]
     },
@@ -970,62 +1055,53 @@
     ]
   },
   "character:Aether": {
-    "name": "Aether",
-    "image": "/images/Aether/Aether_Icon.webp",
-    "desc": "The Traveler is the playable protagonist of Genshin Impact. In the opening cutscene, twin siblings from another world travel through the universe, until Asmoday blocked their path. The player gets to choose either Aether (male) or Lumine (female) as the Traveler and the Traveler's Sibling becomes captured. Their power to travel is sealed, leaving them stranded on Teyvat. They save Paimon by fishing her out of the water and she accompanies them as their new travel companion. Together they set out on a journey to find The Seven and reunite with the Traveler's lost sibling. Although players can choose the name they want to be referred by, the Traveler's Sibling refers to the Traveler by their real name, regardless of their custom name. In Natlan, the Traveler also gains the Ancient Name TMN (\"TMN,\" Tumaini).",
-    "info": {
-       "Region": ["-"],
-       "Constel­lation":["Viatrix"],
-       "Weapon": ["Sword"],
-       "Birthday": ["Player's Choice"],
-       "Element": ["Adaptive"],
-       "Affiliations": ["-"],
-       "Special Dish": ["-"],
-       "Release Date": ["September 28, 2020"],
+  "name": "Aether",
+  "lang": "en",
+  "image": "/images/Aether/Aether_Icon.webp",
+  "desc": "The Traveler is the playable protagonist of Genshin Impact. In the opening cutscene, twin siblings from another world travel through the universe, until Asmoday blocked their path. The player gets to choose either Aether (male) or Lumine (female) as the Traveler and the Traveler's Sibling becomes captured. Their power to travel is sealed, leaving them stranded on Teyvat. They save Paimon by fishing her out of the water and she accompanies them as their new travel companion. Together they set out on a journey to find The Seven and reunite with the Traveler's lost sibling. Although players can choose the name they want to be referred by, the Traveler's Sibling refers to the Traveler by their real name, regardless of their custom name. In Natlan, the Traveler also gains the Ancient Name TMN (\"TMN,\" Tumaini).",
+  "info": {
+    "Region": ["-"],
+    "Constellation": ["Viatrix"],
+    "Weapon": ["Sword"],
+    "Birthday": ["Player's Choice"],
+    "Element": ["Adaptive"],
+    "Affiliations": ["-"],
+    "Special Dish": ["-"],
+    "Release Date": ["September 28, 2020"],
     "Biological": {
-       "‍Sibling‍": "Lumine"
-      },
-      "Developer": ["Mihoyo","hoyoverse"]
+      "Sibling": [{ "text": "Lumine", "tag": "character:Lumine" }]
     },
-    "links": [
-      {
-        "name": "Official Website",
-        "url": "https://genshin.hoyoverse.com"
-      },
-      {
-        "name": "Channel WA",
-        "url": "https://api.whatsapp.com/send?phone=13109207335&text=Hello,%20Paimon"
-      },
-      {
-        "name": "Facebook",
-        "url": "https://www.facebook.com/GenshinImpact.id"
-      },
-      {
-        "name": "Instagram",
-        "url": "https://www.instagram.com/genshinimpact"
-      },
-      {
-        "name": "X",
-        "url": "https://x.com/GenshinImpact"
-      },
-      {
-        "name": "Discord",
-        "url": "https://discord.com/genshinimpact"
-      },
-      {
-        "name": "Reddit",
-        "url": "https://www.reddit.com/r/Genshin_Impact/"
-      },
-      {
-        "name": "twitch",
-        "url": "https://www.twitch.tv/genshinimpactofficial"
-      },
-      {
-        "name": "Youtube",
-        "url": "https://www.youtube.com/@GenshinImpact/"
-      }
-    ]
+    "Developer": ["Mihoyo", "HoYoverse"]
   },
+  "id": {
+    "desc": "Traveler adalah protagonis yang dapat dimainkan di Genshin Impact. Dalam adegan pembuka, saudara kembar dari dunia lain menjelajahi alam semesta, hingga Asmoday menghalangi jalan mereka. Pemain dapat memilih Aether (laki-laki) atau Lumine (perempuan) sebagai Traveler, sementara saudara kembarnya ditawan. Kekuatan mereka untuk bepergian disegel sehingga mereka terdampar di Teyvat. Mereka menyelamatkan Paimon dengan mengangkatnya dari air, dan Paimon menemani mereka sebagai teman perjalanan baru. Bersama-sama mereka memulai perjalanan untuk menemukan Tujuh Archon dan bertemu kembali dengan saudara Traveler yang hilang. Meskipun pemain dapat memilih nama panggilan sendiri, saudara Traveler memanggil Traveler dengan nama aslinya, apa pun nama kustomnya. Di Natlan, Traveler juga mendapatkan Nama Kuno TMN (\"TMN,\" Tumaini).",
+    "info": {
+      "Wilayah": ["-"],
+      "Konstelasi": ["Viatrix"],
+      "Senjata": ["Pedang"],
+      "Ulang tahun": ["Pilihan pemain"],
+      "Elemen": ["Adaptif"],
+      "Afiliasi": ["-"],
+      "Hidangan Spesial": ["-"],
+      "Tanggal rilis": ["28 September 2020"],
+      "Keluarga kandung": {
+        "Saudara": [{ "text": "Lumine", "tag": "character:Lumine" }]
+      },
+      "Pengembang": ["Mihoyo", "HoYoverse"]
+    }
+  },
+  "links": [
+    { "name": "Official Website", "url": "https://genshin.hoyoverse.com" },
+    { "name": "Channel WA", "url": "https://api.whatsapp.com/send?phone=13109207335&text=Hello,%20Paimon" },
+    { "name": "Facebook", "url": "https://www.facebook.com/GenshinImpact.id" },
+    { "name": "Instagram", "url": "https://www.instagram.com/genshinimpact" },
+    { "name": "X", "url": "https://x.com/GenshinImpact" },
+    { "name": "Discord", "url": "https://discord.com/genshinimpact" },
+    { "name": "Reddit", "url": "https://www.reddit.com/r/Genshin_Impact/" },
+    { "name": "twitch", "url": "https://www.twitch.tv/genshinimpactofficial" },
+    { "name": "Youtube", "url": "https://www.youtube.com/@GenshinImpact/" }
+  ]
+},
   "character:Kuki Shinobu": {
     "name": "Kuki Shinobu",
     "image": "/images/Kuki Shinobu/Kuki_Shinobu_Icon.webp",
@@ -1152,6 +1228,20 @@
     "image": "/images/Shenhe/Shenhe_Icon.webp",
     "desc": "Shenhe (Chinese: 申鹤 Shēnhè) is a playable Cryo character in Genshin Impact. The daughter of an unnamed exorcist couple, Shenhe was taken in and raised by Cloud Retainer as a disciple following a traumatic incident instigated by Shenhe's father during her childhood.",
     "info": {
+       "Region": ["Liyue"],
+       "Constel­lation":["Crista Doloris"],
+       "Weapon": ["Polearm"],
+       "Birthday": ["March 10th"],
+       "Element": ["Cryo"],
+       "Affiliations": ["Cloud Retainer's Abode", "Adepti", "Wanmin Restaurant"],
+       "Special Dish": ["Heartstring Noodles"],
+       "Release Date": ["January 05, 2022"],
+    "Biological": {
+      "Ancestry": ["Tianheng Thaumaturges"],
+       "Parents": ["Unnamed father", "Unnamed mother "],
+       "Nephew": [{"text": "Chongyun","tag": "character:Chongyun" }]
+       
+      },
       "Developer": [
         "Mihoyo",
         "hoyoverse"

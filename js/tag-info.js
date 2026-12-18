@@ -175,6 +175,7 @@
   '.ti p a{color:var(--link);text-decoration:underline}'+
   '.ti dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:13px}'+
   '.ti dt{color:var(--alt);font-weight:600}.ti dd{margin:0;color:var(--head);overflow-wrap:anywhere}'+
+  '.ti .ti-vl{color:var(--link);text-decoration:none;font-weight:600}.ti .ti-vl:hover{text-decoration:underline}'+
   '.ti dt.ti-g{grid-column:1/-1;margin-top:6px;font-weight:700;color:var(--head)}'+
   '.ti dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.ti-v{display:flex;align-items:center;gap:6px}'+
   '.ti-v.ti-mem{color:#2ba640;font-weight:600}.ti-v.ti-mem::before{content:"\\2605";flex:none;width:15px;height:15px;border-radius:50%;background:#2ba640;color:#fff;font-size:10px;line-height:15px;text-align:center}'+
@@ -204,7 +205,29 @@
   if(!o&&d&&typeof d==='object'){var alt=/^vtubers?:/.test(k)?k.replace(/^vtubers?:/,'youtubers:'):/^youtubers?:/.test(k)?k.replace(/^youtubers?:/,'vtubers:'):'';
    if(alt)Object.keys(d).forEach(function(n){if(!o&&norm(n)===alt&&d[n]&&typeof d[n]==='object')o=d[n]})}
   if(!o){try{console.info('[tag-info] tidak ada entri untuk "'+k+'". Kunci yang terbaca:',ks)}catch(e){}return}
+  /* terjemahan entri: "en" / "id" / "ja": {name, desc, info, more}; "lang" = bahasa asli entri (bawaan Indonesia).
+     Dipakai sesuai tombol ID/EN/JA; yang tidak ditulis memakai isi asli. JA yang kosong memakai "en". */
+  var UL='id';try{var sl=localStorage.getItem('apf-ui-lang');UL=sl==='en'||sl==='ja'?sl:'id'}catch(e){}
+  var isO=function(x){return x&&typeof x==='object'&&!Array.isArray(x)};
+  if(isO(o.en)||isO(o.id)||isO(o.ja))window.APF_HAS_EN=true;
+  var ov=String(o.lang||'').toLowerCase()===UL?null:UL==='en'?o.en:UL==='ja'?(isO(o.ja)?o.ja:o.en):o.id;
+  if(isO(ov)){var o2=Object.assign({},o);['name','desc','info','more'].forEach(function(f){if(ov[f]!=null)o2[f]=ov[f]});o=o2}
   var box=el('div','ti'),inn=el('div','ti-in');
+  /* isi info yang cocok dengan entri tag lain jadi tautan ke tag itu (mis. "Chongyun" -> character:Chongyun).
+     Cocokkan nama entri / alias tanpa memperhatikan tanda baca; character didahulukan. Boleh juga {"text":"Chongyun","tag":"character:Chongyun"}. */
+  var LK={},lz=function(x){return String(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')};
+  function tagHref(kk){var i=kk.indexOf(':'),g=kk.slice(0,i).toLowerCase().replace(/[-_]+/g,' ').trim(),v=kk.slice(i+1).trim();if(g==='file')g='category';
+   return G.indexOf(g)>-1?'/'+encodeURIComponent(g.replace(/\s+/g,'-'))+'/'+encodeURIComponent(v):'/?tag='+encodeURIComponent(g+':'+v)}
+  if(d&&typeof d==='object')Object.keys(d).forEach(function(n){var e=d[n];if(!e||typeof e!=='object'||norm(n)===k)return;
+   [n].concat(e.alias||[]).forEach(function(a){var i=String(a).indexOf(':');if(i<1)return;var nm=lz(String(a).slice(i+1));if(!nm)return;
+    var cur=LK[nm],isC=/^character:/i.test(String(n).trim());if(!cur||(isC&&!cur.c))LK[nm]={h:tagHref(String(n)),c:isC}})});
+  function putVal(ln,v){var t=v,h='';
+   if(v&&typeof v==='object'){t=v.text;if(typeof v.tag==='string'&&v.tag.indexOf(':')>0)h=tagHref(v.tag);
+    /* ke satu post: "post":"slug" (posts.json) atau "post":"c/slug" / "k/slug" / "f/slug" / "a/slug" (channel, komik, font, anime) */
+    if(typeof v.post==='string'&&v.post.trim()){var ps=v.post.trim().replace(/^\/+/,'');h=/^[ckfag]\//i.test(ps)?'/'+ps.replace(/^(\w)\/(.*)$/,function(m,x,r){return x+'/'+encodeURIComponent(r)}):'/g/'+encodeURIComponent(ps)}
+    else if(safe(v.url))h=v.url}
+   t=String(t==null?'':t).trim();if(!h&&LK[lz(t)])h=LK[lz(t)].h;
+   if(h){var a=el('a','ti-vl',t);a.href=h;ln.appendChild(a)}else ln.appendChild(document.createTextNode(t))}
   if(safe(o.banner)){var bn=el('img','ti-bn');bn.src=o.banner;bn.alt='';bn.onerror=function(){bn.remove();box.classList.remove('has-bn')};box.appendChild(bn);box.classList.add('has-bn')}
   if(safe(o.image)){var im=el('img','ti-img');im.alt='';im.width=96;im.height=96;im.onerror=function(){im.remove()};im.src=o.image;inn.appendChild(im)}
   var b=el('div','ti-b');
@@ -224,7 +247,7 @@
     [].concat(r[1]).forEach(function(v){
      var ln=el('div','ti-v'+(kd?' ti-'+kd:''));
      if(kd==='pat')ln.appendChild(icon('patreon'));else if(kd==='fan')ln.appendChild(icon('fanbox'));
-     ln.appendChild(document.createTextNode(String(v)));dd.appendChild(ln)});
+     putVal(ln,v);dd.appendChild(ln)});
     dl.appendChild(dd)});b.appendChild(dl)}
   var L=[].concat(o.links||[]);if(safe(o.more))L.push({name:'Info lengkap',url:o.more,self:1});
   var W=null;
