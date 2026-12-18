@@ -1015,6 +1015,23 @@
       },
       "Developer": ["Mihoyo","hoyoverse"]
     },
+      "id": {
+    "desc": "Traveler adalah protagonis yang dapat dimainkan di Genshin Impact. Dalam adegan pembuka, saudara kembar dari dunia lain menjelajahi alam semesta, hingga Asmoday menghalangi jalan mereka. Pemain dapat memilih Aether (laki-laki) atau Lumine (perempuan) sebagai Traveler, sementara saudara kembarnya ditawan. Kekuatan mereka untuk bepergian disegel sehingga mereka terdampar di Teyvat. Mereka menyelamatkan Paimon dengan mengangkatnya dari air, dan Paimon menemani mereka sebagai teman perjalanan baru. Bersama-sama mereka memulai perjalanan untuk menemukan Tujuh Archon dan bertemu kembali dengan saudara Traveler yang hilang. Meskipun pemain dapat memilih nama panggilan sendiri, saudara Traveler memanggil Traveler dengan nama aslinya, apa pun nama kustomnya. Di Natlan, Traveler juga mendapatkan Nama Kuno TMN (\"TMN,\" Tumaini).",
+    "info": {
+      "Wilayah": ["-"],
+      "Konstelasi": ["Viatrix"],
+      "Senjata": ["Pedang"],
+      "Ulang tahun": ["Pilihan pemain"],
+      "Elemen": ["Adaptif"],
+      "Afiliasi": ["-"],
+      "Hidangan Spesial": ["-"],
+      "Tanggal rilis": ["28 September 2020"],
+      "Keluarga kandung": {
+        "Saudara": [{ "text": "Aether‍", "tag": "character:Aether‍" }]
+      },
+      "Pengembang": ["Mihoyo", "HoYoverse"]
+    }
+  },
     "links": [
       {
         "name": "Official Website",
